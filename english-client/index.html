@@ -268,6 +268,170 @@ window.WRITE=[
  ["Say no politely: you cannot finish by Friday.","ভদ্রভাবে না বলুন: শুক্রবারের মধ্যে শেষ হবে না।","I'm afraid we can't finish it by Friday. Can we do Monday?"],
  ["Explain what you did today.","আজ কী করেছেন তা লিখুন।","Today I tested the payment page and found two bugs."]
 ];
+/* Support-engineer pack: Skreno, EzyLive, EzyStudio. Generic support English only. No product facts are invented: use [feature]/[time] and check with the team. */
+(function(){
+var SL=[
+{id:"sp1",grp:"sup",ic:"🎧",b:"সাপোর্ট কল শুরু ও টেক চেক",e:"Start a support call and tech check",
+ p:[["Hi, this is Jashim from the support team.","হ্যালো, আমি সাপোর্ট টিম থেকে জাশিম বলছি।","হাই, দিস ইজ জাশিম ফ্রম দ্য সাপোর্ট টিম।"],
+ ["Thanks for waiting. How can I help you today?","অপেক্ষা করার জন্য ধন্যবাদ। আজ কীভাবে সাহায্য করতে পারি?","থ্যাংকস ফর ওয়েটিং। হাউ ক্যান আই হেল্প ইউ টুডে?"],
+ ["Can you hear me clearly?","আমার কথা কি পরিষ্কার শুনতে পাচ্ছেন?","ক্যান ইউ হিয়ার মি ক্লিয়ারলি?"],
+ ["Could you share your screen, please?","আপনার স্ক্রিন কি শেয়ার করবেন?","কুড ইউ শেয়ার ইয়োর স্ক্রিন, প্লিজ?"],
+ ["I can see your screen now.","এখন আপনার স্ক্রিন দেখতে পাচ্ছি।","আই ক্যান সি ইয়োর স্ক্রিন নাউ।"],
+ ["Let me take a look.","আমি একটু দেখি।","লেট মি টেক এ লুক।"]],
+ c:[["Hi, I have a problem with my account.","হাই, আমার অ্যাকাউন্টে একটা সমস্যা হচ্ছে।"],["Can you see my screen?","আমার স্ক্রিন দেখতে পাচ্ছেন?"],["Sorry, your voice is a bit low.","দুঃখিত, আপনার আওয়াজ একটু কম।"]],
+ tb:"কল শুরুতেই নাম + টিম বলুন। তারপর ‘How can I help?’ দিয়ে ক্লায়েন্টকে কথা বলতে দিন। আগে শুনুন, পরে সমাধান।",te:"Say your name and team first, then 'How can I help?'. Let the customer talk. Listen first, solve second."},
+{id:"sp2",grp:"sup",ic:"🔎",b:"সমস্যা বুঝতে প্রশ্ন করা",e:"Ask questions to understand the issue",
+ p:[["What exactly is happening?","ঠিক কী হচ্ছে?","হোয়াট এক্স্যাক্টলি ইজ হ্যাপেনিং?"],
+ ["When did this start?","এটা কখন থেকে শুরু হয়েছে?","হুয়েন ডিড দিস স্টার্ট?"],
+ ["Do you see any error message?","কোনো এরর মেসেজ দেখছেন?","ডু ইউ সি এনি এরর মেসেজ?"],
+ ["Which browser are you using?","কোন ব্রাউজার ব্যবহার করছেন?","হুইচ ব্রাউজার আর ইউ ইউজিং?"],
+ ["Could you send me a screenshot?","একটা স্ক্রিনশট পাঠাবেন?","কুড ইউ সেন্ড মি এ স্ক্রিনশট?"],
+ ["Does it happen every time?","এটা কি প্রতিবার হয়?","ডাজ ইট হ্যাপেন এভরি টাইম?"],
+ ["What did you click before that?","এর আগে কোথায় ক্লিক করেছিলেন?","হোয়াট ডিড ইউ ক্লিক বিফোর দ্যাট?"]],
+ c:[["It just stopped working.","এটা হঠাৎ কাজ করা বন্ধ করে দিল।"],["I see a red message, but I closed it.","একটা লাল মেসেজ দেখেছি, কিন্তু বন্ধ করে দিয়েছি।"],["It started yesterday.","এটা গতকাল থেকে শুরু হয়েছে।"]],
+ tb:"একসাথে একটাই প্রশ্ন করুন। প্রশ্ন ছোট রাখুন। উত্তর না বুঝলে ‘Could you say that again?’ বলুন।",te:"Ask one question at a time and keep it short. If you miss the answer, say 'Could you say that again?'."},
+{id:"sp3",grp:"sup",ic:"🙏",b:"দুঃখ প্রকাশ ও সহানুভূতি",e:"Apologise and show you care",
+ p:[["I'm sorry for the trouble.","অসুবিধার জন্য দুঃখিত।","আইম সরি ফর দ্য ট্রাবল।"],
+ ["I understand how frustrating this is.","এটা কতটা বিরক্তিকর আমি বুঝি।","আই আন্ডারস্ট্যান্ড হাউ ফ্রাস্ট্রেটিং দিস ইজ।"],
+ ["Thank you for your patience.","ধৈর্য ধরার জন্য ধন্যবাদ।","থ্যাংক ইউ ফর ইয়োর পেশেন্স।"],
+ ["I'll help you fix this.","আমি এটা ঠিক করতে সাহায্য করব।","আইল হেল্প ইউ ফিক্স দিস।"],
+ ["Thanks for telling us about this.","আমাদের জানানোর জন্য ধন্যবাদ।","থ্যাংকস ফর টেলিং আস অ্যাবাউট দিস।"],
+ ["Let's solve it together.","চলুন একসাথে সমাধান করি।","লেটস সল্ভ ইট টুগেদার।"]],
+ c:[["This is the third time it's broken!","এটা তৃতীয়বার নষ্ট হলো!"],["I have a deadline today.","আজ আমার ডেডলাইন আছে।"],["Why does this keep happening?","এটা বারবার কেন হচ্ছে?"]],
+ tb:"রাগী ক্লায়েন্টকে আগে শান্ত করুন: ‘I'm sorry’ + ‘I'll help’। যুক্তি দেওয়ার আগে সহানুভূতি। দোষ চাপাবেন না।",te:"With an upset customer: 'I'm sorry' + 'I'll help' first. Empathy before explanation. Don't blame the user."},
+{id:"sp4",grp:"sup",ic:"🪜",b:"ধাপে ধাপে সমাধান বোঝানো",e:"Explain the fix step by step",
+ p:[["Please try these steps.","দয়া করে এই ধাপগুলো চেষ্টা করুন।","প্লিজ ট্রাই দিজ স্টেপস।"],
+ ["First, refresh the page.","প্রথমে পেজ রিফ্রেশ করুন।","ফার্স্ট, রিফ্রেশ দ্য পেজ।"],
+ ["Then, click on Settings.","তারপর সেটিংসে ক্লিক করুন।","দেন, ক্লিক অন সেটিংস।"],
+ ["Finally, try again.","শেষে আবার চেষ্টা করুন।","ফাইনালি, ট্রাই অ্যাগেন।"],
+ ["Did that work?","কাজ হলো কি?","ডিড দ্যাট ওয়ার্ক?"],
+ ["Please clear your browser cache.","ব্রাউজার ক্যাশ পরিষ্কার করুন।","প্লিজ ক্লিয়ার ইয়োর ব্রাউজার ক্যাশ।"],
+ ["Let me know what you see.","কী দেখছেন আমাকে জানান।","লেট মি নো হোয়াট ইউ সি।"]],
+ c:[["Okay, I clicked it. Nothing happened.","ঠিক আছে, ক্লিক করেছি। কিছু হয়নি।"],["Where is the Settings button?","সেটিংস বাটন কোথায়?"],["Can you do it for me?","আপনি কি আমার হয়ে করে দেবেন?"]],
+ tb:"‘First, Then, Finally’ ব্যবহার করুন। প্রতি ধাপে একটাই কাজ। প্রতি ধাপের পরে ‘Did that work?’ জিজ্ঞেস করুন।",te:"Use 'First, Then, Finally'. One action per step. Ask 'Did that work?' after each step."},
+{id:"sp5",grp:"sup",ic:"⏳",b:"সময় নেওয়া ও টিমের সঙ্গে যাচাই",e:"Buy time and check with the team",
+ p:[["Let me check that for you.","আমি এটা দেখে নিচ্ছি।","লেট মি চেক দ্যাট ফর ইউ।"],
+ ["I'm not sure yet. Let me confirm with the team.","এখনো নিশ্চিত না। টিমের সঙ্গে কনফার্ম করি।","আইম নট শিওর ইয়েট। লেট মি কনফার্ম উইথ দ্য টিম।"],
+ ["Can I put you on hold for a minute?","এক মিনিট হোল্ডে রাখতে পারি?","ক্যান আই পুট ইউ অন হোল্ড ফর এ মিনিট?"],
+ ["I'll get back to you by tomorrow.","আমি কাল নাগাদ আপনাকে জানাব।","আইল গেট ব্যাক টু ইউ বাই টুমরো।"],
+ ["I don't want to give you wrong information.","ভুল তথ্য দিতে চাই না।","আই ডোন্ট ওয়ান্ট টু গিভ ইউ রং ইনফরমেশন।"],
+ ["I'll send you an email with the details.","বিস্তারিত ইমেইলে পাঠাব।","আইল সেন্ড ইউ অ্যান ইমেইল উইথ দ্য ডিটেইলস।"]],
+ c:[["Can you tell me right now?","এখনই বলতে পারবেন?"],["How long will it take?","কতক্ষণ লাগবে?"],["Are you sure about that?","আপনি কি নিশ্চিত?"]],
+ tb:"না জানলে আন্দাজে বলবেন না। ‘Let me confirm with the team’ বলুন এবং সময় দিন (by tomorrow)। এতে ক্লায়েন্ট আপনাকে বিশ্বাস করে।",te:"If you don't know, don't guess. Say 'Let me confirm with the team' and give a time. Customers trust honesty."},
+{id:"sp6",grp:"sup",ic:"🎥",b:"Skreno: রেকর্ডিং ও এক্সটেনশন সমস্যা",e:"Skreno: recording and extension issues",
+ p:[["Are you using the latest version of the extension?","এক্সটেনশনের সর্বশেষ ভার্সন ব্যবহার করছেন?","আর ইউ ইউজিং দ্য লেটেস্ট ভার্সন অফ দ্য এক্সটেনশন?"],
+ ["Please allow the microphone permission.","মাইক্রোফোনের অনুমতি দিন।","প্লিজ অ্যালাউ দ্য মাইক্রোফোন পারমিশন।"],
+ ["Is the recording stuck or not starting?","রেকর্ডিং আটকে আছে, না শুরুই হচ্ছে না?","ইজ দ্য রেকর্ডিং স্টাক অর নট স্টার্টিং?"],
+ ["Does it happen on every tab?","সব ট্যাবে কি হচ্ছে?","ডাজ ইট হ্যাপেন অন এভরি ট্যাব?"],
+ ["Please try in a new Chrome window.","নতুন Chrome উইন্ডোতে চেষ্টা করুন।","প্লিজ ট্রাই ইন এ নিউ ক্রোম উইন্ডো।"],
+ ["Could you disable other extensions and try again?","অন্য এক্সটেনশন বন্ধ করে আবার চেষ্টা করবেন?","কুড ইউ ডিজেবল আদার এক্সটেনশনস অ্যান্ড ট্রাই অ্যাগেন?"],
+ ["Please share the video link with us.","ভিডিওর লিংকটা আমাদের পাঠান।","প্লিজ শেয়ার দ্য ভিডিও লিংক উইথ আস।"]],
+ c:[["The recording button does nothing.","রেকর্ড বাটনে ক্লিক করলে কিছু হয় না।"],["My video has no sound.","আমার ভিডিওতে সাউন্ড নেই।"],["Where do I find my recordings?","আমার রেকর্ডিং কোথায় পাব?"]],
+ tb:"এগুলো সাধারণ স্ক্রিন-রেকর্ডার চেক। Skreno-র নির্দিষ্ট ফিচার বা সীমা নিয়ে নিশ্চিত না হলে টিমের সঙ্গে যাচাই করে তারপর বলুন।",te:"These are generic screen-recorder checks. For Skreno-specific features or limits you are unsure about, confirm with the team before answering."},
+{id:"sp7",grp:"sup",ic:"🌐",b:"EzyStudio: সাইট বিল্ড ও পাবলিশ সমস্যা",e:"EzyStudio: building and publishing issues",
+ p:[["Which page are you editing?","কোন পেজ এডিট করছেন?","হুইচ পেজ আর ইউ এডিটিং?"],
+ ["Did you click the Publish button?","পাবলিশ বাটনে ক্লিক করেছেন?","ডিড ইউ ক্লিক দ্য পাবলিশ বাটন?"],
+ ["Please refresh and check again.","রিফ্রেশ করে আবার দেখুন।","প্লিজ রিফ্রেশ অ্যান্ড চেক অ্যাগেন।"],
+ ["Is your domain connected?","আপনার ডোমেইন কি কানেক্ট করা আছে?","ইজ ইয়োর ডোমেইন কানেক্টেড?"],
+ ["Domain changes can take some time.","ডোমেইন বদলাতে কিছুটা সময় লাগতে পারে।","ডোমেইন চেঞ্জেস ক্যান টেক সাম টাইম।"],
+ ["Can you open the site in a private window?","সাইটটা প্রাইভেট উইন্ডোতে খুলবেন?","ক্যান ইউ ওপেন দ্য সাইট ইন এ প্রাইভেট উইন্ডো?"],
+ ["Could you send me the link to your site?","আপনার সাইটের লিংক পাঠাবেন?","কুড ইউ সেন্ড মি দ্য লিংক টু ইয়োর সাইট?"]],
+ c:[["I changed my page, but the site looks old.","পেজ বদলেছি, কিন্তু সাইট পুরনো দেখাচ্ছে।"],["My domain is not working.","আমার ডোমেইন কাজ করছে না।"],["How do I add a new page?","নতুন পেজ কীভাবে যোগ করব?"]],
+ tb:"পাবলিশ, ক্যাশ, ডোমেইন: এই তিনটি আগে জিজ্ঞেস করুন। EzyStudio-র নির্দিষ্ট ধাপ নলেজ বেসে মিলিয়ে নিন; না মিললে টিমকে জিজ্ঞেস করুন।",te:"Ask about publish, cache and domain first. Match EzyStudio-specific steps against the knowledge base; if it doesn't cover it, ask the team."},
+{id:"sp8",grp:"sup",ic:"📡",b:"EzyLive: লাইভ সেশনের অডিও/ভিডিও সমস্যা",e:"EzyLive: live session audio and video issues",
+ p:[["Is the problem with audio, video or screen share?","সমস্যা অডিও, ভিডিও না স্ক্রিন শেয়ারে?","ইজ দ্য প্রবলেম উইথ অডিও, ভিডিও অর স্ক্রিন শেয়ার?"],
+ ["Are you using headphones?","হেডফোন ব্যবহার করছেন?","আর ইউ ইউজিং হেডফোনস?"],
+ ["Please check your internet connection.","ইন্টারনেট কানেকশন চেক করুন।","প্লিজ চেক ইয়োর ইন্টারনেট কানেকশন।"],
+ ["Is your camera allowed in the browser?","ব্রাউজারে ক্যামেরার অনুমতি দেওয়া আছে?","ইজ ইয়োর ক্যামেরা অ্যালাউড ইন দ্য ব্রাউজার?"],
+ ["Could you leave and join again?","বের হয়ে আবার জয়েন করবেন?","কুড ইউ লিভ অ্যান্ড জয়েন অ্যাগেন?"],
+ ["Do other people have the same problem?","অন্যদেরও কি একই সমস্যা?","ডু আদার পিপল হ্যাভ দ্য সেইম প্রবলেম?"],
+ ["What time did the session start?","সেশন কখন শুরু হয়েছিল?","হোয়াট টাইম ডিড দ্য সেশন স্টার্ট?"]],
+ c:[["Nobody can hear me.","কেউ আমার কথা শুনতে পাচ্ছে না।"],["The video keeps freezing.","ভিডিও বারবার আটকে যাচ্ছে।"],["My students can't join.","আমার স্টুডেন্টরা জয়েন করতে পারছে না।"]],
+ tb:"লাইভ সমস্যায় সময় জরুরি। আগে ‘audio, video, না screen share’ আলাদা করুন। EzyLive নিয়ে নির্দিষ্ট তথ্য না জানলে টিমকে জিজ্ঞেস করুন।",te:"Live issues are time-critical. First separate audio, video and screen share. For EzyLive-specific facts you don't have, ask the team."},
+{id:"sp9",grp:"sup",ic:"💳",b:"বিলিং, রিফান্ড ও অ্যাকাউন্ট",e:"Billing, refunds and account questions",
+ p:[["I'll check your account now.","আপনার অ্যাকাউন্ট এখন দেখছি।","আইল চেক ইয়োর অ্যাকাউন্ট নাউ।"],
+ ["Could you tell me the email on your account?","অ্যাকাউন্টের ইমেইলটা বলবেন?","কুড ইউ টেল মি দ্য ইমেইল অন ইয়োর অ্যাকাউন্ট?"],
+ ["I can see your payment here.","আপনার পেমেন্ট এখানে দেখতে পাচ্ছি।","আই ক্যান সি ইয়োর পেমেন্ট হিয়ার।"],
+ ["Refunds are handled by our billing team.","রিফান্ড আমাদের বিলিং টিম দেখে।","রিফান্ডস আর হ্যান্ডলড বাই আওয়ার বিলিং টিম।"],
+ ["I've passed your request to them.","আপনার অনুরোধ তাদের পাঠিয়ে দিয়েছি।","আইভ পাস্ড ইয়োর রিকোয়েস্ট টু দেম।"],
+ ["I can't promise a date, but I'll follow up.","তারিখের প্রতিশ্রুতি দিতে পারব না, তবে ফলো-আপ করব।","আই ক্যান্ট প্রমিস এ ডেট, বাট আইল ফলো আপ।"]],
+ c:[["I was charged twice.","আমার কাছ থেকে দুইবার টাকা কেটেছে।"],["I want a refund.","আমি রিফান্ড চাই।"],["How do I cancel my plan?","আমার প্ল্যান কীভাবে বাতিল করব?"]],
+ tb:"টাকা ও রিফান্ডে কখনও আন্দাজে প্রতিশ্রুতি দেবেন না। ‘I can't promise a date’ বলে ‘I'll follow up’ যোগ করুন। সঠিক নীতি টিমের কাছে যাচাই করুন।",te:"Never promise money or refund dates you can't confirm. Say 'I can't promise a date' + 'I'll follow up'. Check the exact policy with the team."},
+{id:"sp10",grp:"sup",ic:"🐞",b:"বাগ রিপোর্ট ও এস্কালেশন",e:"Report a bug and escalate to the team",
+ p:[["I can reproduce the issue.","আমি সমস্যাটা আবার ঘটাতে পেরেছি।","আই ক্যান রিপ্রোডিউস দ্য ইস্যু।"],
+ ["This looks like a bug.","এটা বাগ মনে হচ্ছে।","দিস লুকস লাইক এ বাগ।"],
+ ["I've reported it to our developers.","ডেভেলপারদের জানিয়েছি।","আইভ রিপোর্টেড ইট টু আওয়ার ডেভেলপার্স।"],
+ ["I'll update you as soon as I hear back.","উত্তর পেলেই আপনাকে জানাব।","আইল আপডেট ইউ অ্যাজ সুন অ্যাজ আই হিয়ার ব্যাক।"],
+ ["For now, you can use this workaround.","আপাতত এই বিকল্প উপায়টি ব্যবহার করতে পারেন।","ফর নাউ, ইউ ক্যান ইউজ দিস ওয়ার্কঅ্যারাউন্ড।"],
+ ["Thank you for the clear details.","পরিষ্কার তথ্য দেওয়ার জন্য ধন্যবাদ।","থ্যাংক ইউ ফর দ্য ক্লিয়ার ডিটেইলস।"]],
+ c:[["So is this a bug?","তাহলে এটা কি বাগ?"],["When will it be fixed?","কবে ঠিক হবে?"],["What should I do until then?","ততদিন কী করব?"]],
+ tb:"বাগ হলে ঠিক হওয়ার তারিখ বলবেন না। বলুন: ‘reported’ + ‘I'll update you’ + সম্ভব হলে workaround। QA হিসেবে এটা আপনার শক্তির জায়গা।",te:"For a bug, don't promise a fix date. Say 'reported' + 'I'll update you' + a workaround if you have one. As a QA, this is your strength."},
+{id:"sp11",grp:"sup",ic:"✅",b:"টিকিট শেষ ও ফলো-আপ",e:"Close the ticket and follow up",
+ p:[["Is it working now?","এখন কি কাজ করছে?","ইজ ইট ওয়ার্কিং নাউ?"],
+ ["Great, I'm glad it's fixed.","দারুণ, ঠিক হয়েছে জেনে ভালো লাগলো।","গ্রেট, আইম গ্ল্যাড ইটস ফিক্সড।"],
+ ["Is there anything else I can help with?","আর কিছুতে সাহায্য করতে পারি?","ইজ দেয়ার এনিথিং এলস আই ক্যান হেল্প উইথ?"],
+ ["I'll close this ticket now.","এখন টিকিটটা বন্ধ করছি।","আইল ক্লোজ দিস টিকেট নাউ।"],
+ ["Please reply anytime if it comes back.","আবার হলে যেকোনো সময় রিপ্লাই দিন।","প্লিজ রিপ্লাই এনিটাইম ইফ ইট কামস ব্যাক।"],
+ ["Thanks for contacting support.","সাপোর্টে যোগাযোগের জন্য ধন্যবাদ।","থ্যাংকস ফর কনট্যাক্টিং সাপোর্ট।"]],
+ c:[["Yes, it works now. Thank you!","হ্যাঁ, এখন কাজ করছে। ধন্যবাদ!"],["No, it's still the same.","না, এখনও একই রকম।"],["That's all. Thanks.","এটুকুই। ধন্যবাদ।"]],
+ tb:"শেষে ‘Is it working now?’ নিশ্চিত করুন। তারপর ‘reply anytime’ বলুন। ভালো শেষ ক্লায়েন্টের মনে থাকে।",te:"Confirm with 'Is it working now?', then say 'reply anytime'. A good ending is what customers remember."},
+{id:"sp12",grp:"prep",ic:"🚀",b:"কলে ঢোকার আগের ৫ মিনিটের প্রস্তুতি",e:"Jump-in prep: 5 minutes before the call",
+ p:[["I've read your ticket already.","আপনার টিকিট আমি আগেই পড়েছি।","আইভ রেড ইয়োর টিকেট অলরেডি।"],
+ ["Let me confirm the problem first.","আগে সমস্যাটা নিশ্চিত করে নিই।","লেট মি কনফার্ম দ্য প্রবলেম ফার্স্ট।"],
+ ["Let me repeat what I understood.","আমি যা বুঝেছি তা আবার বলি।","লেট মি রিপিট হোয়াট আই আন্ডারস্টুড।"],
+ ["Please correct me if I'm wrong.","ভুল হলে ঠিক করে দেবেন।","প্লিজ কারেক্ট মি ইফ আইম রং।"],
+ ["Could you speak a little slower, please?","একটু ধীরে বলবেন?","কুড ইউ স্পিক এ লিটল স্লোয়ার, প্লিজ?"],
+ ["I'll write this down. One moment.","আমি লিখে নিচ্ছি। এক মুহূর্ত।","আইল রাইট দিস ডাউন। ওয়ান মোমেন্ট।"]],
+ c:[["Did you read my message?","আমার মেসেজ পড়েছেন?"],["So you understand the problem?","তাহলে সমস্যাটা বুঝেছেন?"],["Okay, go ahead.","ঠিক আছে, বলুন।"]],
+ tb:"কলের আগে: ১) টিকিট পড়ুন ২) প্রোডাক্ট খুলে রাখুন ৩) নোটপ্যাড খুলুন ৪) ৫টি বাক্য জোরে বলে নিন ৫) পানি খান। ফ্রিজ করলে ‘Let me repeat what I understood’ বলুন।",te:"Before the call: 1) read the ticket 2) open the product 3) open a notepad 4) say 5 phrases aloud 5) drink water. If you freeze, say 'Let me repeat what I understood'."}
+];
+SL.forEach(function(l){window.LESSONS.push(l)});
+
+function sc(id,ic,b,e,who,gb,ge,t){return{id:id,grp:"sup",ic:ic,b:b,e:e,who:who,gb:gb,ge:ge,t:t}}
+var SS=[
+sc("x1","🎥","Skreno: রেকর্ডিং শুরু হচ্ছে না","Skreno: recording will not start",{n:"Sarah",g:"f",ic:"👩‍💻",o:"USA"},"সমস্যা বুঝে ধাপে ধাপে সাহায্য করুন।","Understand the issue and guide step by step.",
+[{c:"Hi, I installed the extension, but the recording does not start.|হাই, এক্সটেনশন ইনস্টল করেছি, কিন্তু রেকর্ডিং শুরু হচ্ছে না।",g:[["sorry","help","trouble","happy","sure","glad"],["what","which","when","tell","see","error","happening"]],need:1,m:["I'm sorry for the trouble. What happens when you click Record?","Sorry about that. Do you see any error message?"]},
+{c:"When I click the button, nothing happens. No error.|বাটনে ক্লিক করলে কিছু হয় না। কোনো এরর নেই।",g:[["browser","chrome","version","update","latest","tab","window","permission","microphone","allow"]],m:["Which browser are you using? Is it Chrome?","Please check the microphone permission and try again."]},
+{c:"I'm on Chrome. I think the microphone is blocked.|আমি Chrome-এ আছি। মনে হয় মাইক্রোফোন ব্লক করা।",g:[["allow","permission","unblock","settings","click","icon","lock","site"],["please","try","first","then"]],need:1,m:["Please click the lock icon near the address bar and allow the microphone.","First, open Settings. Then allow the microphone for this site."]},
+{c:"Okay, I allowed it. Let me try again.|ঠিক আছে, অনুমতি দিয়েছি। আবার চেষ্টা করি।",g:[["great","thanks","thank","okay","ok","sure","take your time","go ahead","let me know","waiting","try"]],m:["Great. Take your time. Let me know what you see.","Thank you. I'll wait."]},
+{c:"It works now! Thank you so much.|এখন কাজ করছে! অনেক ধন্যবাদ।",g:[["glad","welcome","happy","great","anything else","help","reply","close","ticket"]],m:["I'm glad it works. Is there anything else I can help with?","You're welcome. Please reply anytime if it happens again."]}]),
+sc("x2","🌐","EzyStudio: পাবলিশের পর সাইট পুরনো","EzyStudio: site looks old after publishing",{n:"Tom",g:"m",ic:"👨‍🎨",o:"UK"},"পাবলিশ, ক্যাশ ও ডোমেইন জিজ্ঞেস করুন।","Ask about publish, cache and domain.",
+[{c:"Hello. I changed my homepage, but my website still shows the old version.|হ্যালো। হোমপেজ বদলেছি, কিন্তু ওয়েবসাইটে এখনও পুরনো ভার্সন দেখাচ্ছে।",g:[["sorry","help","trouble","sure","happy","let me"],["publish","published","click","save","refresh","cache","check","page"]],need:1,m:["Sorry about that. Did you click the Publish button?","I'll help you. Which page did you edit?"]},
+{c:"Yes, I clicked Publish. It said it was done.|হ্যাঁ, পাবলিশ করেছি। বলল হয়ে গেছে।",g:[["cache","refresh","private","incognito","window","clear","hard","browser","another"]],m:["Please open the site in a private window and check again.","Could you clear your browser cache and refresh?"]},
+{c:"In a private window it still looks old. I use my own domain.|প্রাইভেট উইন্ডোতেও পুরনো। আমি নিজের ডোমেইন ব্যবহার করি।",g:[["domain","dns","connected","link","url","site","address","send","share"]],m:["Is your domain connected? Could you send me the link to your site?","Please send me your site link. I'll check it."]},
+{c:"Sure, it's [my domain]. Is the domain the problem?|ঠিক আছে, এটা [আমার ডোমেইন]। ডোমেইনের সমস্যা কি?",g:[["not sure","check","confirm","team","look","let me","time","moment","hold","maybe","might"]],m:["I'm not sure yet. Let me check and confirm with the team.","Let me check that for you. One moment, please."]},
+{c:"Okay. When can you tell me?|ঠিক আছে। কখন জানাতে পারবেন?",g:[["today","tomorrow","hour","hours","soon","email","minutes","update","back","by"]],m:["I'll get back to you by tomorrow by email.","I'll update you as soon as I hear back from the team."]}]),
+sc("x3","📡","EzyLive: লাইভে কেউ শুনতে পাচ্ছে না","EzyLive: nobody can hear me in the live session",{n:"Priya",g:"f",ic:"👩‍🏫",o:"India"},"অডিও/ভিডিও আলাদা করে সমস্যা বুঝুন।","Separate audio, video and screen share.",
+[{c:"Hi, I'm teaching a live class right now and my students cannot hear me.|হাই, আমি এখন লাইভ ক্লাস নিচ্ছি আর স্টুডেন্টরা আমার কথা শুনতে পাচ্ছে না।",g:[["sorry","help","quick","right away","sure","let me","trouble"],["audio","mic","microphone","video","sound","headphones","check","allow"]],need:1,m:["I'm sorry. Let me help right away. Is your microphone allowed in the browser?","Sorry about that. Are you using headphones?"]},
+{c:"The microphone looks allowed. I can see the video fine.|মাইক অনুমতি পাওয়া মনে হচ্ছে। ভিডিও ঠিক দেখছি।",g:[["leave","join","again","refresh","reload","rejoin","restart","reconnect","internet","connection","headphones","another","device"]],m:["Could you leave and join the session again?","Please check your internet connection and refresh."]},
+{c:"I joined again. The students say they still can't hear.|আবার জয়েন করেছি। স্টুডেন্টরা বলছে এখনও শুনছে না।",g:[["other","everyone","all","students","same","only","some","many","browser","chrome","which"]],m:["Do all students have the same problem?","Which browser are you using?"]},
+{c:"All of them. What should I do? The class is live!|সবাই। আমি কী করব? ক্লাস চলছে!",g:[["escalate","team","developer","developers","report","urgent","check","workaround","meanwhile","for now","chat","type","urgently","help"]],m:["I'll report this to the team now. For now, you can use the chat.","I understand it's urgent. I'm checking with the team right now."]},
+{c:"Okay. Please tell me as soon as you know.|ঠিক আছে। জানলেই আমাকে জানাবেন।",g:[["update","inform","tell","let you know","as soon","email","message","promise","will","sure","back"]],m:["Yes, I'll update you as soon as I hear back.","I'll message you here as soon as I know."]}]),
+sc("x4","💳","বিলিং: দুইবার টাকা কেটেছে","Billing: charged twice",{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},"শান্ত থাকুন। প্রতিশ্রুতি দেবেন না, ফলো-আপ করুন।","Stay calm. Don't over-promise; follow up.",
+[{c:"I was charged twice this month. This is not acceptable!|এই মাসে আমার কাছ থেকে দুইবার টাকা কেটেছে। এটা মেনে নেওয়া যায় না!",g:[["sorry","apolog","understand","frustrat","trouble"],["help","check","look","fix","account","solve"]],need:1,m:["I'm sorry. I understand how frustrating this is. I'll check it now.","I'm very sorry for the trouble. Let me look at your account."]},
+{c:"Please be quick. What do you need from me?|দয়া করে তাড়াতাড়ি করুন। আমার কাছ থেকে কী লাগবে?",g:[["email","account","name","invoice","receipt","screenshot","date","amount","transaction","payment"]],m:["Could you tell me the email on your account?","Could you send me a screenshot of both payments?"]},
+{c:"My email is [email]. I sent you the screenshot.|আমার ইমেইল [email]। স্ক্রিনশট পাঠিয়েছি।",g:[["see","found","received","thanks","thank","got","checking","check","payment","here"]],m:["Thank you. I can see your payments here.","Thanks, I received the screenshot. Let me check."]},
+{c:"So, will I get my money back? When?|তাহলে টাকা ফেরত পাব? কবে?",g:[["billing","team","passed","refund","handled","can't promise","cannot promise","not sure","confirm","follow up","check","request"]],m:["Refunds are handled by our billing team. I've passed your request to them.","I can't promise a date, but I'll follow up with you."]},
+{c:"Fine. Please make sure someone replies to me.|ঠিক আছে। কেউ যেন আমাকে উত্তর দেয় নিশ্চিত করবেন।",g:[["will","follow","update","email","reply","promise","sure","thank","thanks","sorry"]],m:["I will. I'll follow up and update you by email.","Yes, I'll make sure. Thank you for your patience."]}]),
+sc("x5","🐞","বাগ পেলে ক্লায়েন্টকে জানানো","Tell a customer it is a bug",{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},"বাগ হলে তারিখ না দিয়ে আপডেটের কথা দিন।","If it's a bug, promise updates, not dates.",
+[{c:"Hi, the export button gives me a blank file. Is it just me?|হাই, এক্সপোর্ট বাটন ফাঁকা ফাইল দিচ্ছে। শুধু আমার ক্ষেত্রেই কি?",g:[["sorry","thanks","thank","happy","let me","sure","help","trouble"],["steps","how","when","what","browser","click","try","reproduce","screenshot","error"]],need:1,m:["Thanks for telling us. What steps did you follow before that?","I'm sorry for the trouble. Which browser are you using?"]},
+{c:"I click Export, wait five seconds, and the file is empty.|এক্সপোর্টে ক্লিক করি, পাঁচ সেকেন্ড অপেক্ষা করি, ফাইল খালি।",g:[["reproduce","same","see","tried","tested","looks like","bug","issue","problem","confirm","also"]],m:["I tried the same steps and I can reproduce the issue.","This looks like a bug. Let me confirm it."]},
+{c:"So it's a bug? When will you fix it?|তাহলে এটা বাগ? কবে ঠিক করবেন?",g:[["reported","report","developers","team","passed","sent","escalat"],["can't promise","cannot promise","not sure","update","soon","hear back","follow"]],need:1,m:["Yes, I've reported it to our developers.","I can't promise a date, but I'll update you as soon as I hear back."]},
+{c:"What can I do in the meantime?|এর মধ্যে আমি কী করতে পারি?",g:[["workaround","for now","meanwhile","try","use","instead","another","please","option","way"]],m:["For now, you can use this workaround: [workaround].","Please try another way for now. Let me check the best option."]},
+{c:"Okay, thank you for being clear.|ঠিক আছে, স্পষ্ট করে বলার জন্য ধন্যবাদ।",g:[["welcome","thank","thanks","anything else","help","reply","update","email","patience"]],m:["You're welcome. Thank you for your patience.","Thanks for the clear details. Please reply anytime."]}]),
+sc("x6","💡","ফিচার রিকোয়েস্ট ও না-জানা প্রশ্ন","Feature request and questions you can't answer",{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},"না জানলে আন্দাজ করবেন না। টিমের সঙ্গে যাচাই করুন।","If you don't know, don't guess. Check with the team.",
+[{c:"Hi. Does your product have a feature to schedule things automatically?|হাই। আপনাদের প্রোডাক্টে কি অটোমেটিক শিডিউল করার ফিচার আছে?",g:[["not sure","let me check","check","confirm","team","don't want","know","find out","moment","look"]],m:["I'm not sure yet. Let me check and confirm with the team.","Let me check that for you. I don't want to give you wrong information."]},
+{c:"Okay. While you check, can you tell me what it costs?|ঠিক আছে। আপনি যখন দেখছেন, দাম কত বলবেন?",g:[["pricing","price","plan","plans","billing","page","website","email","send","confirm","check","details","not sure"]],m:["I'll send you the pricing details by email after I confirm.","Let me confirm the exact price first. I'll email you the details."]},
+{c:"If it doesn't exist, can you add it?|না থাকলে আপনারা কি যোগ করতে পারবেন?",g:[["request","suggest","suggestion","idea","product team","team","pass","share","note","noted","forward","feedback","can't promise","cannot promise"]],m:["I can't promise, but I'll pass your idea to the product team.","Thanks for the suggestion. I'll share it with the team."]},
+{c:"Fine. How will I know the answer?|ঠিক আছে। উত্তর কীভাবে জানব?",g:[["email","tomorrow","today","hours","update","back","message","reply","here","by","let you know"]],m:["I'll get back to you by email by tomorrow.","I'll update you here as soon as I know."]}]),
+sc("x7","🤝","Skreno অ্যাফিলিয়েট প্রশ্ন","Skreno affiliate program question",{n:"Sarah",g:"f",ic:"👩‍💻",o:"USA"},"ইতিবাচক থাকুন। নির্দিষ্ট সংখ্যা/শর্ত না জানলে যাচাই করুন।","Stay positive. Confirm exact numbers and terms.",
+[{c:"Hi, I make tutorial videos. Do you have an affiliate program?|হাই, আমি টিউটোরিয়াল ভিডিও বানাই। আপনাদের কি অ্যাফিলিয়েট প্রোগ্রাম আছে?",g:[["yes","we do","have","affiliate","program","sure","happy","great"]],m:["Yes, we have an affiliate program. I'm happy to help.","Yes, we do. Thanks for your interest."]},
+{c:"Nice. How does it work, and how much can I earn?|ভালো। এটা কীভাবে কাজ করে, আর কত আয় করতে পারব?",g:[["confirm","check","details","exact","terms","team","link","page","send","email","let me","share"]],m:["Let me confirm the exact details with the team before I answer.","I'll send you the program details and terms by email."]},
+{c:"How do I join? Do I need to pay anything?|কীভাবে জয়েন করব? কিছু কি দিতে হবে?",g:[["sign up","join","apply","link","dashboard","page","form","register","account","check","confirm","not sure"]],m:["You can join from your dashboard. Let me confirm if there are any fees.","I'll send you the sign-up link. Let me confirm the steps."]},
+{c:"Great. Can I share it on YouTube and social media?|দারুণ। ইউটিউব আর সোশ্যাল মিডিয়ায় শেয়ার করতে পারব?",g:[["yes","sure","think so","should","confirm","check","terms","rules","team","guidelines","let me","allowed"]],m:["I think so, but let me confirm the rules with the team.","Let me check the terms for sharing and get back to you."]}])
+];
+SS.forEach(function(s){window.SCEN.push(s)});
+})();
 (function(){
 const BASE={went:"go",saw:"see",did:"do",sent:"send",got:"get",made:"make",found:"find",came:"come",took:"take",gave:"give",told:"tell",wrote:"write"};
 const DBL=["run","get","sit","stop","plan","begin"];
@@ -344,12 +508,20 @@ async function copy(t){try{await navigator.clipboard.writeText(t);return true}ca
 /* ---------- speech ---------- */
 let voices=[];function loadV(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=()=>{loadV();if(V.sub==="settings")render()}}
+function vScore(v){const n=v.name||"";let x=0;
+ if(/natural|neural/i.test(n))x+=70;if(/online/i.test(n))x+=20;if(/premium|enhanced|siri/i.test(n))x+=55;
+ if(/microsoft.*(aria|jenny|guy|sonia|ryan|libby|davis|emma|brian|andrew|ava)/i.test(n))x+=30;
+ if(/google/i.test(n))x+=25;if(/samantha|ava|serena|daniel|karen|moira|tessa|oliver/i.test(n))x+=15;
+ if(/espeak|compact|festival/i.test(n))x-=40;
+ if(v.localService===false&&navigator.onLine===false)x-=200;
+ return x}
+function rankV(list){return list.slice().sort((a,b)=>vScore(b)-vScore(a))}
 function pickVoice(g){
  const en=voices.filter(v=>/^en/i.test(v.lang));
  if(S.voice){const v=voices.find(v=>v.name===S.voice);if(v)return v}
  const acc=en.filter(v=>v.lang.replace("_","-").toLowerCase().indexOf(S.accent.toLowerCase())===0);
- const pool=acc.length?acc:en;
- if(g&&pool.length>1){const re=g==="m"?/(^|[^e])male|david|mark|daniel|alex|guy|james|george|ryan|fred|tom|oliver|ravi/i:/female|zira|samantha|emma|susan|hazel|aria|jenny|karen|victoria|libby|sonia|natasha/i;const x=pool.find(v=>re.test(v.name)&&(g==="f"||!/female/i.test(v.name)));if(x)return x}
+ const pool=rankV(acc.length?acc:en);
+ if(g&&pool.length>1){const re=g==="m"?/(^|[^e])male|david|mark|daniel|alex|guy|james|george|ryan|fred|tom|oliver|ravi|brian|andrew|davis/i:/female|zira|samantha|emma|susan|hazel|aria|jenny|karen|victoria|libby|sonia|natasha|ava|serena|moira/i;const x=pool.find(v=>re.test(v.name)&&(g==="f"||!/female/i.test(v.name)));if(x)return x}
  return pool[0]||null}
 function speak(text,o){o=o||{};if(!("speechSynthesis" in window)){toast(T("এই ব্রাউজারে ভয়েস নেই","No voice in this browser"));return}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice(o.g);if(v){u.voice=v;u.lang=v.lang}else u.lang=S.accent;u.rate=o.rate||S.rate;u.pitch=o.pitch||1;speechSynthesis.speak(u)}catch(e){}}
@@ -406,10 +578,12 @@ function vToday(){
  '<div class="card"><b>🆘 '+T("মিটিংয়ে আটকে গেলে এই ৩টি বলুন","If you freeze in a meeting, say one of these")+'</b>'+["Sorry, could you say that again?","Could you speak a little slower, please?","Let me think for a second."].map(x=>'<div class="ph" style="box-shadow:none;background:var(--chip);margin:8px 0 0"><div class="en" style="font-size:16px">'+x+'</div><div class="btns">'+btnHear(x)+'</div></div>').join("")+'</div>'+
  (wt?'<h2>'+T("আপনার দুর্বল জায়গা","Your weak spot")+'</h2><button class="row" data-a="go" data-x="more|topic|'+wt.id+'"><span class="ico">'+wt.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?wt.b:wt.e)+'</b><i>'+T("আপনার লেখায় এটা সবচেয়ে বেশি এসেছে। ১ মিনিটে দেখে নিন।","Most common in your writing. Take 1 minute to read.")+'</i></span></button>':"");
 }
+const GH={sup:["🎧 সাপোর্ট ইঞ্জিনিয়ার: Skreno · EzyLive · EzyStudio","🎧 Support engineer: Skreno · EzyLive · EzyStudio"],prep:["🚀 জাম্প-ইন প্রস্তুতি","🚀 Jump-in prep"]};
+function grpH(x,prev,k){const g=x.grp||"";if(!g||(prev&&(prev.grp||"")===g)||(!prev&&!g))return"";const t=GH[g];return t?'<h2 style="margin-top:18px">'+esc(S.lang==="bn"?t[0]:t[1])+'</h2>':""}
 function vLearn(){
  if(V.sub==="lesson")return vLesson();if(V.sub==="quiz")return vQuiz();
- const d=Object.keys(S.done).length;
- return '<div class="card"><b>'+T("শূন্য থেকে ক্লায়েন্ট মিটিং","From zero to client meetings")+'</b><div class="bar" style="margin:8px 0"><div style="width:'+(d/L.length*100)+'%"></div></div><span style="color:var(--mut);font-size:14px">'+nb(d)+'/'+nb(L.length)+' '+T("পাঠ শেষ। ক্রমানুসারে করুন।","lessons done. Follow the order.")+'</span></div>'+L.map((l,i)=>'<button class="row" data-a="go" data-x="learn|lesson|'+l.id+'"><span class="ico">'+l.ic+'</span><span class="t"><b>'+nb(i+1)+". "+esc(S.lang==="bn"?l.b:l.e)+'</b><i>'+esc(S.lang==="bn"?l.e:l.b)+'</i></span>'+(S.done[l.id]?'<span class="pill">✓</span>':"")+'</button>').join("");
+ const CL=L.filter(l=>!l.grp),d=CL.filter(l=>S.done[l.id]).length,SL=L.filter(l=>l.grp),sd=SL.filter(l=>S.done[l.id]).length;
+ return '<div class="card"><b>'+T("শূন্য থেকে ক্লায়েন্ট মিটিং","From zero to client meetings")+'</b><div class="bar" style="margin:8px 0"><div style="width:'+(d/CL.length*100)+'%"></div></div><span style="color:var(--mut);font-size:14px">'+nb(d)+'/'+nb(CL.length)+' '+T("পাঠ শেষ। ক্রমানুসারে করুন।","lessons done. Follow the order.")+'<br>'+T('সাপোর্ট পাঠ: ','Support lessons: ')+nb(sd)+'/'+nb(SL.length)+'</span></div>'+L.map((l,i)=>grpH(l,L[i-1],"learn")+'<button class="row" data-a="go" data-x="learn|lesson|'+l.id+'"><span class="ico">'+l.ic+'</span><span class="t"><b>'+nb(i+1)+". "+esc(S.lang==="bn"?l.b:l.e)+'</b><i>'+esc(S.lang==="bn"?l.e:l.b)+'</i></span>'+(S.done[l.id]?'<span class="pill">✓</span>':"")+'</button>').join("");
 }
 function vLesson(){
  const l=L.find(x=>x.id===V.arg);V.res=V.res||{};V.rev=V.rev||{};
@@ -445,7 +619,7 @@ A.qnext=()=>{V.i++;V.sel=null;V.fb=null;V.draft="";render();speakQ()};
 function vTalk(){
  if(V.sub==="chat")return vChat();
  return '<div class="card"><b>'+T("আপনার প্র্যাকটিস ক্লায়েন্ট","Your practice client")+'</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">'+T("ক্লায়েন্ট কথা বলবে (শব্দ)। আগে শুনুন, না বুঝলে আবার/ধীরে শুনুন। তারপর টাইপ করে বা মাইকে উত্তর দিন। ভুল হলে সাথে সাথে ঠিক করে দেবে।","The client speaks (audio). Listen first, replay or slow it down. Then answer by typing or mic. Mistakes are corrected right away.")+'</p></div>'+
- SC.map(s=>{const b=S.chats.filter(c=>c.sid===s.id).sort((a,b)=>b.pass-a.pass)[0];return '<button class="row" data-a="go" data-x="talk|chat|'+s.id+'"><span class="ico">'+s.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?s.b:s.e)+'</b><i>'+s.who.ic+' '+s.who.n+' ('+s.who.o+') · '+esc(S.lang==="bn"?s.gb:s.ge)+'</i></span>'+(b?'<span class="pill">'+nb(b.pass)+'/'+nb(b.total)+'</span>':"")+'</button>'}).join("");
+ SC.map((s,i)=>{const b=S.chats.filter(c=>c.sid===s.id).sort((a,b)=>b.pass-a.pass)[0];return grpH(s,SC[i-1],"talk")+'<button class="row" data-a="go" data-x="talk|chat|'+s.id+'"><span class="ico">'+s.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?s.b:s.e)+'</b><i>'+s.who.ic+' '+s.who.n+' ('+s.who.o+') · '+esc(S.lang==="bn"?s.gb:s.ge)+'</i></span>'+(b?'<span class="pill">'+nb(b.pass)+'/'+nb(b.total)+'</span>':"")+'</button>'}).join("");
 }
 function startChat(sid){const sc=SC.find(s=>s.id===sid);V={tab:"talk",sub:"chat",arg:sid,parent:{tab:"talk"},c:{i:0,tries:0,rows:[],log:[],rev:0,bn:false,fb:null,pass:0,peeks:0,iss:[],help:false,next:false,end:false,conf:null},draft:""};render();setTimeout(()=>speak(clientEn(sc,0),{g:sc.who.g,pitch:sc.who.g==="m"?.92:1.08}),200)}
 const REACT=["Great, thanks.","Okay, got it.","Perfect.","Alright, good."];
@@ -551,11 +725,14 @@ A.cpy=async()=>toast(await copy(PROMPT)?T("কপি হয়েছে ✓","Co
 function vSet(){
  const en=voices.filter(v=>/^en/i.test(v.lang));
  return '<div class="card"><b>'+T("আপনার নাম","Your name")+'</b><input type="text" id="nm" value="'+esc(S.name)+'"><h3>'+T("অ্যাকসেন্ট","Accent")+'</h3><select id="acc">'+[["en-US","US"],["en-GB","UK"],["en-AU","Australia"],["en-IN","India"]].map(a=>'<option value="'+a[0]+'" '+(S.accent===a[0]?"selected":"")+'>'+a[1]+'</option>').join("")+'</select>'+
- '<h3>'+T("ভয়েস (ডিভাইস থেকে)","Voice (from your device)")+'</h3><select id="vc"><option value="">'+T("অটো","Auto")+'</option>'+en.map(v=>'<option value="'+esc(v.name)+'" '+(S.voice===v.name?"selected":"")+'>'+esc(v.name)+' ('+v.lang+')</option>').join("")+'</select>'+(en.length?"":'<div class="warn">'+T("এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি। ফোন/কম্পিউটারের সেটিংসে ‘Text-to-speech’ থেকে English ভয়েস ইনস্টল করুন।","No English voice found. Install an English voice in your device's text-to-speech settings.")+'</div>')+
+ '<h3>'+T("ভয়েস (ডিভাইস থেকে)","Voice (from your device)")+'</h3><select id="vc"><option value="">'+T("অটো (সেরাটা বাছবে)","Auto (picks the best)")+'</option>'+rankV(en).map(v=>'<option value="'+esc(v.name)+'" '+(S.voice===v.name?"selected":"")+'>'+esc(v.name)+' ('+v.lang+')'+(vScore(v)>=50?" ★":"")+'</option>').join("")+'</select>'+(en.length?"":'<div class="warn">'+T("এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি। ফোন/কম্পিউটারের সেটিংসে ‘Text-to-speech’ থেকে English ভয়েস ইনস্টল করুন।","No English voice found. Install an English voice in your device's text-to-speech settings.")+'</div>')+
+ (en.length?'<h3>'+T("সেরা ভয়েস (এই ডিভাইসে)","Best voices on this device")+'</h3>'+rankV(en).slice(0,3).map(v=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><span>'+esc(v.name)+(vScore(v)>=50?" ★":"")+'</span><button class="btn sm" data-a="vtv" data-x="'+esc(v.name)+'">🔊</button></div>').join(""):"")+
+ '<div class="tipb" style="margin-top:8px">'+T("★ = প্রাকৃতিক/নিউরাল ধরনের ভয়েস, মানুষের মতো শোনায়। এই অ্যাপ ডিভাইসের ভয়েস ব্যবহার করে। ‘AI ক্লোন ভয়েস’ এখানে বানানো সম্ভব নয় (এর জন্য অনলাইন সার্ভিস ও API কি লাগে)। বেশি মানুষের মতো ভয়েসের জন্য: Windows-এ Edge ব্রাউজারে ‘Natural’ ভয়েস; Android-এ Google TTS-এর ভালো ভয়েস; iPhone-এ Settings → Accessibility → Spoken Content → Voices-এ Enhanced/Premium (পথ ভার্সনভেদে আলাদা হতে পারে)।","★ = natural/neural-type voices that sound more human. This app uses your device's voices. A true 'AI clone voice' can't be built in here (it needs an online service and an API key). For the most human sound: Edge on Windows has 'Natural' voices; Android has better Google TTS voices; on iPhone add Enhanced/Premium voices in Settings → Accessibility → Spoken Content → Voices (exact paths can differ by version).")+'</div>'+
  '<h3>'+T("কথার গতি: ","Speech speed: ")+'<span id="rv">'+S.rate+'</span></h3><input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="'+S.rate+'" style="width:100%"><div class="btns"><button class="btn" data-a="vtest">🔊 '+T("টেস্ট","Test")+'</button></div></div>'+
  '<div class="card"><b>'+T("ভাষা","Language")+'</b><div class="btns"><button class="btn '+(S.lang==="bn"?"pri":"")+'" data-a="lang" data-x="bn">বাংলা</button><button class="btn '+(S.lang==="en"?"pri":"")+'" data-a="lang" data-x="en">English</button></div></div>'+
  '<div class="card"><b>'+T("অফলাইন ও ইনস্টল","Offline and install")+'</b><p style="font-size:14px;margin:4px 0">'+T("একবার অনলাইনে খুলুন, তারপর ইন্টারনেট ছাড়াই চলবে। ফোনে Chrome মেনু → ‘Add to Home screen’। ভয়েস আপনার ডিভাইসের। মাইক (বলা) কিছু ব্রাউজারে ইন্টারনেট চায়, না পেলে টাইপ করুন।","Open it once online, then it works without internet. On a phone: Chrome menu → 'Add to Home screen'. Voices come from your device. The mic may need internet in some browsers; type if it doesn't work.")+'</p></div>'+
  '<div class="card"><button class="btn bad" data-a="reset">'+T("সব ডেটা মুছুন","Reset all data")+'</button></div>'}
+A.vtv=(x)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Hi, this is Jashim from the support team. How can I help you today?");const v=voices.find(v=>v.name===x);if(v){u.voice=v;u.lang=v.lang}u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}};
 A.vtest=()=>speak("Hi, thanks for joining. Can you hear me okay?",{});
 A.reset=()=>{if(confirm(T("সব অগ্রগতি মুছে যাবে। নিশ্চিত?","All progress will be erased. Sure?"))){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="acc"){S.accent=e.target.value;S.voice="";save();render()}if(id==="vc"){S.voice=e.target.value;save()}});
