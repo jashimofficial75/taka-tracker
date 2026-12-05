@@ -1,1 +1,62 @@
-{"name": "Support Talk · সাপোর্ট টক", "short_name": "Support Talk", "description": "Offline English practice for support calls: Skreno, EzyStudio, EzyLive", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#f4f0ff", "theme_color": "#6d3ff2", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+ "name": "Support Talk · সাপোর্ট টক",
+ "short_name": "Support Talk",
+ "description": "Offline English practice for support calls: Skreno, EzyStudio, EzyLive",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f4f0ff",
+ "theme_color": "#6d3ff2",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/taka-tracker/english-support/",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "lang": "en",
+ "dir": "ltr",
+ "shortcuts": [
+  {
+   "name": "Start live call",
+   "short_name": "Live call",
+   "url": "./?live=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Support cheat sheet",
+   "short_name": "Cheat sheet",
+   "url": "./?go=cheat",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
