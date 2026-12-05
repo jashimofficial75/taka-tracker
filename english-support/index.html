@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support Talk · সাপোর্ট টক</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6d3ff2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Support Talk">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f2f7f5;--card:#fff;--ink:#14211d;--mut:#5b6e68;--line:#dbe7e2;--chip:#e6f0ec;--ac:#0e7c66;--ac2:#d9f1ea;--warn:#c8651a;--bad:#c0392b;--ok:#1d8a4b;--sh:0 1px 2px rgba(10,50,40,.06),0 4px 14px rgba(10,50,40,.07);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1514;--card:#17201e;--ink:#e8f1ee;--mut:#9db2ab;--line:#26332f;--chip:#1f2b28;--ac:#3fc3a6;--ac2:#173a33;--warn:#f0a35e;--bad:#ff8c7d;--ok:#6fd49a;--sh:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Kalpurush",sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+.shell{max-width:720px;margin:0 auto;padding:0 14px calc(92px + var(--bot));min-height:100dvh}
+header{position:sticky;top:0;z-index:4;margin:0 -14px;padding:calc(10px + var(--top)) 14px 8px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;gap:8px}
+h1{font-size:20px;margin:0;flex:1;line-height:1.25}h1 small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+h2{font-size:17px;margin:18px 2px 8px}h3{font-size:14px;margin:14px 0 6px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.back{border:0;background:var(--card);box-shadow:var(--sh);border-radius:50%;width:38px;height:38px;font-size:18px}
+.lang{display:flex;background:var(--card);border-radius:999px;padding:3px;box-shadow:var(--sh)}.lang button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;color:var(--mut)}.lang button.on{background:var(--ac);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:0 0 10px;box-shadow:var(--sh)}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:18px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--sh)}
+.ico{flex:0 0 44px;height:44px;border-radius:14px;background:var(--ac2);display:grid;place-items:center;font-size:22px}
+.row .t{flex:1;min-width:0}.row .t b{display:block;line-height:1.3}.row .t i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--ac2);color:var(--ac)}
+.hero{background:linear-gradient(145deg,#12a085,#0a5c4c);color:#fff;border-radius:22px;padding:18px;margin:6px 0 12px;box-shadow:0 8px 22px rgba(10,92,76,.25)}
+.hero b{font-size:22px;display:block;line-height:1.3}.hero span{opacity:.92;font-size:14px}
+.stats{display:flex;gap:8px;margin-top:12px}.stats div{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px}.stats b{display:block;font-size:20px}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--sh)}
+.step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:800}.step.done .n{background:var(--ok);color:#fff}.step .t{flex:1}.step .t i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.btn{border:0;border-radius:14px;padding:11px 14px;min-height:44px;background:var(--chip);font-weight:700}.btn.pri{background:var(--ac);color:#fff}.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}.btn.bad{background:var(--bad);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns .btn{flex:1 1 auto}
+.ph{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh)}.ph .en{font-size:18px;font-weight:700;line-height:1.35}.ph .bn{color:var(--mut);margin-top:2px}.ph .pr{margin-top:4px;color:var(--ac);font-size:14px;font-weight:600}
+.warn{background:#fdf0e1;color:#7a3d05;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}@media(prefers-color-scheme:dark){.warn{background:#3a2a16;color:#f6d3ab}}
+.tipb{background:var(--ac2);border-radius:14px;padding:11px 13px;font-size:14.5px;margin:10px 0}
+textarea,input[type=text],input[type=search],select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}.w-ok{background:#d6f2df;color:#10532a;border-radius:5px;padding:0 3px}.w-no{background:#fbd9d4;color:#7a2118;border-radius:5px;padding:0 3px}
+@media(prefers-color-scheme:dark){.w-ok{background:#1b4a2e;color:#b6efc9}.w-no{background:#5a2620;color:#ffc2b9}}
+.fx{display:grid;gap:6px;margin:6px 0}.fx div{background:var(--chip);border-radius:12px;padding:9px 12px;font-size:15px}.fx s{color:var(--bad)}.fx b{color:var(--ok)}.fx small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.chat{display:grid;gap:10px;margin:8px 0}.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:16px}.msg.c{background:var(--card);box-shadow:var(--sh);justify-self:start;border-bottom-left-radius:5px}.msg.u{background:var(--ac);color:#fff;justify-self:end;border-bottom-right-radius:5px}.msg small{display:block;opacity:.75;font-size:12px}
+.hid{letter-spacing:3px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:6px -14px 8px;padding:2px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;border:0;background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;box-shadow:var(--sh);white-space:nowrap}
+.bar{height:10px;border-radius:6px;background:var(--chip);overflow:hidden}.bar div{height:100%;background:var(--ac)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px}.opt.ok2{border-color:var(--ok);background:#d6f2df;color:#10532a}.opt.no2{border-color:var(--bad);background:#fbd9d4;color:#7a2118}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--bot)}
+nav div{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;background:transparent;color:var(--mut);padding:8px 0 7px;font-size:11.5px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button span{font-size:22px;line-height:1}nav button.on{color:var(--ac);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--bot));transform:translateX(-50%);background:#14211d;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:90%}
+.big{font-size:30px;font-weight:800;text-align:center;margin:8px 0}
+a{color:var(--ac);font-weight:700}
+.sticky{position:sticky;bottom:calc(66px + var(--bot));background:var(--bg);padding:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body.sup{--ac:#6d3ff2;--ac2:#ece5ff}@media(prefers-color-scheme:dark){body.sup{--ac:#a28cff;--ac2:#2a2250}}
+.callbar{display:flex;align-items:center;gap:10px;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:10px 12px;margin:6px 0}
+.callbar .av{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:0 0 52px;box-shadow:0 0 0 3px var(--ac2)}
+.callbar .who{flex:1;min-width:0;line-height:1.3}.callbar .who b{display:block}.callbar .who span{font-size:13px;color:var(--mut)}
+.tm{background:var(--ac2);color:var(--ink);border-radius:10px;padding:4px 8px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.endc{width:44px;height:44px;border-radius:50%;border:0;background:#e24a4a;color:#fff;font-size:20px;transform:rotate(135deg)}
+.msg.c.cur,.msg.c{background:var(--ac);color:#fff;box-shadow:none}.msg.c .hid{color:#e6dcff}.msg.c small{color:#d9ccff;display:block}
+.msg .bnl{color:#efe8ff;font-size:14px;margin-top:6px}.msg .mb{display:flex;gap:6px;margin-top:8px}.msg .mb button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;min-width:42px;min-height:36px;font-size:17px}
+.msg.u{background:var(--card);color:var(--ink);box-shadow:var(--sh)}.msg .sc{display:flex;align-items:center;gap:8px;margin-top:6px}
+.ring{--p:80;position:relative;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}.ring i{position:absolute;inset:4px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800}
+.dock{display:flex;justify-content:space-around;align-items:flex-end;margin:14px 0 4px}.dock .dk{border:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;width:72px;min-height:64px;font-size:12.5px;font-weight:700;display:grid;place-items:center;padding:8px 4px}.dock .dk span{font-size:22px}
+.hw{display:grid;justify-items:center;gap:6px}.hw small{background:var(--ac);color:#fff;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700}
+.holdb{width:88px;height:88px;border-radius:28px;border:0;background:var(--ac);color:#fff;font-size:36px;box-shadow:0 8px 18px rgba(80,50,200,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.holdb.on{background:#e24a4a;transform:scale(1.08)}
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+<nav><div id="nav"></div></nav>
+<script src="../english-client/support-data.js"></script>
+<script>
+window.APP_ID="support";window.__x=1;
+window.LESSONS=[
+{id:"l1",ic:"👋",b:"হ্যালো ও নিজের পরিচয়",e:"Hello and introduce yourself",
+ p:[["Hi, this is Jashim.","হ্যালো, আমি জাশিম বলছি।","হাই, দিস ইজ জাশিম।"],
+ ["Nice to meet you.","আপনার সঙ্গে পরিচিত হয়ে ভালো লাগলো।","নাইস টু মিট ইউ।"],
+ ["I'm a QA engineer.","আমি একজন QA ইঞ্জিনিয়ার।","আইম এ কিউ-এ ইঞ্জিনিয়ার।"],
+ ["I work at Appifylab in Bangladesh.","আমি বাংলাদেশে Appifylab-এ কাজ করি।","আই ওয়ার্ক অ্যাট অ্যাপিফাইল্যাব ইন বাংলাদেশ।"],
+ ["How are you today?","আজ কেমন আছেন?","হাউ আর ইউ টুডে?"],
+ ["I'm good, thank you.","আমি ভালো, ধন্যবাদ।","আইম গুড, থ্যাংক ইউ।"]],
+ c:[["Hi Jashim, thanks for joining. How's your day going?","হাই জাশিম, জয়েন করার জন্য ধন্যবাদ। আপনার দিন কেমন যাচ্ছে?"],["Great to meet you. Can you hear me okay?","আপনার সঙ্গে দেখা হয়ে ভালো লাগলো। আমার কথা ঠিকঠাক শুনতে পাচ্ছেন?"],["Could you introduce yourself quickly?","একটু তাড়াতাড়ি নিজের পরিচয় দেবেন?"]],
+ tb:"ছোট বাক্যই যথেষ্ট। নাম + কাজ + কোম্পানি, এই তিনটি বললেই পরিচয় শেষ। লম্বা বাক্য বানানোর দরকার নেই।",te:"Short sentences are enough. Name + job + company, and your introduction is done. No long sentences needed."},
+{id:"l2",ic:"🆘",b:"না বুঝলে যা বলবেন (সবচেয়ে জরুরি)",e:"What to say when you don't understand (most important)",
+ p:[["Sorry, could you say that again?","দুঃখিত, আবার বলবেন?","সরি, কুড ইউ সে দ্যাট অ্যাগেন?"],
+ ["Could you speak a little slower, please?","একটু ধীরে বলবেন?","কুড ইউ স্পিক এ লিটল স্লোয়ার, প্লিজ?"],
+ ["I didn't catch that. Could you repeat it?","ধরতে পারিনি, আবার বলবেন?","আই ডিডন্ট ক্যাচ দ্যাট। কুড ইউ রিপিট ইট?"],
+ ["Do you mean the login page?","আপনি কি লগইন পেজের কথা বলছেন?","ডু ইউ মিন দ্য লগইন পেজ?"],
+ ["Could you type it in the chat?","চ্যাটে লিখে দেবেন?","কুড ইউ টাইপ ইট ইন দ্য চ্যাট?"],
+ ["Let me think for a second.","এক সেকেন্ড ভাবতে দিন।","লেট মি থিংক ফর এ সেকেন্ড।"]],
+ c:[["Does that make sense?","কথাটা কি বোঝা যাচ্ছে?"],["Let me know if I'm going too fast.","আমি বেশি দ্রুত বললে জানাবেন।"],["Any questions so far?","এ পর্যন্ত কোনো প্রশ্ন আছে?"]],
+ tb:"ক্লায়েন্টের কথা না বুঝলে আবার বলতে বলা পেশাদার আচরণ। এতে লজ্জার কিছু নেই। এই ৬টি বাক্য আগে মুখস্থ করুন। বেশিরভাগ মিটিংয়ে এতেই কাজ চলে যায়।",te:"Asking a client to repeat is professional. There is nothing embarrassing about it. Learn these 6 sentences first. They cover most meetings."},
+{id:"l3",ic:"✅",b:"বুঝেছি কি না নিশ্চিত করা",e:"Confirming what you heard",
+ p:[["Yes, I understand.","হ্যাঁ, আমি বুঝেছি।","ইয়েস, আই আন্ডারস্ট্যান্ড।"],
+ ["Let me confirm: you want a login page, right?","নিশ্চিত হয়ে নিই: আপনি লগইন পেজ চান, ঠিক?","লেট মি কনফার্ম: ইউ ওয়ান্ট এ লগইন পেজ, রাইট?"],
+ ["Just to be sure, the deadline is Friday?","শুধু নিশ্চিত হতে, ডেডলাইন কি শুক্রবার?","জাস্ট টু বি শিওর, দ্য ডেডলাইন ইজ ফ্রাইডে?"],
+ ["Got it, thanks.","বুঝেছি, ধন্যবাদ।","গট ইট, থ্যাংকস।"],
+ ["That makes sense.","কথাটা ঠিক আছে।","দ্যাট মেইকস সেন্স।"],
+ ["I'm not sure yet. I'll check and let you know.","এখনো নিশ্চিত না। দেখে জানাব।","আইম নট শিওর ইয়েট। আইল চেক অ্যান্ড লেট ইউ নো।"]],
+ c:[["So we need this by Friday, okay?","তাহলে আমাদের এটা শুক্রবারের মধ্যে লাগবে, ঠিক আছে?"],["Does that work for you?","আপনার জন্য কি এটা চলবে?"],["Is that clear?","বিষয়টা কি পরিষ্কার?"]],
+ tb:"‘Let me confirm’ বলে ক্লায়েন্টের কথা নিজের ভাষায় একবার ফিরিয়ে বলুন। এতে ভুল বোঝাবুঝি কমে, আর আপনি ভাবার সময়ও পান।",te:"Say 'Let me confirm' and repeat the client's point in your own words. It prevents mistakes and gives you time to think."},
+{id:"l4",ic:"💼",b:"নিজের কাজের কথা বলা",e:"Talking about your work",
+ p:[["I test web apps and Chrome extensions.","আমি ওয়েব অ্যাপ ও Chrome এক্সটেনশন টেস্ট করি।","আই টেস্ট ওয়েব অ্যাপস অ্যান্ড ক্রোম এক্সটেনশনস।"],
+ ["I write test cases and find bugs.","আমি টেস্ট কেস লিখি এবং বাগ খুঁজি।","আই রাইট টেস্ট কেসেস অ্যান্ড ফাইন্ড বাগস।"],
+ ["I use Playwright for automation.","অটোমেশনের জন্য আমি Playwright ব্যবহার করি।","আই ইউজ প্লে-রাইট ফর অটোমেশন।"],
+ ["I've worked on this project for six months.","আমি এই প্রজেক্টে ছয় মাস ধরে কাজ করছি।","আইভ ওয়ার্কড অন দিস প্রজেক্ট ফর সিক্স মান্থস।"],
+ ["I'm responsible for testing.","টেস্টিংয়ের দায়িত্বে আমি আছি।","আইম রেসপন্সিবল ফর টেস্টিং।"],
+ ["I'll share the report today.","আজ রিপোর্ট শেয়ার করব।","আইল শেয়ার দ্য রিপোর্ট টুডে।"]],
+ c:[["What's your role on the project?","প্রজেক্টে আপনার ভূমিকা কী?"],["Which tools do you use for testing?","টেস্টিংয়ে কোন টুল ব্যবহার করেন?"],["How long have you been on this project?","এই প্রজেক্টে কতদিন ধরে আছেন?"]],
+ tb:"সময়ের পরিমাণ হলে ‘for’ (for six months), শুরুর সময় হলে ‘since’ (since January)। ‘since six months’ ভুল।",te:"Use 'for' with a length of time (for six months) and 'since' with a start point (since January). 'since six months' is wrong."},
+{id:"l5",ic:"🔢",b:"সংখ্যা, তারিখ ও দাম শোনা",e:"Hearing numbers, dates and prices",
+ p:[["Did you say fifteen or fifty?","আপনি কি ফিফটিন বলেছেন, নাকি ফিফটি?","ডিড ইউ সে ফিফটিন অর ফিফটি?"],
+ ["Could you spell that, please?","বানানটা বলবেন, প্লিজ?","কুড ইউ স্পেল দ্যাট, প্লিজ?"],
+ ["Is that one-five or five-zero?","এটা কি ওয়ান-ফাইভ, নাকি ফাইভ-জিরো?","ইজ দ্যাট ওয়ান-ফাইভ অর ফাইভ-জিরো?"],
+ ["The deadline is the thirteenth of March.","ডেডলাইন ১৩ মার্চ।","দ্য ডেডলাইন ইজ দ্য থার্টিন্থ অব মার্চ।"],
+ ["The meeting is at ten thirty.","মিটিং সকাল সাড়ে দশটায়।","দ্য মিটিং ইজ অ্যাট টেন থার্টি।"],
+ ["Could you send me the number in the chat?","নম্বরটা চ্যাটে পাঠাবেন?","কুড ইউ সেন্ড মি দ্য নাম্বার ইন দ্য চ্যাট?"]],
+ c:[["It's thirteen thousand dollars.","এটা তেরো হাজার ডলার।"],["Let's meet at four fifteen.","চারটা পনেরোয় মিট করি।"],["My email is john dot smith at gmail dot com.","আমার ইমেইল john dot smith at gmail dot com।"]],
+ tb:"‘teen’ শেষে জোর: thirTEEN (১৩)। ‘ty’ শুরুতে জোর: THIRty (৩০)। না শুনলে সংখ্যা আলাদা করে বলতে বা চ্যাটে লিখতে বলুন। ‘Listen’ ট্যাবে সংখ্যা অনুশীলন আছে।",te:"'teen' stresses the end: thirTEEN (13). 'ty' stresses the start: THIRty (30). If unsure, ask them to say the digits or type them. Practise numbers in the Listen tab."},
+{id:"l6",ic:"🎬",b:"মিটিং শুরু করা",e:"Starting a meeting",
+ p:[["Thanks for joining.","জয়েন করার জন্য ধন্যবাদ।","থ্যাংকস ফর জয়নিং।"],
+ ["Can everyone hear me?","সবাই কি আমার কথা শুনতে পাচ্ছেন?","ক্যান এভরিওয়ান হিয়ার মি?"],
+ ["Let's get started.","চলুন শুরু করি।","লেটস গেট স্টার্টেড।"],
+ ["Today I'll share the testing update.","আজ আমি টেস্টিংয়ের আপডেট জানাব।","টুডে আইল শেয়ার দ্য টেস্টিং আপডেট।"],
+ ["Please stop me if you have any questions.","কোনো প্রশ্ন থাকলে আমাকে থামিয়ে দেবেন।","প্লিজ স্টপ মি ইফ ইউ হ্যাভ এনি কোয়েশ্চনস।"],
+ ["I'll share my screen.","আমি আমার স্ক্রিন শেয়ার করছি।","আইল শেয়ার মাই স্ক্রিন।"]],
+ c:[["Let's jump in.","চলুন শুরু করে দিই।"],["Can you share your screen?","আপনার স্ক্রিন শেয়ার করবেন?"],["What's on the agenda today?","আজকের আলোচ্যসূচি কী?"]],
+ tb:"মিটিংয়ের প্রথম ৩০ সেকেন্ড মুখস্থ বাক্যে কাটান। শুরুটা ভালো হলে বাকিটা সহজ লাগে।",te:"Use memorised sentences for the first 30 seconds. A good start makes the rest feel easier."},
+{id:"l7",ic:"❓",b:"রিকোয়ারমেন্ট নিয়ে প্রশ্ন করা",e:"Asking about requirements",
+ p:[["Can you tell me more about this feature?","এই ফিচার সম্পর্কে আরও বলবেন?","ক্যান ইউ টেল মি মোর অ্যাবাউট দিস ফিচার?"],
+ ["Who will use this page?","এই পেজ কে ব্যবহার করবে?","হু উইল ইউজ দিস পেজ?"],
+ ["What should happen when the user clicks save?","ইউজার সেভ চাপলে কী হওয়া উচিত?","হোয়াট শুড হ্যাপেন হোয়েন দ্য ইউজার ক্লিকস সেভ?"],
+ ["Is this a must-have or nice-to-have?","এটা কি অবশ্যই লাগবে, নাকি থাকলে ভালো?","ইজ দিস এ মাস্ট-হ্যাভ অর নাইস-টু-হ্যাভ?"],
+ ["Do you have a design for this?","এর জন্য কি কোনো ডিজাইন আছে?","ডু ইউ হ্যাভ এ ডিজাইন ফর দিস?"],
+ ["What is the expected result?","প্রত্যাশিত ফলাফল কী?","হোয়াট ইজ দ্য এক্সপেক্টেড রেজাল্ট?"]],
+ c:[["We want users to log in with Google.","আমরা চাই ইউজাররা Google দিয়ে লগইন করুক।"],["It should be simple and fast.","এটা সহজ ও দ্রুত হতে হবে।"],["Do you have any questions about the requirements?","রিকোয়ারমেন্ট নিয়ে কোনো প্রশ্ন আছে?"]],
+ tb:"প্রশ্নের শুরুতে What, Who, When, How বসালেই প্রশ্ন হয়ে যায়। জটিল গ্রামার লাগে না। ‘What should happen when…?’ QA-র সবচেয়ে কাজের প্রশ্ন।",te:"Start with What, Who, When or How and it's a question. No complex grammar. 'What should happen when...?' is the most useful QA question."},
+{id:"l8",ic:"📈",b:"কাজের অগ্রগতি জানানো",e:"Giving a progress update",
+ p:[["I finished the login tests.","লগইনের টেস্ট শেষ করেছি।","আই ফিনিশড দ্য লগইন টেস্টস।"],
+ ["I'm working on the payment page now.","এখন পেমেন্ট পেজে কাজ করছি।","আইম ওয়ার্কিং অন দ্য পেমেন্ট পেজ নাউ।"],
+ ["I found three bugs.","আমি তিনটি বাগ পেয়েছি।","আই ফাউন্ড থ্রি বাগস।"],
+ ["Two are fixed and one is still open.","দুটি ঠিক হয়েছে, একটি এখনো খোলা।","টু আর ফিক্সড অ্যান্ড ওয়ান ইজ স্টিল ওপেন।"],
+ ["I'll finish it by tomorrow.","আগামীকালের মধ্যে শেষ করব।","আইল ফিনিশ ইট বাই টুমরো।"],
+ ["Everything is on track.","সবকিছু ঠিক পথে আছে।","এভরিথিং ইজ অন ট্র্যাক।"]],
+ c:[["How is the testing going?","টেস্টিং কেমন চলছে?"],["Where are we on the payment page?","পেমেন্ট পেজে আমরা কোথায় আছি?"],["Are we on track for Friday?","শুক্রবারের জন্য আমরা কি ঠিক পথে আছি?"]],
+ tb:"আপডেটের ছক: কী শেষ → এখন কী করছি → কোনো সমস্যা আছে কি না। এই তিন ধাপে ১ মিনিটেই আপডেট হয়ে যায়।",te:"Update formula: what's done → what I'm doing now → any problems. Three steps, one minute."},
+{id:"l9",ic:"🐞",b:"সমস্যা ও বাগ জানানো",e:"Reporting problems and bugs",
+ p:[["I found a problem on the login page.","লগইন পেজে একটি সমস্যা পেয়েছি।","আই ফাউন্ড এ প্রব্লেম অন দ্য লগইন পেজ।"],
+ ["The button doesn't work on mobile.","বাটনটা মোবাইলে কাজ করছে না।","দ্য বাটন ডাজন্ট ওয়ার্ক অন মোবাইল।"],
+ ["It happens when the password is empty.","পাসওয়ার্ড ফাঁকা থাকলে এটা হয়।","ইট হ্যাপেনস হোয়েন দ্য পাসওয়ার্ড ইজ এম্পটি।"],
+ ["I can show you on my screen.","আমি স্ক্রিনে দেখাতে পারি।","আই ক্যান শো ইউ অন মাই স্ক্রিন।"],
+ ["The developer is checking it now.","ডেভেলপার এখন দেখছে।","দ্য ডেভেলপার ইজ চেকিং ইট নাউ।"],
+ ["It is not critical, but we should fix it.","এটা জরুরি নয়, কিন্তু ঠিক করা উচিত।","ইট ইজ নট ক্রিটিক্যাল, বাট উই শুড ফিক্স ইট।"]],
+ c:[["What is the issue exactly?","ঠিক কী সমস্যা?"],["Can you reproduce it?","আপনি কি এটা আবার ঘটাতে পারেন?"],["How serious is it?","এটা কতটা গুরুতর?"]],
+ tb:"বাগ বলার ছক: কোথায় (login page) → কী হচ্ছে (button doesn't work) → কখন (when password is empty)। তারপর ‘I can show you.’",te:"Bug formula: where (login page) → what (button doesn't work) → when (password is empty). Then 'I can show you.'"},
+{id:"l10",ic:"⏰",b:"দেরি ও ডেডলাইন",e:"Delays and deadlines",
+ p:[["Sorry, we need more time.","দুঃখিত, আমাদের আরও সময় লাগবে।","সরি, উই নিড মোর টাইম।"],
+ ["We are a little behind.","আমরা একটু পিছিয়ে আছি।","উই আর এ লিটল বিহাইন্ড।"],
+ ["The reason is the server was down.","কারণ সার্ভার বন্ধ ছিল।","দ্য রিজন ইজ দ্য সার্ভার ওয়াজ ডাউন।"],
+ ["We can finish it by Monday.","সোমবারের মধ্যে শেষ করতে পারব।","উই ক্যান ফিনিশ ইট বাই মান্ডে।"],
+ ["Is that okay for you?","এটা কি আপনার জন্য ঠিক আছে?","ইজ দ্যাট ওকে ফর ইউ?"],
+ ["I'll keep you updated every day.","আমি প্রতিদিন আপনাকে জানাব।","আইল কিপ ইউ আপডেটেড এভরি ডে।"]],
+ c:[["Why is it delayed?","দেরি হচ্ছে কেন?"],["Can we release on Friday?","শুক্রবারে কি রিলিজ করতে পারি?"],["Can you give me a new date?","একটা নতুন তারিখ দিতে পারেন?"]],
+ tb:"দেরি হলে আগে জানান। ছক: Sorry → কারণ → নতুন তারিখ → আপডেট দেব। ক্লায়েন্ট দেরির চেয়ে চুপ থাকাটা বেশি অপছন্দ করে।",te:"Tell clients early. Formula: Sorry → reason → new date → I'll update you. Clients dislike silence more than delay."},
+{id:"l11",ic:"🤝",b:"ভদ্রভাবে পরামর্শ ও দ্বিমত",e:"Suggesting and disagreeing politely",
+ p:[["I see your point, but we need to test it first.","আপনার কথা বুঝি, কিন্তু আগে টেস্ট করা দরকার।","আই সি ইয়োর পয়েন্ট, বাট উই নিড টু টেস্ট ইট ফার্স্ট।"],
+ ["I suggest we test it first.","আমার পরামর্শ, আগে টেস্ট করি।","আই সাজেস্ট উই টেস্ট ইট ফার্স্ট।"],
+ ["Maybe we can try another way.","হয়তো অন্য উপায়ে চেষ্টা করতে পারি।","মেইবি উই ক্যান ট্রাই অ্যানাদার ওয়ে।"],
+ ["I'm afraid we can't finish it by Friday.","দুঃখিত, শুক্রবারের মধ্যে শেষ করা যাবে না।","আইম অ্যাফ্রেইড উই ক্যান্ট ফিনিশ ইট বাই ফ্রাইডে।"],
+ ["What do you think?","আপনি কী মনে করেন?","হোয়াট ডু ইউ থিংক?"],
+ ["That might be risky.","এটা ঝুঁকিপূর্ণ হতে পারে।","দ্যাট মাইট বি রিস্কি।"]],
+ c:[["Can we skip testing this time?","এবার কি টেস্টিং বাদ দিতে পারি?"],["I think we should release today.","আমার মনে হয় আজই রিলিজ করা উচিত।"],["What do you suggest?","আপনার পরামর্শ কী?"]],
+ tb:"‘No’ সরাসরি না বলে ‘I see your point, but…’ বলুন। এটা ভদ্র এবং দৃঢ়, ক্লায়েন্ট রাগ করে না।",te:"Instead of a blunt 'No', say 'I see your point, but...'. It's polite and firm, and clients don't get upset."},
+{id:"l12",ic:"🏁",b:"মিটিং শেষ করা",e:"Closing the meeting",
+ p:[["Let me summarize.","আমি সংক্ষেপে বলি।","লেট মি সামারাইজ।"],
+ ["I'll send the notes after the call.","কলের পরে নোট পাঠাব।","আইল সেন্ড দ্য নোটস আফটার দ্য কল।"],
+ ["The next step is to fix the bugs.","পরের ধাপ বাগগুলো ঠিক করা।","দ্য নেক্সট স্টেপ ইজ টু ফিক্স দ্য বাগস।"],
+ ["Can we meet again on Thursday?","বৃহস্পতিবার কি আবার মিট করতে পারি?","ক্যান উই মিট অ্যাগেন অন থার্সডে?"],
+ ["Thank you for your time.","সময় দেওয়ার জন্য ধন্যবাদ।","থ্যাংক ইউ ফর ইয়োর টাইম।"],
+ ["Have a great day.","আপনার দিন শুভ হোক।","হ্যাভ এ গ্রেট ডে।"]],
+ c:[["Anything else before we finish?","শেষ করার আগে আর কিছু?"],["Let's wrap up.","চলুন শেষ করি।"],["Can you send the summary by email?","সারাংশটা ইমেইলে পাঠাবেন?"]],
+ tb:"শেষে সংক্ষেপে সিদ্ধান্ত বলে ‘I’ll send the notes’ বললে ক্লায়েন্ট আপনাকে গোছানো মনে করে।",te:"Summarise decisions and say 'I'll send the notes'. Clients see you as organised."}
+];
+window.TOPICS=[
+{id:"agree",ic:"🙋",b:"agree-এর আগে am/is/are নয়",e:"No am/is/are before 'agree'",tb:"‘agree’ নিজেই ক্রিয়া। তাই ‘I am agree’ নয়, শুধু ‘I agree’।",te:"'agree' is a verb already. Say 'I agree', not 'I am agree'.",ex:["I agree with you.","I don't agree with that.","We agree on the deadline."]},
+{id:"prep",ic:"🔗",b:"discuss, explain-এর পরের শব্দ",e:"Words after discuss and explain",tb:"discuss-এর পরে about লাগে না। explain ও describe-এর পরে to লাগে। ‘years of experience’ বলুন।",te:"No 'about' after discuss. Use 'to' after explain and describe. Say 'years of experience'.",ex:["Let's discuss the plan.","Can you explain it to me?","I have three years of experience."]},
+{id:"sv",ic:"🧩",b:"he/she/it এবং plural",e:"He/she/it and plurals",tb:"he/she/it-এর সঙ্গে ক্রিয়ায় s: he works, she doesn't। একাধিক হলে: bugs are, we were, there are।",te:"With he/she/it add s: he works, she doesn't. Plurals: bugs are, we were, there are.",ex:["He doesn't know.","The bugs are fixed.","We were late."]},
+{id:"plural",ic:"📦",b:"information, advice: s নয়",e:"Information and advice: no s",tb:"information, advice, equipment, feedback গোনা যায় না। ‘informations’ বা ‘an information’ নয়। বলুন: some information।",te:"information, advice, equipment, feedback are not counted. Not 'informations' or 'an information'. Say 'some information'.",ex:["I need some information.","Thanks for the feedback.","That's good advice."]},
+{id:"time",ic:"📅",b:"for ও since",e:"for and since",tb:"সময়ের পরিমাণের আগে for (for 3 years)। শুরুর সময়ের আগে since (since 2023)।",te:"for + length of time (for 3 years). since + start point (since 2023).",ex:["I've worked here for two years.","I've worked here since 2023.","We've waited for an hour."]},
+{id:"ing",ic:"🏃",b:"এখন চলছে: am + -ing",e:"Happening now: am + -ing",tb:"এখন যা চলছে: I am + verb-ing। ‘I am work’ নয়, ‘I am working’।",te:"For things happening now: I am + verb-ing. Not 'I am work', but 'I am working'.",ex:["I'm testing the login page.","I'm checking it now.","We're waiting for the design."]},
+{id:"past",ic:"⏪",b:"didn't / did-এর পর মূল ক্রিয়া",e:"After didn't / did, base verb",tb:"didn't বা did-এর পরে ক্রিয়া মূল রূপে: I didn't go, Did you send? ‘didn't went’ নয়।",te:"After didn't or did, use the base verb: I didn't go, Did you send? Not 'didn't went'.",ex:["I didn't see the message.","Did you send the file?","We didn't find any bugs."]},
+{id:"word",ic:"💬",b:"সঠিক শব্দ বাছাই",e:"Choosing the right word",tb:"‘can hear’ (listen নয়), ‘how long’, ‘question’ (doubt নয়), ‘better’ (more better নয়), ‘all my’ (my all নয়)।",te:"'can hear' (not listen), 'how long', 'question' (not doubt), 'better' (not more better), 'all my' (not my all).",ex:["I can't hear you.","How long will it take?","I have a question."]},
+{id:"polite",ic:"🙏",b:"ভদ্র অনুরোধ",e:"Polite requests",tb:"ক্লায়েন্টকে ‘Could you please…?’ বা ‘Can you…?’ ভালো শোনায়। ‘I request you’ খুব ভারী।",te:"'Could you please...?' or 'Can you...?' sounds natural. 'I request you' sounds heavy.",ex:["Could you please send the design?","Could you share your screen?","Please let me know."]},
+{id:"neg",ic:"🚫",b:"না বলার সহজ নিয়ম",e:"Simple negatives",tb:"‘I not understand’ নয়। বলুন: I don't understand, I don't know, I'm not sure।",te:"Not 'I not understand'. Say: I don't understand, I don't know, I'm not sure.",ex:["I don't understand.","I'm not sure yet.","I don't know the answer."]},
+{id:"cap",ic:"🔠",b:"‘I’ সবসময় বড় হাতের",e:"'I' is always capital",tb:"লেখায় ‘i’ নয়, সবসময় ‘I’। I'm, I'll, I've-ও বড় I দিয়ে।",te:"Always write 'I', never 'i'. Also I'm, I'll, I've.",ex:["I'm ready.","I'll send it today.","I've finished."]}
+];
+window.FAST=[
+["gonna","going to","আমি করতে যাচ্ছি","I'm gonna send it today.","গোনা"],
+["wanna","want to","চাই","Do you wanna see the demo?","ওয়ানা"],
+["gotta","have to / have got to","করতেই হবে","I gotta check this first.","গটা"],
+["lemme","let me","আমাকে দিন/করতে দিন","Lemme check and get back to you.","লেমি"],
+["gimme","give me","আমাকে দিন","Gimme a second.","গিমি"],
+["kinda","kind of","একটু / মোটামুটি","It's kinda slow.","কাইন্ডা"],
+["dunno","I don't know","জানি না","I dunno, I'll check.","ডানো"],
+["cuz","because","কারণ","We're late cuz the server was down.","কাজ"],
+["Could you → cudja","Could you","আপনি কি পারেন","Could you say that again?","কুডিয়া"],
+["Did you → didja","Did you","আপনি কি করেছেন","Did you send the file?","ডিডিয়া"],
+["What do you → whaddaya","What do you","আপনি কী","What do you think?","হোয়াডিয়া"],
+["a lot of → a lotta","a lot of","অনেক","We have a lot of bugs.","আ লটা"]];
+window.SOUND=[
+{t:"V আর W",bn:"V: নিচের ঠোঁটে উপরের দাঁত ছুঁয়ে বাতাস ছাড়ুন (ভ নয়)। W: ঠোঁট গোল করে ‘উ’ থেকে শুরু।",en:"V: bottom lip touches top teeth. W: round lips, start with 'oo'.",w:["very","wary","vine","wine","west","vest"]},
+{t:"TH",bn:"জিভের ডগা দাঁতের মাঝে রেখে বাতাস ছাড়ুন। ‘থ/ত/দ’ নয়।",en:"Put your tongue tip between your teeth. Not t/d.",w:["think","sink","three","tree","thank","tank"]},
+{t:"F আর P",bn:"F: নিচের ঠোঁট-উপরের দাঁত, বাতাস। P: দুই ঠোঁট বন্ধ করে ফুঁ। ‘ফ’ নয়।",en:"F: lip and teeth with air. P: both lips pop.",w:["fine","pine","file","pile","fast","past"]},
+{t:"S আর SH",bn:"S: দাঁত কাছাকাছি। SH: ঠোঁট একটু গোল, ‘শ’।",en:"S: teeth close. SH: lips slightly round.",w:["sip","ship","see","she","sell","shell"]},
+{t:"-ed শেষ",bn:"worked = ওয়ার্কট (t), called = কলড (d), tested = টেস্টিড (id)। শেষ ‘এড’ বলবেন না।",en:"worked = workt, called = calld, tested = testid. Don't say 'ed'.",w:["worked","fixed","checked","called","tested","needed"]},
+{t:"শব্দের জোর (stress)",bn:"বড় অক্ষরে জোর দিন: DEvelop, deVELopment, deLAY, reLEASE, reQUIREment, PRIority।",en:"Stress the capital part: DEvelop, deVELopment, deLAY, reLEASE, reQUIREment, PRIority.",w:["develop","development","delay","release","requirement","priority"]}];
+window.SCEN=[
+{id:"s1",ic:"👋",b:"প্রথম কল: পরিচয়",e:"First call: introductions",who:{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},gb:"নিজের পরিচয় ও কাজ বলুন।",ge:"Introduce yourself and your work.",
+ t:[{c:"Hi Jashim, thanks for joining. Can you hear me okay?|হাই জাশিম, জয়েন করার জন্য ধন্যবাদ। আমার কথা ঠিকঠাক শুনছেন?",g:[["yes","yeah","hear you","loud and clear","can hear","okay","ok"]],m:["Yes, I can hear you. Thanks for having me.","Yes, I can hear you well."]},
+ {c:"Great. Could you introduce yourself and tell me what you do?|দারুণ। নিজের পরিচয় দিয়ে বলবেন আপনি কী করেন?",g:[["i'm","i am","my name","this is"],["qa","test","tester","quality","engineer","developer","work"]],need:2,m:["Sure. I'm Jashim, a QA engineer at Appifylab. I test web apps and Chrome extensions.","I'm Jashim. I work as a QA engineer in Bangladesh."]},
+ {c:"Nice. How long have you been working in QA?|ভালো। QA-তে কতদিন ধরে কাজ করছেন?",g:[["year","years","month","months","since","for"]],m:["I've worked in QA for [number] years.","I have [number] years of experience in testing."]},
+ {c:"Which tools do you use for testing?|টেস্টিংয়ে কোন টুল ব্যবহার করেন?",g:[["playwright","postman","selenium","cypress","jira","trello","tools","tool","manual","automation","use","chrome"]],m:["I use Playwright for automation and Postman for API testing.","I use manual testing and Playwright."]},
+ {c:"Perfect. Do you have any questions before we start?|চমৎকার। শুরুর আগে আপনার কোনো প্রশ্ন আছে?",g:[["no","not now","question","yes","ready","start","let's","go ahead","what","when","how"]],m:["No questions right now. I'm ready to start.","Yes, one question: what is the main goal for this week?"]}]},
+{id:"s2",ic:"📋",b:"রিকোয়ারমেন্ট আলোচনা",e:"Requirement discussion",who:{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},gb:"না বুঝলে নিশ্চিত হয়ে নিন (Let me confirm)।",ge:"Confirm what you heard (Let me confirm).",
+ t:[{c:"We want to add a new login page. Is that something your team can test?|আমরা নতুন লগইন পেজ যোগ করতে চাই। আপনার টিম কি এটা টেস্ট করতে পারবে?",g:[["yes","sure","of course","can","happy","yeah","definitely"]],m:["Yes, of course. Can you tell me more about it?","Yes, we can. What should the page do?"]},
+ {c:"Users should log in with email or Google. It needs to be really simple.|ইউজাররা ইমেইল বা Google দিয়ে লগইন করবে। এটা খুব সহজ হতে হবে।",g:[["confirm","just to be sure","so ","right","you mean","do you mean","got it","understand","email","google"]],m:["Got it. Let me confirm: users can log in with email or Google, right?","Just to be sure, email and Google, correct?"]},
+ {c:"Exactly. And it must work on mobile too.|ঠিক তাই। আর এটা মোবাইলেও চলতে হবে।",g:[["mobile","phone","android","ios","browser","device","safari","chrome","yes","sure","okay","ok"]],m:["Okay, I'll test it on mobile and desktop. Which devices are important?","Sure. Which phones should I use?"]},
+ {c:"Mostly Android phones. We'll send you the design tomorrow.|বেশিরভাগ অ্যান্ড্রয়েড ফোন। আমরা কাল ডিজাইন পাঠাব।",g:[["design","tomorrow","thanks","thank you","when","send","okay","great","android","ok"]],m:["Great, thank you. Please send the design and the expected results.","Thanks. I'll start when I get the design."]},
+ {c:"Do you have any questions?|আপনার কি কোনো প্রশ্ন আছে?",g:[["question","what","when","how","who","no","yes","deadline","?"]],m:["Yes. When is the deadline for testing?","No, that's clear. Thank you."]}]},
+{id:"s3",ic:"🐞",b:"বাগ নিয়ে মিটিং",e:"Bug report meeting",who:{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},gb:"বাগ ছক: কোথায় → কী হচ্ছে → কখন।",ge:"Bug formula: where → what → when.",
+ t:[{c:"I heard you found some issues. What's the problem?|শুনলাম আপনি কিছু সমস্যা পেয়েছেন। সমস্যাটা কী?",g:[["found","bug","issue","problem","button","page","login","error","doesn't","does not","not working","can't","crash"]],m:["I found a problem on the login page. The button doesn't work on mobile.","The login button doesn't respond when I tap it."]},
+ {c:"Can you reproduce it every time?|প্রতিবারই কি এটা ঘটাতে পারেন?",g:[["yes","every time","always","sometimes","no","not always","happens","reproduce","often"]],m:["Yes, it happens every time when the password is empty.","Not always. It happens sometimes on Android."]},
+ {c:"How serious is it? Does it block the release?|এটা কতটা গুরুতর? রিলিজ কি আটকাবে?",g:[["critical","serious","high","medium","low","block","minor","major","release","not"]],m:["I think it's medium. It doesn't block the release, but we should fix it.","It is critical. We should not release before the fix."]},
+ {c:"Can you show me on your screen?|আপনার স্ক্রিনে দেখাতে পারবেন?",g:[["yes","sure","of course","share","screen","show","let me","okay","ok"]],m:["Sure, I'll share my screen now.","Yes, one second. Let me share my screen."]},
+ {c:"Thanks. When can the developer fix it?|ধন্যবাদ। ডেভেলপার কখন ঠিক করতে পারবে?",g:[["today","tomorrow","monday","friday","day","hour","developer","check","ask","will","soon","by","week"]],m:["I'll ask the developer. I think it can be fixed by tomorrow.","I'll check with the developer and let you know today."]}]},
+{id:"s4",ic:"📈",b:"অগ্রগতির আপডেট",e:"Progress update",who:{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},gb:"ছক: কী শেষ → এখন কী করছি → সমস্যা।",ge:"Formula: done → doing now → problems.",
+ t:[{c:"How is the testing going so far?|এ পর্যন্ত টেস্টিং কেমন চলছে?",g:[["good","fine","going","finish","finished","done","progress","working","track","testing","well"]],m:["It's going well. I finished the login tests.","Good. Most of the testing is done."]},
+ {c:"What are you working on now?|এখন কী নিয়ে কাজ করছেন?",g:[["working","testing","now","currently","payment","page","feature","checking","write","writing"]],m:["I'm working on the payment page now.","I'm testing the checkout flow."]},
+ {c:"Did you find any bugs?|কোনো বাগ পেয়েছেন?",g:[["bug","bugs","found","issue","issues","yes","no","three","two","one","fixed","not"]],m:["Yes, I found three bugs. Two are fixed and one is still open.","No, I didn't find any serious bugs."]},
+ {c:"Are we on track for Friday?|শুক্রবারের জন্য কি আমরা ঠিক পথে আছি?",g:[["yes","track","friday","sure","should","think","not sure","behind","maybe","tomorrow","finish"]],m:["Yes, we're on track. I'll confirm tomorrow.","I think so, but I'm not sure yet. I'll check and let you know."]},
+ {c:"Great. Can you send me a short report?|ভালো। একটা ছোট রিপোর্ট পাঠাতে পারবেন?",g:[["yes","sure","send","report","today","tomorrow","will","share","email","of course"]],m:["Sure, I'll send the report today.","Yes, I'll share it by email this afternoon."]}]},
+{id:"s5",ic:"⏰",b:"দেরি ও নতুন ডেডলাইন",e:"Delay and new deadline",who:{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},gb:"ছক: Sorry → কারণ → নতুন তারিখ।",ge:"Formula: Sorry → reason → new date.",
+ t:[{c:"I just checked and the release is delayed. Why?|আমি দেখলাম রিলিজ পিছিয়ে গেছে। কেন?",g:[["sorry","reason","because","server","bug","need","more time","problem","issue","delay","fix"]],m:["Sorry about that. We found some bugs and need more time.","Sorry. The server was down, so we are a little behind."]},
+ {c:"How much more time do you need?|আরও কতটা সময় লাগবে?",g:[["day","days","hour","hours","week","monday","tuesday","friday","tomorrow","two","three","one"]],m:["We need two more days. We can finish it by Monday.","About one more day."]},
+ {c:"Is that the final date?|এটাই কি চূড়ান্ত তারিখ?",g:[["yes","sure","confident","think","should","not sure","final","risk","promise","monday","update"]],m:["Yes, I'm fairly sure. I'll update you every day.","I think so. I'll tell you early if anything changes."]},
+ {c:"Why wasn't I told earlier?|আমাকে আগে জানানো হয়নি কেন?",g:[["sorry","apolog","should have","next time","earlier","will","inform","tell","update","communicat"]],m:["You're right, sorry. Next time I'll tell you earlier.","Sorry for that. I'll inform you as soon as I know."]},
+ {c:"Okay, please keep me updated.|ঠিক আছে, আমাকে আপডেট জানাবেন।",g:[["yes","sure","will","update","every","daily","thank","thanks","okay","ok"]],m:["Sure, thank you for understanding. I'll update you daily.","Of course. I'll send an update every morning."]}]},
+{id:"s6",ic:"💰",b:"সময়ের হিসাব ও ঝুঁকি",e:"Time estimate and risk",who:{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},gb:"সময় বলুন: about three days. ঝুঁকি বলুন সৎভাবে।",ge:"Give time: about three days. Be honest about risk.",
+ t:[{c:"How long will it take to test the new feature?|নতুন ফিচার টেস্ট করতে কতদিন লাগবে?",g:[["day","days","hour","hours","week","weeks","two","three","one","about","around","need"]],m:["I think it will take about three days.","Around two days for the main tests."]},
+ {c:"Can you do it faster?|আরও দ্রুত করা যাবে?",g:[["yes","no","maybe","can","try","focus","priority","important","if","only","risk","less","reduce"]],m:["We can try, but we may test only the main flows.","Yes, if we focus on the important parts."]},
+ {c:"What will you not test in that case?|সেক্ষেত্রে কী টেস্ট করবেন না?",g:[["not","skip","only","minor","low","edge","later","secondary","after","won't","will not"]],m:["We will skip the low-priority cases and test them later.","We won't test the edge cases this time."]},
+ {c:"Okay. Is that risky?|ঠিক আছে। এটা কি ঝুঁকিপূর্ণ?",g:[["risk","risky","some","little","small","bit","not","safe","bug","think","yes","no"]],m:["A little. Some small bugs may remain.","Yes, a bit. I suggest we test it fully next week."]},
+ {c:"Alright. Please start with the main flows.|ঠিক আছে। মূল ফ্লো দিয়ে শুরু করুন।",g:[["okay","ok","sure","start","main","will","thanks","got it","yes"]],m:["Okay, I'll start with the main flows today.","Got it. I'll start now."]}]},
+{id:"s7",ic:"🖥️",b:"ডেমো ও ফিডব্যাক",e:"Demo and feedback",who:{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},gb:"স্ক্রিন শেয়ার করে সহজ বাক্যে দেখান।",ge:"Share your screen and explain in simple sentences.",
+ t:[{c:"Let's see the demo. Please share your screen.|চলুন ডেমো দেখি। স্ক্রিন শেয়ার করুন।",g:[["sure","okay","ok","share","screen","here","let me","one second","moment","yes"]],m:["Sure, one second. Can you see my screen?","Okay, I'll share my screen now."]},
+ {c:"Yes, I can see it. What am I looking at?|হ্যাঁ, দেখতে পাচ্ছি। আমি কী দেখছি?",g:[["this","is","page","feature","dashboard","login","screen","show","here","want"]],m:["This is the new dashboard. It shows the daily test results.","This is the login page. I'll show how it works."]},
+ {c:"Looks good. Can the user download the report?|ভালো দেখাচ্ছে। ইউজার কি রিপোর্ট ডাউনলোড করতে পারবে?",g:[["yes","no","download","report","pdf","csv","button","click","can","not yet"]],m:["Yes, they can click this button and download a PDF.","Not yet, but we can add it."]},
+ {c:"I'd like the button to be bigger. Is that possible?|আমি চাই বাটনটা বড় হোক। সম্ভব?",g:[["yes","sure","possible","can","bigger","change","okay","design","developer","will","check"]],m:["Yes, that's possible. I'll ask the developer to change it.","Sure. I'll note it and check with the team."]},
+ {c:"Great work, thanks!|চমৎকার কাজ, ধন্যবাদ!",g:[["thank","thanks","welcome","pleasure","glad","happy","appreciate"]],m:["Thank you! I'm glad you like it.","Thanks! Please send any feedback."]}]},
+{id:"s8",ic:"🏁",b:"মিটিং শেষ ও পরের ধাপ",e:"Closing and next steps",who:{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},gb:"সারাংশ বলুন ও নোট পাঠানোর কথা দিন।",ge:"Summarise and promise to send notes.",
+ t:[{c:"Let's wrap up. Can you summarize what we decided?|চলুন শেষ করি। কী ঠিক হলো সংক্ষেপে বলবেন?",g:[["summar","decided","we will","next","fix","test","friday","send","report","so","today","thursday"]],m:["Sure. The developer will fix the bugs, and I will test again on Thursday.","Let me summarize: we fix the bugs first, then test again."]},
+ {c:"That's right. When can we meet again?|ঠিক বলেছেন। আবার কখন মিট করতে পারি?",g:[["thursday","friday","monday","tuesday","wednesday","tomorrow","next","week","time","pm","am","o'clock","morning","afternoon","can"]],m:["Can we meet again on Thursday at ten?","How about tomorrow afternoon?"]},
+ {c:"Thursday works. Can you send the notes by email?|বৃহস্পতিবার চলবে। নোটগুলো ইমেইলে পাঠাবেন?",g:[["yes","sure","send","notes","email","today","after","will","of course"]],m:["Sure, I'll send the notes after the call.","Yes, I'll email them today."]},
+ {c:"Anything else from your side?|আপনার দিক থেকে আর কিছু?",g:[["no","yes","nothing","that's all","one thing","question","also","just"]],m:["No, that's all from my side. Thank you.","Just one thing: please send the design early."]},
+ {c:"Thanks, Jashim. Have a great day!|ধন্যবাদ জাশিম। দিনটা ভালো কাটুক!",g:[["thank","thanks","you too","great","day","bye","goodbye","welcome"]],m:["Thank you, you too! Goodbye.","Thanks, have a great day!"]}]}
+];
+window.WRITE=[
+ ["The client says: 'Can you send me the test report by tomorrow?' Reply.","ক্লায়েন্ট বলেছে: ‘আগামীকালের মধ্যে টেস্ট রিপোর্ট পাঠাতে পারবেন?’ উত্তর লিখুন।","Sure, I'll send the test report by tomorrow."],
+ ["You found a bug. Tell the client in 2 sentences.","আপনি একটি বাগ পেয়েছেন। ক্লায়েন্টকে ২ বাক্যে জানান।","I found a bug on the login page. The button doesn't work on mobile."],
+ ["You are late with the work. Write a polite message.","কাজে দেরি হচ্ছে। একটি ভদ্র বার্তা লিখুন।","Sorry, we need one more day. I'll send the update tomorrow morning."],
+ ["You did not hear the client. Write what you say.","আপনি ক্লায়েন্টের কথা শোনেননি। কী বলবেন লিখুন।","Sorry, I didn't catch that. Could you say it again, please?"],
+ ["Introduce yourself to a new client.","নতুন ক্লায়েন্টের কাছে নিজের পরিচয় দিন।","Hi, I'm Jashim. I'm a QA engineer, and I test web apps."],
+ ["Ask the client about the deadline.","ক্লায়েন্টকে ডেডলাইন সম্পর্কে জিজ্ঞেস করুন।","What is the deadline for this feature?"],
+ ["Say no politely: you cannot finish by Friday.","ভদ্রভাবে না বলুন: শুক্রবারের মধ্যে শেষ হবে না।","I'm afraid we can't finish it by Friday. Can we do Monday?"],
+ ["Explain what you did today.","আজ কী করেছেন তা লিখুন।","Today I tested the payment page and found two bugs."]
+];
+/* Support-engineer pack: Skreno, EzyLive, EzyStudio. Generic support English only. No product facts are invented: use [feature]/[time] and check with the team. */
+(function(){
+var SL=[
+{id:"sp1",grp:"sup",ic:"🎧",b:"সাপোর্ট কল শুরু ও টেক চেক",e:"Start a support call and tech check",
+ p:[["Hi, this is Jashim from the support team.","হ্যালো, আমি সাপোর্ট টিম থেকে জাশিম বলছি।","হাই, দিস ইজ জাশিম ফ্রম দ্য সাপোর্ট টিম।"],
+ ["Thanks for waiting. How can I help you today?","অপেক্ষা করার জন্য ধন্যবাদ। আজ কীভাবে সাহায্য করতে পারি?","থ্যাংকস ফর ওয়েটিং। হাউ ক্যান আই হেল্প ইউ টুডে?"],
+ ["Can you hear me clearly?","আমার কথা কি পরিষ্কার শুনতে পাচ্ছেন?","ক্যান ইউ হিয়ার মি ক্লিয়ারলি?"],
+ ["Could you share your screen, please?","আপনার স্ক্রিন কি শেয়ার করবেন?","কুড ইউ শেয়ার ইয়োর স্ক্রিন, প্লিজ?"],
+ ["I can see your screen now.","এখন আপনার স্ক্রিন দেখতে পাচ্ছি।","আই ক্যান সি ইয়োর স্ক্রিন নাউ।"],
+ ["Let me take a look.","আমি একটু দেখি।","লেট মি টেক এ লুক।"]],
+ c:[["Hi, I have a problem with my account.","হাই, আমার অ্যাকাউন্টে একটা সমস্যা হচ্ছে।"],["Can you see my screen?","আমার স্ক্রিন দেখতে পাচ্ছেন?"],["Sorry, your voice is a bit low.","দুঃখিত, আপনার আওয়াজ একটু কম।"]],
+ tb:"কল শুরুতেই নাম + টিম বলুন। তারপর ‘How can I help?’ দিয়ে ক্লায়েন্টকে কথা বলতে দিন। আগে শুনুন, পরে সমাধান।",te:"Say your name and team first, then 'How can I help?'. Let the customer talk. Listen first, solve second."},
+{id:"sp2",grp:"sup",ic:"🔎",b:"সমস্যা বুঝতে প্রশ্ন করা",e:"Ask questions to understand the issue",
+ p:[["What exactly is happening?","ঠিক কী হচ্ছে?","হোয়াট এক্স্যাক্টলি ইজ হ্যাপেনিং?"],
+ ["When did this start?","এটা কখন থেকে শুরু হয়েছে?","হুয়েন ডিড দিস স্টার্ট?"],
+ ["Do you see any error message?","কোনো এরর মেসেজ দেখছেন?","ডু ইউ সি এনি এরর মেসেজ?"],
+ ["Which browser are you using?","কোন ব্রাউজার ব্যবহার করছেন?","হুইচ ব্রাউজার আর ইউ ইউজিং?"],
+ ["Could you send me a screenshot?","একটা স্ক্রিনশট পাঠাবেন?","কুড ইউ সেন্ড মি এ স্ক্রিনশট?"],
+ ["Does it happen every time?","এটা কি প্রতিবার হয়?","ডাজ ইট হ্যাপেন এভরি টাইম?"],
+ ["What did you click before that?","এর আগে কোথায় ক্লিক করেছিলেন?","হোয়াট ডিড ইউ ক্লিক বিফোর দ্যাট?"]],
+ c:[["It just stopped working.","এটা হঠাৎ কাজ করা বন্ধ করে দিল।"],["I see a red message, but I closed it.","একটা লাল মেসেজ দেখেছি, কিন্তু বন্ধ করে দিয়েছি।"],["It started yesterday.","এটা গতকাল থেকে শুরু হয়েছে।"]],
+ tb:"একসাথে একটাই প্রশ্ন করুন। প্রশ্ন ছোট রাখুন। উত্তর না বুঝলে ‘Could you say that again?’ বলুন।",te:"Ask one question at a time and keep it short. If you miss the answer, say 'Could you say that again?'."},
+{id:"sp3",grp:"sup",ic:"🙏",b:"দুঃখ প্রকাশ ও সহানুভূতি",e:"Apologise and show you care",
+ p:[["I'm sorry for the trouble.","অসুবিধার জন্য দুঃখিত।","আইম সরি ফর দ্য ট্রাবল।"],
+ ["I understand how frustrating this is.","এটা কতটা বিরক্তিকর আমি বুঝি।","আই আন্ডারস্ট্যান্ড হাউ ফ্রাস্ট্রেটিং দিস ইজ।"],
+ ["Thank you for your patience.","ধৈর্য ধরার জন্য ধন্যবাদ।","থ্যাংক ইউ ফর ইয়োর পেশেন্স।"],
+ ["I'll help you fix this.","আমি এটা ঠিক করতে সাহায্য করব।","আইল হেল্প ইউ ফিক্স দিস।"],
+ ["Thanks for telling us about this.","আমাদের জানানোর জন্য ধন্যবাদ।","থ্যাংকস ফর টেলিং আস অ্যাবাউট দিস।"],
+ ["Let's solve it together.","চলুন একসাথে সমাধান করি।","লেটস সল্ভ ইট টুগেদার।"]],
+ c:[["This is the third time it's broken!","এটা তৃতীয়বার নষ্ট হলো!"],["I have a deadline today.","আজ আমার ডেডলাইন আছে।"],["Why does this keep happening?","এটা বারবার কেন হচ্ছে?"]],
+ tb:"রাগী ক্লায়েন্টকে আগে শান্ত করুন: ‘I'm sorry’ + ‘I'll help’। যুক্তি দেওয়ার আগে সহানুভূতি। দোষ চাপাবেন না।",te:"With an upset customer: 'I'm sorry' + 'I'll help' first. Empathy before explanation. Don't blame the user."},
+{id:"sp4",grp:"sup",ic:"🪜",b:"ধাপে ধাপে সমাধান বোঝানো",e:"Explain the fix step by step",
+ p:[["Please try these steps.","দয়া করে এই ধাপগুলো চেষ্টা করুন।","প্লিজ ট্রাই দিজ স্টেপস।"],
+ ["First, refresh the page.","প্রথমে পেজ রিফ্রেশ করুন।","ফার্স্ট, রিফ্রেশ দ্য পেজ।"],
+ ["Then, click on Settings.","তারপর সেটিংসে ক্লিক করুন।","দেন, ক্লিক অন সেটিংস।"],
+ ["Finally, try again.","শেষে আবার চেষ্টা করুন।","ফাইনালি, ট্রাই অ্যাগেন।"],
+ ["Did that work?","কাজ হলো কি?","ডিড দ্যাট ওয়ার্ক?"],
+ ["Please clear your browser cache.","ব্রাউজার ক্যাশ পরিষ্কার করুন।","প্লিজ ক্লিয়ার ইয়োর ব্রাউজার ক্যাশ।"],
+ ["Let me know what you see.","কী দেখছেন আমাকে জানান।","লেট মি নো হোয়াট ইউ সি।"]],
+ c:[["Okay, I clicked it. Nothing happened.","ঠিক আছে, ক্লিক করেছি। কিছু হয়নি।"],["Where is the Settings button?","সেটিংস বাটন কোথায়?"],["Can you do it for me?","আপনি কি আমার হয়ে করে দেবেন?"]],
+ tb:"‘First, Then, Finally’ ব্যবহার করুন। প্রতি ধাপে একটাই কাজ। প্রতি ধাপের পরে ‘Did that work?’ জিজ্ঞেস করুন।",te:"Use 'First, Then, Finally'. One action per step. Ask 'Did that work?' after each step."},
+{id:"sp5",grp:"sup",ic:"⏳",b:"সময় নেওয়া ও টিমের সঙ্গে যাচাই",e:"Buy time and check with the team",
+ p:[["Let me check that for you.","আমি এটা দেখে নিচ্ছি।","লেট মি চেক দ্যাট ফর ইউ।"],
+ ["I'm not sure yet. Let me confirm with the team.","এখনো নিশ্চিত না। টিমের সঙ্গে কনফার্ম করি।","আইম নট শিওর ইয়েট। লেট মি কনফার্ম উইথ দ্য টিম।"],
+ ["Can I put you on hold for a minute?","এক মিনিট হোল্ডে রাখতে পারি?","ক্যান আই পুট ইউ অন হোল্ড ফর এ মিনিট?"],
+ ["I'll get back to you by tomorrow.","আমি কাল নাগাদ আপনাকে জানাব।","আইল গেট ব্যাক টু ইউ বাই টুমরো।"],
+ ["I don't want to give you wrong information.","ভুল তথ্য দিতে চাই না।","আই ডোন্ট ওয়ান্ট টু গিভ ইউ রং ইনফরমেশন।"],
+ ["I'll send you an email with the details.","বিস্তারিত ইমেইলে পাঠাব।","আইল সেন্ড ইউ অ্যান ইমেইল উইথ দ্য ডিটেইলস।"]],
+ c:[["Can you tell me right now?","এখনই বলতে পারবেন?"],["How long will it take?","কতক্ষণ লাগবে?"],["Are you sure about that?","আপনি কি নিশ্চিত?"]],
+ tb:"না জানলে আন্দাজে বলবেন না। ‘Let me confirm with the team’ বলুন এবং সময় দিন (by tomorrow)। এতে ক্লায়েন্ট আপনাকে বিশ্বাস করে।",te:"If you don't know, don't guess. Say 'Let me confirm with the team' and give a time. Customers trust honesty."},
+{id:"sp10",grp:"sup",ic:"🐞",b:"বাগ রিপোর্ট ও এস্কালেশন",e:"Report a bug and escalate to the team",
+ p:[["I can reproduce the issue.","আমি সমস্যাটা আবার ঘটাতে পেরেছি।","আই ক্যান রিপ্রোডিউস দ্য ইস্যু।"],
+ ["This looks like a bug.","এটা বাগ মনে হচ্ছে।","দিস লুকস লাইক এ বাগ।"],
+ ["I've reported it to our developers.","ডেভেলপারদের জানিয়েছি।","আইভ রিপোর্টেড ইট টু আওয়ার ডেভেলপার্স।"],
+ ["I'll update you as soon as I hear back.","উত্তর পেলেই আপনাকে জানাব।","আইল আপডেট ইউ অ্যাজ সুন অ্যাজ আই হিয়ার ব্যাক।"],
+ ["For now, you can use this workaround.","আপাতত এই বিকল্প উপায়টি ব্যবহার করতে পারেন।","ফর নাউ, ইউ ক্যান ইউজ দিস ওয়ার্কঅ্যারাউন্ড।"],
+ ["Thank you for the clear details.","পরিষ্কার তথ্য দেওয়ার জন্য ধন্যবাদ।","থ্যাংক ইউ ফর দ্য ক্লিয়ার ডিটেইলস।"]],
+ c:[["So is this a bug?","তাহলে এটা কি বাগ?"],["When will it be fixed?","কবে ঠিক হবে?"],["What should I do until then?","ততদিন কী করব?"]],
+ tb:"বাগ হলে ঠিক হওয়ার তারিখ বলবেন না। বলুন: ‘reported’ + ‘I'll update you’ + সম্ভব হলে workaround। QA হিসেবে এটা আপনার শক্তির জায়গা।",te:"For a bug, don't promise a fix date. Say 'reported' + 'I'll update you' + a workaround if you have one. As a QA, this is your strength."},
+{id:"sp11",grp:"sup",ic:"✅",b:"টিকিট শেষ ও ফলো-আপ",e:"Close the ticket and follow up",
+ p:[["Is it working now?","এখন কি কাজ করছে?","ইজ ইট ওয়ার্কিং নাউ?"],
+ ["Great, I'm glad it's fixed.","দারুণ, ঠিক হয়েছে জেনে ভালো লাগলো।","গ্রেট, আইম গ্ল্যাড ইটস ফিক্সড।"],
+ ["Is there anything else I can help with?","আর কিছুতে সাহায্য করতে পারি?","ইজ দেয়ার এনিথিং এলস আই ক্যান হেল্প উইথ?"],
+ ["I'll close this ticket now.","এখন টিকিটটা বন্ধ করছি।","আইল ক্লোজ দিস টিকেট নাউ।"],
+ ["Please reply anytime if it comes back.","আবার হলে যেকোনো সময় রিপ্লাই দিন।","প্লিজ রিপ্লাই এনিটাইম ইফ ইট কামস ব্যাক।"],
+ ["Thanks for contacting support.","সাপোর্টে যোগাযোগের জন্য ধন্যবাদ।","থ্যাংকস ফর কনট্যাক্টিং সাপোর্ট।"]],
+ c:[["Yes, it works now. Thank you!","হ্যাঁ, এখন কাজ করছে। ধন্যবাদ!"],["No, it's still the same.","না, এখনও একই রকম।"],["That's all. Thanks.","এটুকুই। ধন্যবাদ।"]],
+ tb:"শেষে ‘Is it working now?’ নিশ্চিত করুন। তারপর ‘reply anytime’ বলুন। ভালো শেষ ক্লায়েন্টের মনে থাকে।",te:"Confirm with 'Is it working now?', then say 'reply anytime'. A good ending is what customers remember."},
+{id:"sp12",grp:"prep",ic:"🚀",b:"কলে ঢোকার আগের ৫ মিনিটের প্রস্তুতি",e:"Jump-in prep: 5 minutes before the call",
+ p:[["I've read your ticket already.","আপনার টিকিট আমি আগেই পড়েছি।","আইভ রেড ইয়োর টিকেট অলরেডি।"],
+ ["Let me confirm the problem first.","আগে সমস্যাটা নিশ্চিত করে নিই।","লেট মি কনফার্ম দ্য প্রবলেম ফার্স্ট।"],
+ ["Let me repeat what I understood.","আমি যা বুঝেছি তা আবার বলি।","লেট মি রিপিট হোয়াট আই আন্ডারস্টুড।"],
+ ["Please correct me if I'm wrong.","ভুল হলে ঠিক করে দেবেন।","প্লিজ কারেক্ট মি ইফ আইম রং।"],
+ ["Could you speak a little slower, please?","একটু ধীরে বলবেন?","কুড ইউ স্পিক এ লিটল স্লোয়ার, প্লিজ?"],
+ ["I'll write this down. One moment.","আমি লিখে নিচ্ছি। এক মুহূর্ত।","আইল রাইট দিস ডাউন। ওয়ান মোমেন্ট।"]],
+ c:[["Did you read my message?","আমার মেসেজ পড়েছেন?"],["So you understand the problem?","তাহলে সমস্যাটা বুঝেছেন?"],["Okay, go ahead.","ঠিক আছে, বলুন।"]],
+ tb:"কলের আগে: ১) টিকিট পড়ুন ২) প্রোডাক্ট খুলে রাখুন ৩) নোটপ্যাড খুলুন ৪) ৫টি বাক্য জোরে বলে নিন ৫) পানি খান। ফ্রিজ করলে ‘Let me repeat what I understood’ বলুন।",te:"Before the call: 1) read the ticket 2) open the product 3) open a notepad 4) say 5 phrases aloud 5) drink water. If you freeze, say 'Let me repeat what I understood'."}
+];
+SL.forEach(function(l){window.LESSONS.push(l)});
+
+function sc(id,ic,b,e,who,gb,ge,t){return{id:id,grp:"sup",ic:ic,b:b,e:e,who:who,gb:gb,ge:ge,t:t}}
+var SS=[
+sc("x5","🐞","বাগ পেলে ক্লায়েন্টকে জানানো","Tell a customer it is a bug",{n:"Emma",g:"f",ic:"👩‍💼",o:"UK"},"বাগ হলে তারিখ না দিয়ে আপডেটের কথা দিন।","If it's a bug, promise updates, not dates.",
+[{c:"Hi, the export button gives me a blank file. Is it just me?|হাই, এক্সপোর্ট বাটন ফাঁকা ফাইল দিচ্ছে। শুধু আমার ক্ষেত্রেই কি?",g:[["sorry","thanks","thank","happy","let me","sure","help","trouble"],["steps","how","when","what","browser","click","try","reproduce","screenshot","error"]],need:1,m:["Thanks for telling us. What steps did you follow before that?","I'm sorry for the trouble. Which browser are you using?"]},
+{c:"I click Export, wait five seconds, and the file is empty.|এক্সপোর্টে ক্লিক করি, পাঁচ সেকেন্ড অপেক্ষা করি, ফাইল খালি।",g:[["reproduce","same","see","tried","tested","looks like","bug","issue","problem","confirm","also"]],m:["I tried the same steps and I can reproduce the issue.","This looks like a bug. Let me confirm it."]},
+{c:"So it's a bug? When will you fix it?|তাহলে এটা বাগ? কবে ঠিক করবেন?",g:[["reported","report","developers","team","passed","sent","escalat"],["can't promise","cannot promise","not sure","update","soon","hear back","follow"]],need:1,m:["Yes, I've reported it to our developers.","I can't promise a date, but I'll update you as soon as I hear back."]},
+{c:"What can I do in the meantime?|এর মধ্যে আমি কী করতে পারি?",g:[["workaround","for now","meanwhile","try","use","instead","another","please","option","way"]],m:["For now, you can use this workaround: [workaround].","Please try another way for now. Let me check the best option."]},
+{c:"Okay, thank you for being clear.|ঠিক আছে, স্পষ্ট করে বলার জন্য ধন্যবাদ।",g:[["welcome","thank","thanks","anything else","help","reply","update","email","patience"]],m:["You're welcome. Thank you for your patience.","Thanks for the clear details. Please reply anytime."]}]),
+sc("x6","💡","ফিচার রিকোয়েস্ট ও না-জানা প্রশ্ন","Feature request and questions you can't answer",{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},"না জানলে আন্দাজ করবেন না। টিমের সঙ্গে যাচাই করুন।","If you don't know, don't guess. Check with the team.",
+[{c:"Hi. Does your product have a feature to schedule things automatically?|হাই। আপনাদের প্রোডাক্টে কি অটোমেটিক শিডিউল করার ফিচার আছে?",g:[["not sure","let me check","check","confirm","team","don't want","know","find out","moment","look"]],m:["I'm not sure yet. Let me check and confirm with the team.","Let me check that for you. I don't want to give you wrong information."]},
+{c:"Okay. While you check, can you tell me what it costs?|ঠিক আছে। আপনি যখন দেখছেন, দাম কত বলবেন?",g:[["pricing","price","plan","plans","billing","page","website","email","send","confirm","check","details","not sure"]],m:["I'll send you the pricing details by email after I confirm.","Let me confirm the exact price first. I'll email you the details."]},
+{c:"If it doesn't exist, can you add it?|না থাকলে আপনারা কি যোগ করতে পারবেন?",g:[["request","suggest","suggestion","idea","product team","team","pass","share","note","noted","forward","feedback","can't promise","cannot promise"]],m:["I can't promise, but I'll pass your idea to the product team.","Thanks for the suggestion. I'll share it with the team."]},
+{c:"Fine. How will I know the answer?|ঠিক আছে। উত্তর কীভাবে জানব?",g:[["email","tomorrow","today","hours","update","back","message","reply","here","by","let you know"]],m:["I'll get back to you by email by tomorrow.","I'll update you here as soon as I know."]}]),
+sc("x7","🤝","Skreno অ্যাফিলিয়েট প্রশ্ন","Skreno affiliate program question",{n:"Sarah",g:"f",ic:"👩‍💻",o:"USA"},"ইতিবাচক থাকুন। নির্দিষ্ট সংখ্যা/শর্ত না জানলে যাচাই করুন।","Stay positive. Confirm exact numbers and terms.",
+[{c:"Hi, I make tutorial videos. Do you have an affiliate program?|হাই, আমি টিউটোরিয়াল ভিডিও বানাই। আপনাদের কি অ্যাফিলিয়েট প্রোগ্রাম আছে?",g:[["yes","we do","have","affiliate","program","sure","happy","great"]],m:["Yes, we have an affiliate program. I'm happy to help.","Yes, we do. Thanks for your interest."]},
+{c:"Nice. How does it work, and how much can I earn?|ভালো। এটা কীভাবে কাজ করে, আর কত আয় করতে পারব?",g:[["confirm","check","details","exact","terms","team","link","page","send","email","let me","share"]],m:["Let me confirm the exact details with the team before I answer.","I'll send you the program details and terms by email."]},
+{c:"How do I join? Do I need to pay anything?|কীভাবে জয়েন করব? কিছু কি দিতে হবে?",g:[["sign up","join","apply","link","dashboard","page","form","register","account","check","confirm","not sure"]],m:["You can join from your dashboard. Let me confirm if there are any fees.","I'll send you the sign-up link. Let me confirm the steps."]},
+{c:"Great. Can I share it on YouTube and social media?|দারুণ। ইউটিউব আর সোশ্যাল মিডিয়ায় শেয়ার করতে পারব?",g:[["yes","sure","think so","should","confirm","check","terms","rules","team","guidelines","let me","allowed"]],m:["I think so, but let me confirm the rules with the team.","Let me check the terms for sharing and get back to you."]}])
+];
+SS.forEach(function(s){window.SCEN.push(s)});
+})();
+/* Hub-grounded support pack. Source: Support Hub (skreno-ezystudio-support-hub.netlify.app), as of 12 Nov 2026. Staff can change plans/limits: always confirm before quoting. */
+(function(){
+var L=window.LESSONS,S=window.SCEN;
+var NL=[
+{id:"sp6",grp:"sup",ic:"🎥",b:"Skreno: রেকর্ডিং ও আপলোড সমস্যা",e:"Skreno: recording and upload issues",
+ p:[["Are you using the extension, the web recorder or Studio?","এক্সটেনশন, ওয়েব রেকর্ডার না Studio ব্যবহার করছেন?","আর ইউ ইউজিং দ্য এক্সটেনশন, দ্য ওয়েব রেকর্ডার অর স্টুডিও?"],
+ ["Which plan are you on: Free, Pro or Max?","কোন প্ল্যানে আছেন: Free, Pro না Max?","হুইচ প্ল্যান আর ইউ অন: ফ্রি, প্রো অর ম্যাক্স?"],
+ ["Did Chrome stay open and your device stay online?","Chrome খোলা ছিল ও ডিভাইস অনলাইনে ছিল?","ডিড ক্রোম স্টে ওপেন অ্যান্ড ইয়োর ডিভাইস স্টে অনলাইন?"],
+ ["The upload resumes by itself within about a minute.","আপলোড প্রায় এক মিনিটের মধ্যে নিজে থেকে আবার শুরু হয়।","দ্য আপলোড রিজিউমস বাই ইটসেলফ উইদিন অ্যাবাউট এ মিনিট।"],
+ ["Could you send me the recording ID from the share link?","শেয়ার লিংক থেকে রেকর্ডিং ID পাঠাবেন?","কুড ইউ সেন্ড মি দ্য রেকর্ডিং আইডি ফ্রম দ্য শেয়ার লিংক?"],
+ ["Please send the extension version from chrome://extensions.","chrome://extensions থেকে এক্সটেনশনের ভার্সন পাঠান।","প্লিজ সেন্ড দ্য এক্সটেনশন ভার্সন ফ্রম ক্রোম এক্সটেনশনস।"],
+ ["Please don't record again yet. I'll check with the team.","এখনই আবার রেকর্ড করবেন না। আমি টিমের সঙ্গে দেখছি।","প্লিজ ডোন্ট রেকর্ড অ্যাগেন ইয়েট। আইল চেক উইদ দ্য টিম।"]],
+ c:[["My recording is stuck on uploading.","আমার রেকর্ডিং আপলোডিং-এ আটকে আছে।"],["It says I can only record 15 minutes.","বলছে ১৫ মিনিটের বেশি রেকর্ড করা যায় না।"],["My friend can't open my link.","আমার বন্ধু লিংক খুলতে পারছে না।"]],
+ tb:"টিকিটে কখনও ইমেইল লিখবেন না। রেকর্ডিং ID, ইউজার ID বা request ID লিখুন। 5xx বা “Something went wrong” বারবার হলে, কিংবা সাধারণ রেকর্ডিং ‘failed’ হলে টিমে এস্কালেট করুন।",te:"Never put an email in a ticket. Use the recording ID, user ID or request ID. Escalate repeated 5xx errors or a normal take that ends 'failed'."},
+{id:"sp7",grp:"sup",ic:"🌐",b:"EzyStudio: পাবলিশ, ট্রায়াল ও বিল্ড",e:"EzyStudio: publish, trial and build issues",
+ p:[["Is your site live, staging or preview?","আপনার সাইট live, staging না preview?","ইজ ইয়োর সাইট লাইভ, স্টেজিং অর প্রিভিউ?"],
+ ["Are you on a trial right now?","এখন কি ট্রায়ালে আছেন?","আর ইউ অন এ ট্রায়াল রাইট নাউ?"],
+ ["Trial sites are private, so only members can open them.","ট্রায়াল সাইট প্রাইভেট, তাই শুধু মেম্বাররা খুলতে পারে।","ট্রায়াল সাইটস আর প্রাইভেট, সো ওনলি মেম্বার্স ক্যান ওপেন দেম।"],
+ ["Nothing goes public until you type publish.","আপনি publish না লিখলে কিছু পাবলিক হয় না।","নাথিং গোজ পাবলিক আনটিল ইউ টাইপ পাবলিশ।"],
+ ["If a build fails, your previous version stays live.","বিল্ড ফেইল করলে আগের ভার্সন লাইভই থাকে।","ইফ এ বিল্ড ফেইলস, ইয়োর প্রিভিয়াস ভার্সন স্টেইজ লাইভ।"],
+ ["Please press Activate to use that feature.","ওই ফিচার ব্যবহার করতে Activate চাপুন।","প্লিজ প্রেস অ্যাক্টিভেট টু ইউজ দ্যাট ফিচার।"],
+ ["Could you send me the request ID from the error?","এরর থেকে request ID পাঠাবেন?","কুড ইউ সেন্ড মি দ্য রিকোয়েস্ট আইডি ফ্রম দ্য এরর?"]],
+ c:[["My friends see an error on my site.","আমার সাইটে বন্ধুরা এরর দেখছে।"],["My build failed. Is my site down?","আমার বিল্ড ফেইল করেছে। সাইট কি বন্ধ?"],["I can't add a custom domain.","কাস্টম ডোমেইন যোগ করতে পারছি না।"]],
+ tb:"প্রথম প্রশ্ন: সাইট live/staging/preview? ট্রায়ালে আছে? ট্রায়ালে কাস্টম ডোমেইন, ব্যাজ সরানো ও দ্বিতীয় সাইট বন্ধ থাকে (Activate লাগে)। Activate করলে ট্রায়াল শেষ হয়ে কার্ডে এখনই চার্জ হয়, এটা আগে বলুন।",te:"First questions: live, staging or preview? On a trial? On a trial, custom domain, badge removal and a second site are blocked until Activate. Activating ends the trial and charges the card now, so say that first."},
+{id:"sp8",grp:"sup",ic:"📡",b:"EzyLive: গো-লাইভ সমস্যা",e:"EzyLive: going live issues",
+ p:[["Are you the host, a co-host or a guest?","আপনি হোস্ট, কো-হোস্ট না গেস্ট?","আর ইউ দ্য হোস্ট, এ কো-হোস্ট অর এ গেস্ট?"],
+ ["Which destination: Facebook, YouTube, Twitch or custom RTMP?","কোন ডেস্টিনেশন: Facebook, YouTube, Twitch না কাস্টম RTMP?","হুইচ ডেস্টিনেশন: ফেসবুক, ইউটিউব, টুইচ অর কাস্টম আরটিএমপি?"],
+ ["Is another room already live on your account?","আপনার অ্যাকাউন্টে কি আরেকটা রুম লাইভ আছে?","ইজ অ্যানাদার রুম অলরেডি লাইভ অন ইয়োর অ্যাকাউন্ট?"],
+ ["It can take about 20 to 30 seconds to start.","শুরু হতে প্রায় ২০ থেকে ৩০ সেকেন্ড লাগতে পারে।","ইট ক্যান টেক অ্যাবাউট টোয়েন্টি টু থার্টি সেকেন্ডস টু স্টার্ট।"],
+ ["Once a show has ended, please create a new broadcast.","শো শেষ হলে নতুন ব্রডকাস্ট তৈরি করুন।","ওয়ানস এ শো হ্যাজ এন্ডেড, প্লিজ ক্রিয়েট এ নিউ ব্রডকাস্ট।"],
+ ["Guests can't go live. Only the host can.","গেস্ট লাইভে যেতে পারে না। শুধু হোস্ট পারে।","গেস্টস ক্যান্ট গো লাইভ। ওনলি দ্য হোস্ট ক্যান।"],
+ ["Please use Chrome or Edge.","Chrome বা Edge ব্যবহার করুন।","প্লিজ ইউজ ক্রোম অর এজ।"]],
+ c:[["It says I couldn't go live.","বলছে আমি লাইভে যেতে পারিনি।"],["The stream is stuck on starting.","স্ট্রিম starting-এ আটকে আছে।"],["My guest can't go live.","আমার গেস্ট লাইভে যেতে পারছে না।"]],
+ tb:"EzyLive শুধু লাইভ ব্রডকাস্ট সমর্থন করে। LinkedIn, Instagram, X, TikTok ‘coming soon’, এগুলোর প্রতিশ্রুতি দেবেন না। ২ বারের বেশি Go Live ফেইল বা stream আটকে থাকলে room ID নিয়ে এস্কালেট করুন।",te:"EzyLive supports live broadcasts only. LinkedIn, Instagram, X and TikTok are 'coming soon': don't promise them. If Go Live fails more than once or a stream stays 'starting', escalate with the room ID."},
+{id:"sp9",grp:"sup",ic:"💳",b:"বিলিং, রিফান্ড ও ফেইলড পেমেন্ট",e:"Billing, refunds and failed payments",
+ p:[["I'll check your account now.","আপনার অ্যাকাউন্ট এখন দেখছি।","আইল চেক ইয়োর অ্যাকাউন্ট নাউ।"],
+ ["When did you make the payment?","কবে পেমেন্ট করেছিলেন?","হোয়েন ডিড ইউ মেক দ্য পেমেন্ট?"],
+ ["Refunds are possible within 14 days of a plan payment.","প্ল্যান পেমেন্টের ১৪ দিনের মধ্যে রিফান্ড সম্ভব।","রিফান্ডস আর পসিবল উইদিন ফোর্টিন ডেইজ অফ এ প্ল্যান পেমেন্ট।"],
+ ["Buying a paid plan brings your sites back online.","পেইড প্ল্যান কিনলে সাইট আবার অনলাইনে আসে।","বায়িং এ পেইড প্ল্যান ব্রিংস ইয়োর সাইটস ব্যাক অনলাইন।"],
+ ["A downgrade starts at the end of your billing period.","ডাউনগ্রেড বিলিং পিরিয়ডের শেষে শুরু হয়।","এ ডাউনগ্রেড স্টার্টস অ্যাট দ্য এন্ড অফ ইয়োর বিলিং পিরিয়ড।"],
+ ["Let me confirm the exact price before I answer.","উত্তর দেওয়ার আগে সঠিক দাম নিশ্চিত করি।","লেট মি কনফার্ম দ্য এক্স্যাক্ট প্রাইস বিফোর আই আনসার।"],
+ ["I've passed your request to the billing team.","আপনার অনুরোধ বিলিং টিমকে পাঠিয়েছি।","আইভ পাস্ড ইয়োর রিকোয়েস্ট টু দ্য বিলিং টিম।"]],
+ c:[["My payment failed and my sites are offline.","আমার পেমেন্ট ফেইল করেছে, সাইট অফলাইন।"],["I want a refund.","আমি রিফান্ড চাই।"],["I paid, but my plan didn't change.","পেমেন্ট করেছি, কিন্তু প্ল্যান বদলায়নি।"]],
+ tb:"প্রোডাক্ট মিশিয়ে ফেলবেন না: ১৪ দিনের রিফান্ড EzyStudio-র নিয়ম। EzyLive আলাদা (পুরো ইনভয়েস রিফান্ডে সাবস্ক্রিপশন বাতিল হয়, বাকি ক্ষেত্রে অ্যাডমিন দেখে)। টাকা কেটেছে অথচ প্ল্যান বদলায়নি (১০ মিনিটের পরেও) হলে এস্কালেট করুন।",te:"Don't mix products: the 14-day refund is an EzyStudio rule. EzyLive differs (a full refund of the current invoice cancels the plan; other cases go to an admin). Money taken but plan unchanged after ~10 minutes: escalate."},
+{id:"sp13",grp:"sup",ic:"📊",b:"Skreno প্ল্যান সহজ ভাষায় বোঝানো",e:"Explain Skreno plans in simple words",
+ p:[["Free recordings can be up to 15 minutes.","Free-তে ১৫ মিনিট পর্যন্ত রেকর্ড করা যায়।","ফ্রি রেকর্ডিংস ক্যান বি আপ টু ফিফটিন মিনিটস।"],
+ ["Pro and Max have no time limit.","Pro ও Max-এ সময়ের সীমা নেই।","প্রো অ্যান্ড ম্যাক্স হ্যাভ নো টাইম লিমিট।"],
+ ["Max includes 4K quality.","Max-এ 4K কোয়ালিটি আছে।","ম্যাক্স ইনক্লুডস ফোর-কে কোয়ালিটি।"],
+ ["Guest recordings are kept for 24 hours.","গেস্ট রেকর্ডিং ২৪ ঘণ্টা থাকে।","গেস্ট রেকর্ডিংস আর কেপ্ট ফর টোয়েন্টি-ফোর আওয়ার্স।"],
+ ["Please sign up to claim your recording.","রেকর্ডিং নিজের করতে সাইন আপ করুন।","প্লিজ সাইন আপ টু ক্লেইম ইয়োর রেকর্ডিং।"],
+ ["Let me check the latest limits for you.","সর্বশেষ সীমা দেখে নিচ্ছি।","লেট মি চেক দ্য লেটেস্ট লিমিটস ফর ইউ।"]],
+ c:[["What is the difference between Pro and Max?","Pro আর Max-এর পার্থক্য কী?"],["Can I record in 4K on Pro?","Pro-তে কি 4K রেকর্ড করতে পারব?"],["My guest recording disappeared.","আমার গেস্ট রেকর্ডিং হারিয়ে গেছে।"]],
+ tb:"প্ল্যানের সংখ্যা বদলায়, স্টাফ Admin > Plans-এ এডিট করে। দাম বা সীমা বলার আগে সেখানে মিলিয়ে নিন। Pro-র কোয়ালিটি নিয়ে ডকস মেলে না, তাই ‘Let me check’ বলুন।",te:"Plan numbers can change; staff edit them in Admin > Plans. Check there before quoting. Docs disagree on Pro quality, so say 'Let me check'."},
+{id:"sp14",grp:"sup",ic:"🧾",b:"EzyLive ট্রায়াল, ফি ও সীমা",e:"EzyLive trial, fee and limits",
+ p:[["Paid plans start with a 7-day trial.","পেইড প্ল্যানে ৭ দিনের ট্রায়াল থাকে।","পেইড প্ল্যানস স্টার্ট উইদ এ সেভেন-ডে ট্রায়াল।"],
+ ["There is a $0.50 activation fee, and it is not refundable.","$0.50 অ্যাক্টিভেশন ফি আছে, যা ফেরতযোগ্য নয়।","দেয়ার ইজ এ ফিফটি-সেন্ট অ্যাক্টিভেশন ফি, অ্যান্ড ইট ইজ নট রিফান্ডেবল।"],
+ ["Only live broadcasts are supported.","শুধু লাইভ ব্রডকাস্ট সমর্থিত।","ওনলি লাইভ ব্রডকাস্টস আর সাপোর্টেড।"],
+ ["Scheduling inside the studio is not available.","স্টুডিওর ভেতরে শিডিউল করা যায় না।","শিডিউলিং ইনসাইড দ্য স্টুডিও ইজ নট অ্যাভেইলেবল।"],
+ ["Instagram and TikTok are coming soon.","Instagram ও TikTok শিগগিরই আসছে।","ইনস্টাগ্রাম অ্যান্ড টিকটক আর কামিং সুন।"],
+ ["Local recording is made in each person's browser.","লোকাল রেকর্ডিং প্রত্যেকের ব্রাউজারে হয়।","লোকাল রেকর্ডিং ইজ মেড ইন ইচ পার্সনস ব্রাউজার।"]],
+ c:[["Why was I charged $0.50?","আমার কাছ থেকে $0.50 কেন কাটা হলো?"],["Can I schedule a show for tomorrow?","কাল জন্য শো শিডিউল করতে পারি?"],["Can I stream to TikTok?","TikTok-এ স্ট্রিম করতে পারি?"]],
+ tb:"ল্যান্ডিং পেজে ট্রায়াল ও $0.50 ফি লেখা নেই, তাই ক্লায়েন্টকে নিজে থেকে আগে পরিষ্কার বলুন। না থাকা ফিচারে ‘coming soon’ ছাড়া প্রতিশ্রুতি দেবেন না।",te:"Landing pages don't mention the trial or the $0.50 fee, so be upfront. Never promise features that don't exist; only say 'coming soon' where it's listed."},
+{id:"sp15",grp:"sup",ic:"🏷️",b:"EzyStudio প্ল্যান, অফার ও ট্রায়াল",e:"EzyStudio plans, offers and trial",
+ p:[["Website and Web App plans are flat. At a limit you are asked to upgrade and never charged extra.","Website ও Web App প্ল্যান ফ্ল্যাট। সীমায় পৌঁছালে আপগ্রেড করতে বলা হয়, বাড়তি চার্জ হয় না।","ওয়েবসাইট অ্যান্ড ওয়েব অ্যাপ প্ল্যানস আর ফ্ল্যাট। অ্যাট এ লিমিট ইউ আর আস্কড টু আপগ্রেড অ্যান্ড নেভার চার্জড এক্সট্রা।"],
+ ["Which offer do you mean: the lifetime deal or a regular plan?","কোন অফার: লাইফটাইম ডিল না রেগুলার প্ল্যান?","হুইচ অফার ডু ইউ মিন: দ্য লাইফটাইম ডিল অর এ রেগুলার প্ল্যান?"],
+ ["The trial is 14 days and needs a card.","ট্রায়াল ১৪ দিনের এবং কার্ড লাগে।","দ্য ট্রায়াল ইজ ফোর্টিন ডেইজ অ্যান্ড নিডস এ কার্ড।"],
+ ["Activating ends the trial and charges your card now.","Activate করলে ট্রায়াল শেষ হয় ও কার্ডে এখনই চার্জ হয়।","অ্যাক্টিভেটিং এন্ডস দ্য ট্রায়াল অ্যান্ড চার্জেস ইয়োর কার্ড নাউ।"],
+ ["Agency clients are billed by their agency.","এজেন্সির ক্লায়েন্টদের বিল এজেন্সিই করে।","এজেন্সি ক্লায়েন্টস আর বিলড বাই দেয়ার এজেন্সি।"],
+ ["Let me confirm the current price in the admin panel.","অ্যাডমিন প্যানেলে বর্তমান দাম মিলিয়ে নিই।","লেট মি কনফার্ম দ্য কারেন্ট প্রাইস ইন দ্য অ্যাডমিন প্যানেল।"]],
+ c:[["Do I pay extra if I reach my limit?","সীমায় পৌঁছালে কি বাড়তি টাকা দিতে হবে?"],["Does the discount code work with the lifetime deal?","ডিসকাউন্ট কোড কি লাইফটাইম ডিলে কাজ করে?"],["Will you charge me after the trial?","ট্রায়ালের পরে কি চার্জ করবেন?"]],
+ tb:"দামের প্রশ্নে হুবহু বাক্যটি বলুন: ‘Website and Web App plans are flat...’। ‘no other charges’ বা ‘one flat price for every plan’ বলবেন না। আগে জিজ্ঞেস করুন কোন অফার, কারণ লাইফটাইম ডিল আর রেগুলার প্ল্যানের নিয়ম আলাদা।",te:"For pricing, use the exact sentence 'Website and Web App plans are flat...'. Don't say 'no other charges' or 'one flat price for every plan'. Ask which offer first: the lifetime deal and regular plans have different rules."}
+];
+var i=L.findIndex(function(l){return l.id==="sp10"});
+L.splice.apply(L,[i,0].concat(NL));
+
+function sc(id,ic,b,e,who,gb,ge,t){return{id:id,grp:"sup",ic:ic,b:b,e:e,who:who,gb:gb,ge:ge,t:t}}
+var NS=[
+sc("x1","🎥","Skreno: আপলোড আটকে আছে","Skreno: recording stuck on uploading",{n:"Sarah",g:"f",ic:"👩‍💻",o:"USA"},"Chrome, ID ও ধৈর্য: আগে জিজ্ঞেস করুন।","Ask about Chrome and the ID first.",
+[{c:"Hi, my recording has been stuck on uploading for an hour.|হাই, আমার রেকর্ডিং এক ঘণ্টা ধরে আপলোডিং-এ আটকে আছে।",g:[["sorry","help","trouble","sure","let me"],["chrome","open","online","internet","device","extension","plan","which","surface","recorder"]],need:1,m:["I'm sorry about that. Did Chrome stay open and your device stay online?","Sorry for the trouble. Are you using the extension or the web recorder?"]},
+{c:"I closed Chrome right after recording. Is it lost?|রেকর্ডিংয়ের পরই Chrome বন্ধ করেছি। এটা কি হারিয়ে গেল?",g:[["reopen","open","again","resume","minute","wait","not lost","no","safe","continue","finish"]],m:["Please reopen Chrome. The upload resumes by itself within about a minute.","It's not lost. Please open Chrome again and wait a minute."]},
+{c:"I reopened it. Ten minutes later, it's still uploading.|আবার খুলেছি। দশ মিনিট পরেও আপলোড হচ্ছে।",g:[["id","link","share","version","screenshot","send","plan","chrome"]],m:["Could you send me the recording ID from the share link?","Please send the recording ID and your extension version."]},
+{c:"Here is the ID. Should I record again?|এই নিন ID। আবার রেকর্ড করব?",g:[["don't","do not","not yet","no","wait","team","escalat","report","check","look","developers","passed"]],m:["Please don't record again yet. I'll check with the team.","I've passed the ID to the team. Please wait for my update."]},
+{c:"Okay. Please tell me when it's fixed.|ঠিক আছে। ঠিক হলে জানাবেন।",g:[["update","will","email","back","soon","let you know","message","thank","thanks"]],m:["I will update you as soon as I hear back.","Yes, I'll message you here. Thank you for your patience."]}]),
+sc("x2","🌐","EzyStudio: ট্রায়ালে সাইট পাবলিক নয়","EzyStudio: site not public on a trial",{n:"Tom",g:"m",ic:"👨‍🎨",o:"UK"},"ট্রায়াল সাইট প্রাইভেট। Activate-এ চার্জ হয়: পরিষ্কার বলুন।","Trial sites are private. Activating charges the card: say it clearly.",
+[{c:"Hello. I published my site, but my friends see an error page.|হ্যালো। সাইট পাবলিশ করেছি, কিন্তু বন্ধুরা এরর পেজ দেখছে।",g:[["sorry","help","trouble","sure","let me"],["trial","live","staging","preview","plan","site","link","which"]],need:1,m:["Sorry about that. Are you on a trial right now?","I'll help you. Is the site live, staging or preview?"]},
+{c:"Yes, I'm on the free trial. Is that the problem?|হ্যাঁ, ফ্রি ট্রায়ালে আছি। এটাই কি সমস্যা?",g:[["trial","private","members","only","403","activate","public"]],m:["Yes. Trial sites are private, so only members can open them.","Trial sites are members only. Others will see a 403 error."]},
+{c:"How do I make it public for everyone?|সবার জন্য কীভাবে পাবলিক করব?",g:[["activate","plan","upgrade","paid","buy","card","press"]],m:["You need to press Activate. Then your site can be public.","Please activate a paid plan to make it public."]},
+{c:"Wait, will you charge my card right away?|দাঁড়ান, কার্ডে কি এখনই চার্জ করবেন?",g:[["yes","charge","now","ends","trial","card","confirm"]],m:["Yes. Activating ends the trial and charges your card now.","Activating ends the trial, and the card is charged now. Do you want to continue?"]},
+{c:"Okay. And if a build fails later, is my site down?|ঠিক আছে। পরে বিল্ড ফেইল করলে কি সাইট বন্ধ হবে?",g:[["previous","old","stays","live","no","not","safe","running","version"]],m:["No. If a build fails, your previous version stays live.","Don't worry. A failed build never replaces your live site."]}]),
+sc("x3","📡","EzyLive: ‘Couldn't go live’","EzyLive: 'Couldn't go live'",{n:"Priya",g:"f",ic:"👩‍🏫",o:"India"},"গন্তব্য, রুম ও ব্রাউজার জিজ্ঞেস করুন।","Ask about destination, room and browser.",
+[{c:"Hi, I'm trying to start my show, but it says I couldn't go live.|হাই, শো শুরু করছি, কিন্তু বলছে লাইভে যেতে পারিনি।",g:[["sorry","help","quick","sure","let me"],["destination","facebook","youtube","twitch","rtmp","already","live","room","browser","host","plan"]],need:1,m:["Sorry about that. Which destination did you select?","I'll help you. Is another room already live on your account?"]},
+{c:"I selected YouTube. I don't think another room is live.|YouTube বেছেছি। অন্য কোনো রুম লাইভ আছে মনে হয় না।",g:[["browser","chrome","edge","tab","device","one room","only one","check","end","plan"]],m:["Which browser are you using? Chrome or Edge is best.","Please check that only one room is live on your account."]},
+{c:"I use Chrome. My old show ended ten minutes ago and I tried to restart it.|Chrome ব্যবহার করি। আগের শো দশ মিনিট আগে শেষ হয়েছে, সেটাই আবার চালু করতে চেয়েছিলাম।",g:[["new","create","broadcast","ended","restart","start again"]],m:["Once a show has ended, please create a new broadcast.","Please create a new broadcast. An ended room can't be restarted."]},
+{c:"Okay, a new one is starting. How long will it take?|ঠিক আছে, নতুনটা শুরু হচ্ছে। কতক্ষণ লাগবে?",g:[["second","seconds","30","20","minute","wait","moment","about","take"]],m:["It can take about 20 to 30 seconds. Please wait.","It usually takes under a minute. Let me know what you see."]},
+{c:"It's live now! Thank you.|এখন লাইভ! ধন্যবাদ।",g:[["glad","welcome","happy","great","anything else","help","reply","close"]],m:["I'm glad it works. Is there anything else I can help with?","You're welcome. Please reply anytime if it happens again."]}]),
+sc("x4","💳","EzyStudio: পেমেন্ট ফেইল ও রিফান্ড","EzyStudio: failed payment and refund",{n:"Daniel",g:"m",ic:"👨‍💼",o:"USA"},"শান্ত থাকুন। সময় ও রিফান্ডের নিয়ম যাচাই করে বলুন।","Stay calm. Confirm timing and refund rules.",
+[{c:"My card payment failed and my sites went offline! Is my data gone?|কার্ড পেমেন্ট ফেইল করেছে, সাইট অফলাইন! ডেটা কি চলে গেল?",g:[["sorry","understand","frustrat","trouble"],["check","account","help","look","restore"]],need:1,m:["I'm sorry for the trouble. Let me check your account first.","I understand. I'll check your account and help you."]},
+{c:"How long do I have before everything is deleted?|সব মুছে যাওয়ার আগে কতদিন সময় আছে?",g:[["44","forty","days","day","confirm","check","date","exact"]],m:["After a failed payment, deletion happens after 44 days. Let me confirm your date.","You still have time. Let me check the exact date for your account."]},
+{c:"How do I get my sites back online?|সাইটগুলো কীভাবে আবার অনলাইনে আনব?",g:[["buy","paid","plan","pay","update","card","payment","restore","online"]],m:["Buying a paid plan restores offline sites.","Please update your payment and buy a paid plan. Your sites will come back online."]},
+{c:"I also want a refund for last week's payment.|গত সপ্তাহের পেমেন্টের রিফান্ডও চাই।",g:[["14","days","within","refund","eligible","date","when","paid","check","confirm"]],m:["Refunds are possible within 14 days of a plan payment. When did you pay?","Let me check the payment date. A refund is possible within 14 days."]},
+{c:"I paid ten days ago. Will I get it back?|দশ দিন আগে দিয়েছি। ফেরত পাব?",g:[["eligible","yes","within","check","team","process","request","passed","follow","can't promise","confirm"]],m:["Ten days is within 14 days, so you can request it. I'll pass it to the billing team.","You should be eligible. I'll confirm with the team and follow up."]}])
+];
+var j=S.findIndex(function(s){return s.id==="x5"});
+S.splice.apply(S,[j,0].concat(NS));
+
+})();
+(function(){
+const BASE={went:"go",saw:"see",did:"do",sent:"send",got:"get",made:"make",found:"find",came:"come",took:"take",gave:"give",told:"tell",wrote:"write"};
+const DBL=["run","get","sit","stop","plan","begin"];
+function ing(v){v=v.toLowerCase();if(v==="be")return"being";if(DBL.indexOf(v)>-1)return v+v.slice(-1)+"ing";if(/ie$/.test(v))return v.slice(0,-2)+"ying";if(/[^e]e$/.test(v))return v.slice(0,-1)+"ing";return v+"ing"}
+function ci(src,out){return out}
+window.RULES=[
+[/\bi(?:'| a)?m agree\b|\bi am agree\b/gi,()=>"I agree","agree","‘agree’-এর আগে am/is/are বসে না।","No am/is/are before 'agree'."],
+[/\bdiscuss about\b/gi,()=>"discuss","prep","discuss-এর পরে about লাগে না।","No 'about' after discuss."],
+[/\b(he|she|it) (?:don't|do not)\b/gi,(m,a)=>a+" doesn't","sv","he/she/it-এর সঙ্গে doesn't।","Use doesn't with he/she/it."],
+[/\b(he|she) have\b/gi,(m,a)=>a+" has","sv","he/she-এর সঙ্গে has।","Use 'has' with he/she."],
+[/\b(informations|advices|equipments|furnitures|knowledges|datas)\b/gi,m=>m.toLowerCase()==="datas"?"data":m.replace(/s$/i,""),"plural","এই শব্দে s হয় না।","This word has no plural s."],
+[/\b(?:a|an) (information|advice|feedback|equipment|knowledge)\b/gi,(m,w)=>w,"plural","এই শব্দের আগে a/an বসে না।","No a/an before this word."],
+[/\bsince (\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|few|several) (years?|months?|weeks?|days?|hours?)\b/gi,(m,a,b)=>"for "+a+" "+b,"time","সময়ের পরিমাণের আগে for, since নয়।","Use 'for' with a length of time."],
+[/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten) years? experience\b/gi,(m,a)=>a+" years of experience","prep","‘years of experience’ বলুন।","Say 'years of experience'."],
+[/\bcan able to\b|\bcan able\b/gi,()=>"can","word","‘can able’ নয়, শুধু can।","Not 'can able', just 'can'."],
+[/\bi am (go|work|do|send|check|test|try|use|write|read|wait|look|make|run|fix|start|finish|talk|speak|think|find|share|learn|study|come|meet|call|take|get|have)\b/gi,(m,v)=>"I am "+ing(v),"ing","এখন চলছে এমন কাজে verb-ing।","Use verb-ing for what's happening now."],
+[/\b(we|you|they) was\b/gi,(m,a)=>a+" were","sv","we/you/they-এর সঙ্গে were।","Use 'were' with we/you/they."],
+[/\bI were\b/g,()=>"I was","sv","I-এর সঙ্গে was।","Use 'was' with I."],
+[/\bthere is (many|some|several|\d+|two|three|four|five) /gi,(m,a)=>"there are "+a+" ","sv","একাধিক হলে there are।","Use 'there are' for more than one."],
+[/\b(bugs|issues|errors|tests|features|pages|requirements|files|tasks|problems) is\b/gi,(m,a)=>a+" are","sv","একাধিক হলে are।","Use 'are' for more than one."],
+[/\bdidn'?t (went|saw|did|sent|got|made|found|came|took|gave|told|wrote)\b/gi,(m,v)=>"didn't "+BASE[v.toLowerCase()],"past","didn't-এর পরে মূল ক্রিয়া।","Base verb after didn't."],
+[/\bdid (you|he|she|we|they|I) (went|saw|sent|got|made|found|came|took|gave|told|wrote)\b/gi,(m,p,v)=>"did "+p+" "+BASE[v.toLowerCase()],"past","did-এর পরে মূল ক্রিয়া।","Base verb after did."],
+[/\bmore better\b/gi,()=>"better","word","‘more better’ নয়, better।","Not 'more better', just 'better'."],
+[/\bmost best\b/gi,()=>"best","word","‘most best’ নয়, best।","Not 'most best', just 'best'."],
+[/\bexplain me\b/gi,()=>"explain to me","prep","explain-এর পরে to।","Use 'to' after explain."],
+[/\bdescribe me\b/gi,()=>"describe to me","prep","describe-এর পরে to।","Use 'to' after describe."],
+[/\bsay me\b/gi,()=>"tell me","word","‘say me’ নয়, tell me।","Say 'tell me'."],
+[/\bhow much (time)\b/gi,()=>"how long","word","সময়ের জন্য how long বেশি স্বাভাবিক।","'How long' is more natural for time."],
+[/\bhow much (days|weeks|hours|bugs|issues|pages|tests)\b/gi,(m,a)=>"how many "+a,"plural","গোনা যায় এমন জিনিসে how many।","Use 'how many' for countable things."],
+[/\bI have a doubt\b/gi,()=>"I have a question","word","‘doubt’ নয়, ‘question’ বলুন।","Say 'question', not 'doubt'."],
+[/\bprepone\b/gi,()=>"bring forward","word","‘prepone’ আন্তর্জাতিক নয়। ‘bring forward’ বলুন।","'Prepone' isn't international. Say 'bring forward'."],
+[/\bsorry for (?:the )?late\b/gi,()=>"sorry for being late","word","‘sorry for being late’ বলুন।","Say 'sorry for being late'."],
+[/\b(it|that|this) depend\b/gi,(m,a)=>a+" depends","sv","it/that-এর সঙ্গে depends।","Use 'depends' with it/that."],
+[/\bI (?:request|am requesting) you to\b/gi,()=>"Could you please","polite","‘Could you please’ বেশি স্বাভাবিক ও ভদ্র।","'Could you please' sounds more natural."],
+[/\bkindly (send|share|check|confirm|let)\b/gi,(m,a)=>"please "+a,"polite","‘please’ বেশি সাধারণ।","'Please' is more common."],
+[/\bmy all (\w+)/gi,(m,a)=>"all my "+a,"word","‘all my …’ হবে, ‘my all …’ নয়।","Say 'all my...', not 'my all...'."],
+[/\bfrom Bangladeshi\b/gi,()=>"from Bangladesh","word","দেশের নাম Bangladesh।","The country is 'Bangladesh'."],
+[/\bI will can\b/gi,()=>"I will be able to","word","‘will can’ নয়; ‘will be able to’।","Say 'will be able to'."],
+[/\bI not (understand|know)\b/gi,(m,a)=>"I don't "+a,"neg","‘I not’ নয়, ‘I don't’।","Use \"I don't\", not 'I not'."],
+[/\bI am not (understand|know)\b/gi,(m,a)=>"I don't "+a,"neg","‘I am not understand’ নয়।","Not 'I am not understand'."],
+[/\bI not sure\b/gi,()=>"I'm not sure","neg","‘I'm not sure’ বলুন।","Say \"I'm not sure\"."],
+[/\b(?:can't|cannot|can not) listen you\b/gi,()=>"can't hear you","word","শব্দ কানে আসা = hear।","Use 'hear' for sound reaching you."],
+[/\binform to\b/gi,()=>"inform","prep","inform-এর পরে to লাগে না।","No 'to' after inform."],
+[/\b(dont|doesnt|didnt|cant|wont|isnt|arent|wasnt|couldnt|shouldnt|im|ill|ive)\b/gi,m=>({dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",wont:"won't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",couldnt:"couldn't",shouldnt:"shouldn't",im:"I'm",ill:"I'll",ive:"I've"})[m.toLowerCase()],"cap","অ্যাপোস্ট্রফি (') বসান।","Add the apostrophe (')."],
+[/(^|[\s"(])i(?=\s|'m|'ll|'ve|'d|$)/g,(m,a)=>a+"I","cap","‘I’ সবসময় বড় হাতের।","'I' is always capital."]
+];
+window.checkText=function(text){
+ const issues=[];let out=text;
+ window.RULES.forEach(r=>{out=out.replace(r[0],function(){const a=[].slice.call(arguments);const m=a[0];const groups=a.slice(0,a.length-2);let fix=r[1].apply(null,groups);if(/^[A-Z]/.test(m)&&/^[a-z]/.test(fix))fix=fix[0].toUpperCase()+fix.slice(1);if(fix!==m)issues.push({from:m.trim(),to:fix.trim(),topic:r[2],b:r[3],e:r[4]});return fix})});
+ return{issues:issues,fixed:out};
+};
+})();
+(function(){
+"use strict";
+const APP=window.APP_ID||"client",SUP=APP==="support";
+const L=SUP?window.LESSONS.filter(l=>l.grp||["l2","l3","l5"].indexOf(l.id)>-1):window.LESSONS,SC=SUP?window.SCEN.filter(s=>s.grp==="sup"):window.SCEN,TOP=window.TOPICS,FAST=window.FAST,SND=window.SOUND,WR=window.WRITE;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY=SUP?"st-state-v1":"ct-state-v1";if(SUP)document.body.classList.add("sup");
+let S={lang:"bn",name:"Jashim",rate:.9,accent:"en-US",voice:"",days:{},xp:0,done:{},said:{},mist:{},lis:{ok:0,tot:0},chats:[],conf:[],peeks:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const T=(b,e)=>S.lang==="bn"?b:e;
+const nb=n=>S.lang==="bn"?String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):String(n);
+const pad2=n=>String(n).padStart(2,"0");
+const dk=d=>{d=d||new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())};
+const today=()=>S.days[dk()]||(S.days[dk()]={});
+const mark=k=>{const t=today();if(!t[k]){t[k]=1;save()}};
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function streak(){let n=0,d=new Date();if(!S.days[dk(d)]||!Object.keys(S.days[dk(d)]).length)d.setDate(d.getDate()-1);while(S.days[dk(d)]&&Object.keys(S.days[dk(d)]).length){n++;d.setDate(d.getDate()-1)}return n}
+let V={tab:"today"};
+function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
+/* ---------- speech ---------- */
+let voices=[];function loadV(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=()=>{loadV();if(V.sub==="settings")render()}}
+function vScore(v){const n=v.name||"";let x=0;
+ if(/natural|neural/i.test(n))x+=70;if(/online/i.test(n))x+=20;if(/premium|enhanced|siri/i.test(n))x+=55;
+ if(/microsoft.*(aria|jenny|guy|sonia|ryan|libby|davis|emma|brian|andrew|ava)/i.test(n))x+=30;
+ if(/google/i.test(n))x+=25;if(/samantha|ava|serena|daniel|karen|moira|tessa|oliver/i.test(n))x+=15;
+ if(/espeak|compact|festival/i.test(n))x-=40;
+ if(v.localService===false&&navigator.onLine===false)x-=200;
+ return x}
+function rankV(list){return list.slice().sort((a,b)=>vScore(b)-vScore(a))}
+function pickVoice(g){
+ const en=voices.filter(v=>/^en/i.test(v.lang));
+ if(S.voice){const v=voices.find(v=>v.name===S.voice);if(v)return v}
+ const acc=en.filter(v=>v.lang.replace("_","-").toLowerCase().indexOf(S.accent.toLowerCase())===0);
+ const pool=rankV(acc.length?acc:en);
+ if(g&&pool.length>1){const re=g==="m"?/(^|[^e])male|david|mark|daniel|alex|guy|james|george|ryan|fred|tom|oliver|ravi|brian|andrew|davis/i:/female|zira|samantha|emma|susan|hazel|aria|jenny|karen|victoria|libby|sonia|natasha|ava|serena|moira/i;const x=pool.find(v=>re.test(v.name)&&(g==="f"||!/female/i.test(v.name)));if(x)return x}
+ return pool[0]||null}
+function speak(text,o){o=o||{};if(!("speechSynthesis" in window)){toast(T("এই ব্রাউজারে ভয়েস নেই","No voice in this browser"));return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice(o.g);if(v){u.voice=v;u.lang=v.lang}else u.lang=S.accent;u.rate=o.rate||S.rate;u.pitch=o.pitch||1;speechSynthesis.speak(u)}catch(e){}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(cb){if(!SR){toast(T("এই ব্রাউজারে মাইক নেই, টাইপ করুন","No mic support here, please type"));return}
+ const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
+ r.onresult=e=>cb(e.results[0][0].transcript);
+ r.onerror=e=>toast(e.error==="network"?T("এই ব্রাউজারে মাইকের জন্য ইন্টারনেট লাগে। টাইপ করুন।","Mic needs internet in this browser. Please type."):e.error==="not-allowed"?T("মাইকের অনুমতি দিন","Allow microphone access"):T("শুনতে পারিনি, আবার চেষ্টা করুন","Couldn't hear, try again"));
+ r.onstart=()=>toast(T("🎤 বলুন…","🎤 Speak now…"));
+ try{r.start()}catch(e){}}
+/* ---------- helpers ---------- */
+const nw=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean);
+function diff(target,said){const a=nw(target),b=nw(said),n=a.length,m=b.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ let i=0,j=0;const hit=new Set();while(i<n&&j<m){if(a[i]===b[j]){hit.add(i);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ return{html:a.map((w,k)=>'<span class="'+(hit.has(k)?"w-ok":"w-no")+'">'+esc(w)+'</span>').join(" "),score:n?hit.size/n:0}}
+const ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function words(n){if(n<20)return ones[n];if(n<100)return tens[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"");if(n<1000)return ones[Math.floor(n/100)]+" hundred"+(n%100?" "+words(n%100):"");return words(Math.floor(n/1000))+" thousand"+(n%1000?" "+words(n%1000):"")}
+function ord(n){const ir={1:"first",2:"second",3:"third",5:"fifth",8:"eighth",9:"ninth",12:"twelfth"};if(ir[n])return ir[n];if(n<20)return ones[n]+"th";if(n%10===0)return tens[n/10].replace(/y$/,"ieth");return tens[Math.floor(n/10)]+"-"+ord(n%10)}
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const TP=[13,30,14,40,15,50,16,60,17,70,18,80,19,90];
+function genNum(){const t=["num","num","price","time","date","digits"][rnd(6)];
+ if(t==="num"){const b=TP[rnd(14)],r=Math.random();const n=r<.4?b:r<.65?b*10:r<.85?b*1000:100+rnd(900);return{t,say:words(n),ans:String(n)}}
+ if(t==="price"){const d=Math.random()<.6?TP[rnd(14)]:10+rnd(90),c=(rnd(19)+1)*5;return{t,say:words(d)+" dollars and "+words(c)+" cents",ans:String(d)+pad2(c)}}
+ if(t==="time"){const h=1+rnd(12),m=[0,15,30,45,10,20,40,50,5][rnd(9)];return{t,say:m===0?words(h)+" o'clock":m<10?words(h)+" oh "+words(m):words(h)+" "+words(m),ans:String(h)+pad2(m)}}
+ if(t==="date"){const d=1+rnd(31),mo=rnd(12);return{t,say:"The deadline is "+MON[mo]+" "+ord(d),ans:String(d)}}
+ let s="",a="";for(let i=0;i<6;i++){const x=rnd(10);a+=x;s+=ones[x]+(i<5?", ":"")}return{t,say:s,ans:a}}
+const NL={num:["সংখ্যা","Number"],price:["দাম (ডলার ও সেন্ট)","Price (dollars and cents)"],time:["সময়","Time"],date:["তারিখ: শুধু দিনের সংখ্যা লিখুন","Date: type only the day number"],digits:["৬টি ডিজিট","6 digits"]};
+function clientEn(sc,i){return sc.t[i].c.split("|")[0]}
+function clientBn(sc,i){return sc.t[i].c.split("|")[1]||""}
+const isRescue=t=>/(say that again|say it again|repeat|slower|slowly|didn'?t catch|come again|pardon|speak slow|one more time|could you type)/i.test(t);
+function weakTop(){const e=Object.keys(S.mist).sort((a,b)=>S.mist[b]-S.mist[a]);return e.length?TOP.find(t=>t.id===e[0]):null}
+function dayIdx(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
+/* ---------- navigation ---------- */
+function go(tab,sub,arg){V={tab,sub,arg};render();scrollTo(0,0)}
+const A={};
+A.tab=x=>go(x);
+A.go=x=>{const p=x.split("|");if(p[0]==="talk"&&p[1]==="chat"){startChat(p[2]);scrollTo(0,0);return}go(p[0],p[1]||null,p[2]||null)};
+A.back=()=>{if(V.parent){V=V.parent;render();scrollTo(0,0)}else go(V.tab)};
+A.lang=x=>{S.lang=x;save();render()};
+A.say=(x,el)=>{speak(el.dataset.t,{rate:+el.dataset.r||0})};
+function sayBtn(t,r,lbl,g){return '<button class="btn sm" data-a="say" data-t="'+esc(t)+'" data-r="'+(r||0)+'">'+lbl+'</button>'}
+const btnHear=t=>sayBtn(t,0,"🔊")+sayBtn(t,.62,"🐢");
+/* ---------- views ---------- */
+function vToday(){
+ const t=today(),st=streak(),nxt=L.find(l=>!S.done[l.id])||L[0],sc=SC[dayIdx()%SC.length];
+ const steps=[["listen","👂",T("ওয়ার্ম-আপ: সংখ্যা শোনা","Warm-up: hearing numbers"),T("২ মিনিট, ৫টি প্রশ্ন","2 min, 5 questions"),"listen|num"],
+ ["lesson","📚",T("আজকের পাঠ: ","Today's lesson: ")+(S.lang==="bn"?nxt.b:nxt.e),T("৬টি বাক্য বলুন","Say 6 sentences"),"learn|lesson|"+nxt.id],
+ ["chat","🎙️",T("ক্লায়েন্টের সঙ্গে কথা: ","Talk to the client: ")+(S.lang==="bn"?sc.b:sc.e),T("৫ মিনিট","5 min"),"talk|chat|"+sc.id],
+ ["write","✍️",T("নিজের লেখা চেক করুন","Check your own writing"),T("২ মিনিট","2 min"),"more|check"]];
+ const nd=steps.filter(s=>t[s[0]]).length,wt=weakTop();
+ return '<div class="hero"><b>'+T("হ্যালো, ","Hi, ")+esc(S.name)+'! '+T("আজ ১৫ মিনিট, ক্লায়েন্টের সামনে আত্মবিশ্বাসী হওয়ার পথে।","15 minutes today toward client confidence.")+'</b><span>'+T("ছোট বাক্য, কম শব্দ, প্রতিদিন অনুশীলন।","Short sentences, few words, daily practice.")+'</span><div class="stats"><div><b>'+nb(st)+'</b>'+T("দিন টানা","day streak")+'</div><div><b>'+nb(nd)+'/4</b>'+T("আজ","today")+'</div><div><b>'+nb(Object.keys(S.done).length)+'/'+nb(L.length)+'</b>'+T("পাঠ","lessons")+'</div></div></div>'+
+ '<h2>'+T("আজকের পরিকল্পনা","Today's plan")+'</h2>'+steps.map((s,i)=>'<button class="step '+(t[s[0]]?"done":"")+'" data-a="go" data-x="'+s[4]+'"><span class="n">'+(t[s[0]]?"✓":nb(i+1))+'</span><span class="t"><b>'+s[1]+" "+esc(s[2])+'</b><i>'+s[3]+'</i></span></button>').join("")+
+ '<div class="card"><b>🆘 '+T("মিটিংয়ে আটকে গেলে এই ৩টি বলুন","If you freeze in a meeting, say one of these")+'</b>'+["Sorry, could you say that again?","Could you speak a little slower, please?","Let me think for a second."].map(x=>'<div class="ph" style="box-shadow:none;background:var(--chip);margin:8px 0 0"><div class="en" style="font-size:16px">'+x+'</div><div class="btns">'+btnHear(x)+'</div></div>').join("")+'</div>'+
+ (wt?'<h2>'+T("আপনার দুর্বল জায়গা","Your weak spot")+'</h2><button class="row" data-a="go" data-x="more|topic|'+wt.id+'"><span class="ico">'+wt.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?wt.b:wt.e)+'</b><i>'+T("আপনার লেখায় এটা সবচেয়ে বেশি এসেছে। ১ মিনিটে দেখে নিন।","Most common in your writing. Take 1 minute to read.")+'</i></span></button>':"");
+}
+const GH={sup:["🎧 সাপোর্ট ইঞ্জিনিয়ার: Skreno · EzyLive · EzyStudio","🎧 Support engineer: Skreno · EzyLive · EzyStudio"],prep:["🚀 জাম্প-ইন প্রস্তুতি","🚀 Jump-in prep"]};
+function grpH(x,prev,k){const g=x.grp||"";if(!g||(prev&&(prev.grp||"")===g)||(!prev&&!g))return"";const t=GH[g];return t?'<h2 style="margin-top:18px">'+esc(S.lang==="bn"?t[0]:t[1])+'</h2>':""}
+function vLearn(){
+ if(V.sub==="lesson")return vLesson();if(V.sub==="quiz")return vQuiz();
+ const CL=L.filter(l=>!l.grp),d=CL.filter(l=>S.done[l.id]).length,SL=L.filter(l=>l.grp),sd=SL.filter(l=>S.done[l.id]).length;
+ return '<div class="card"><b>'+T("শূন্য থেকে ক্লায়েন্ট মিটিং","From zero to client meetings")+'</b><div class="bar" style="margin:8px 0"><div style="width:'+(d/CL.length*100)+'%"></div></div><span style="color:var(--mut);font-size:14px">'+nb(d)+'/'+nb(CL.length)+' '+T("পাঠ শেষ। ক্রমানুসারে করুন।","lessons done. Follow the order.")+'<br>'+T('সাপোর্ট পাঠ: ','Support lessons: ')+nb(sd)+'/'+nb(SL.length)+'</span></div>'+L.map((l,i)=>grpH(l,L[i-1],"learn")+'<button class="row" data-a="go" data-x="learn|lesson|'+l.id+'"><span class="ico">'+l.ic+'</span><span class="t"><b>'+nb(i+1)+". "+esc(S.lang==="bn"?l.b:l.e)+'</b><i>'+esc(S.lang==="bn"?l.e:l.b)+'</i></span>'+(S.done[l.id]?'<span class="pill">✓</span>':"")+'</button>').join("");
+}
+function vLesson(){
+ const l=L.find(x=>x.id===V.arg);V.res=V.res||{};V.rev=V.rev||{};
+ const said=l.p.filter((_,i)=>S.said[l.id+":"+i]).length;
+ return '<div class="card"><b>'+l.ic+" "+esc(S.lang==="bn"?l.b:l.e)+'</b><div class="tipb">💡 '+esc(S.lang==="bn"?l.tb:l.te)+'</div></div>'+
+ '<h2>'+T("১. শুনুন ও জোরে বলুন","1. Listen and say it aloud")+' <span class="pill">'+nb(said)+'/'+nb(l.p.length)+'</span></h2>'+
+ l.p.map((p,i)=>{const r=V.res[i];return '<div class="ph"><div class="en">'+esc(p[0])+'</div><div class="bn">'+esc(p[1])+'</div><div class="pr">🗣 '+esc(p[2])+'</div><div class="btns">'+btnHear(p[0])+(SR?'<button class="btn sm" data-a="mic" data-x="'+i+'">🎤</button>':"")+'<button class="btn sm '+(S.said[l.id+":"+i]?"pri":"")+'" data-a="said" data-x="'+i+'">'+(S.said[l.id+":"+i]?"✓ ":"")+T("বলেছি","I said it")+'</button></div>'+(r?'<div style="margin-top:6px;font-size:15px">'+r.html+' <b>'+Math.round(r.score*100)+'%</b></div>':"")+'</div>'}).join("")+
+ '<h2>'+T("২. ক্লায়েন্ট যা বলতে পারে (আগে শুনুন, টেক্সট পরে)","2. What the client may say (listen first, text later)")+'</h2>'+
+ l.c.map((c,i)=>'<div class="ph"><div class="en '+(V.rev[i]?"":"hid")+'">'+(V.rev[i]?esc(c[0]):"•••• •••• ••••")+'</div>'+(V.rev[i]==2?'<div class="bn">'+esc(c[1])+'</div>':"")+'<div class="btns">'+btnHear(c[0])+'<button class="btn sm" data-a="rev" data-x="'+i+'">'+(V.rev[i]?T("🇧🇩 অর্থ","🇧🇩 Meaning"):T("👁 টেক্সট","👁 Text"))+'</button></div></div>').join("")+
+ '<button class="btn pri" style="width:100%;margin-top:6px" data-a="quiz" data-x="'+l.id+'">'+T("৩. কুইজ শুরু করুন","3. Start the quiz")+(S.done[l.id]?" ✓":"")+'</button>';
+}
+A.said=(x)=>{const l=L.find(z=>z.id===V.arg);const k=l.id+":"+x;if(!S.said[k]){S.said[k]=1;S.xp+=2}save();if(l.p.filter((_,i)=>S.said[l.id+":"+i]).length>=l.p.length)mark("lesson");render()};
+A.mic=(x)=>{const l=L.find(z=>z.id===V.arg);listen(t=>{V.res[x]=diff(l.p[x][0],t);if(V.res[x].score>=.7){S.said[l.id+":"+x]=1;save()}render()})};
+A.rev=(x)=>{if(!V.rev[x]){S.peeks++;save()}V.rev[x]=Math.min(2,(V.rev[x]||0)+1);render()};
+A.quiz=(x)=>{const l=L.find(z=>z.id===x),others=[].concat.apply([],L.filter(z=>z!==l).map(z=>z.p));
+ const ps=shuf(l.p).slice(0,6);const qs=ps.map((p,i)=>i<3?{k:"mcq",p,o:shuf([p[1]].concat(shuf(others).slice(0,3).map(o=>o[1])))}:{k:"dict",p});
+ V={tab:"learn",sub:"quiz",arg:x,parent:{tab:"learn",sub:"lesson",arg:x},qs,i:0,sc:0,st:0};render();speakQ()};
+function speakQ(){const q=V.qs&&V.qs[V.i];if(q)setTimeout(()=>speak(q.p[0],{rate:.85}),150)}
+function vQuiz(){
+ if(V.i>=V.qs.length){const ok=V.sc>=4;if(ok){const l=L.find(z=>z.id===V.arg);if(!S.done[l.id]){S.done[l.id]=1;S.xp+=20;save()}mark("lesson")}
+  return '<div class="card"><div class="big">'+nb(V.sc)+' / '+nb(V.qs.length)+'</div><p style="text-align:center">'+(ok?T("পাঠ সম্পন্ন! 🎉 পরের পাঠে যান।","Lesson complete! 🎉 On to the next one."):T("আরেকবার চেষ্টা করুন। পাঠে ফিরে বাক্যগুলো আবার শুনুন।","Try again. Go back, and listen to the sentences once more."))+'</p><div class="btns"><button class="btn" data-a="back">'+T("পাঠে ফিরুন","Back to lesson")+'</button><button class="btn pri" data-a="quiz" data-x="'+V.arg+'">'+T("আবার","Again")+'</button></div></div>'}
+ const q=V.qs[V.i];
+ let h='<div class="bar"><div style="width:'+(V.i/V.qs.length*100)+'%"></div></div><div class="card" style="margin-top:10px"><b>'+(q.k==="mcq"?T("শুনুন, তারপর অর্থ বেছে নিন","Listen, then choose the meaning"):T("যা শুনলেন তা লিখুন","Type what you hear"))+'</b><div class="btns">'+btnHear(q.p[0])+'</div>';
+ if(q.k==="mcq"){h+=q.o.map((o,i)=>'<button class="opt '+(V.sel!=null?(o===q.p[1]?"ok2":(V.sel===i?"no2":"")):"")+'" data-a="pick" data-x="'+i+'" '+(V.sel!=null?"disabled":"")+'>'+esc(o)+'</button>').join("")}
+ else{h+='<input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+T("এখানে লিখুন","Type here")+'" value="'+esc(V.draft||"")+'" '+(V.fb?"disabled":"")+'>'+(V.fb?'<div style="margin-top:8px">'+V.fb.html+' <b>'+Math.round(V.fb.score*100)+'%</b></div><div class="tipb">✔ '+esc(q.p[0])+'<br>'+esc(q.p[1])+'</div>':'<div class="btns"><button class="btn pri" data-a="dchk">'+T("চেক","Check")+'</button></div>')}
+ h+='</div>';
+ if(V.sel!=null||V.fb)h+='<button class="btn pri" style="width:100%" data-a="qnext">'+T("পরের প্রশ্ন ▶","Next ▶")+'</button>';
+ return h}
+A.pick=(x)=>{const q=V.qs[V.i];V.sel=+x;if(q.o[+x]===q.p[1])V.sc++;render()};
+A.dchk=()=>{const q=V.qs[V.i],v=($("#ans")||{}).value||"";V.draft=v;V.fb=diff(q.p[0],v);if(V.fb.score>=.8)V.sc++;render()};
+A.qnext=()=>{V.i++;V.sel=null;V.fb=null;V.draft="";render();speakQ()};
+/* ----- client mate ----- */
+function vTalk(){
+ if(V.sub==="chat")return vChat();
+ return '<div class="card"><b>'+T("আপনার প্র্যাকটিস ক্লায়েন্ট","Your practice client")+'</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">'+T("ক্লায়েন্ট কথা বলবে (শব্দ)। আগে শুনুন, না বুঝলে আবার/ধীরে শুনুন। তারপর টাইপ করে বা মাইকে উত্তর দিন। ভুল হলে সাথে সাথে ঠিক করে দেবে।","The client speaks (audio). Listen first, replay or slow it down. Then answer by typing or mic. Mistakes are corrected right away.")+'</p></div>'+
+ SC.map((s,i)=>{const b=S.chats.filter(c=>c.sid===s.id).sort((a,b)=>b.pass-a.pass)[0];return grpH(s,SC[i-1],"talk")+'<button class="row" data-a="go" data-x="talk|chat|'+s.id+'"><span class="ico">'+s.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?s.b:s.e)+'</b><i>'+s.who.ic+' '+s.who.n+' ('+s.who.o+') · '+esc(S.lang==="bn"?s.gb:s.ge)+'</i></span>'+(b?'<span class="pill">'+nb(b.pass)+'/'+nb(b.total)+'</span>':"")+'</button>'}).join("");
+}
+function startChat(sid){const sc=SC.find(s=>s.id===sid);V={tab:"talk",sub:"chat",arg:sid,parent:{tab:"talk"},c:{t0:Date.now(),typing:false,i:0,tries:0,rows:[],log:[],rev:0,bn:false,fb:null,pass:0,peeks:0,iss:[],help:false,next:false,end:false,conf:null},draft:""};render();setTimeout(()=>speak(clientEn(sc,0),{g:sc.who.g,pitch:sc.who.g==="m"?.92:1.08}),200)}
+const REACT=["Great, thanks.","Okay, got it.","Perfect.","Alright, good."];
+function vChat(){
+ const sc=SC.find(s=>s.id===V.arg);if(!V.c)return"";const c=V.c,n=sc.t.length;
+ if(c.end){const top=Object.keys(c.iss.reduce((m,x)=>(m[x.topic]=1,m),{}));
+  return '<div class="card"><div class="big">'+nb(c.pass)+' / '+nb(n)+'</div><p style="text-align:center;margin:0">'+T("ক্লায়েন্ট আপনার কথা বুঝেছে। টেক্সট দেখেছেন ","The client understood you. Times you peeked at text: ")+nb(c.peeks)+T(" বার।","")+'</p></div>'+
+  '<h2>'+T("আপনার উত্তর ও উন্নত রূপ","Your answers and better versions")+'</h2>'+c.rows.map(r=>'<div class="card"><small style="color:var(--mut)">'+esc(r.q)+'</small><div>'+esc(r.u)+'</div>'+(r.fixed&&r.fixed!==r.u?'<div class="tipb">✔ '+esc(r.fixed)+'</div>':"")+'</div>').join("")+
+  (top.length?'<h2>'+T("এগুলো দেখে নিন","Review these")+'</h2>'+top.map(id=>{const t=TOP.find(x=>x.id===id);return '<button class="row" data-a="go" data-x="more|topic|'+id+'"><span class="ico">'+t.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?t.b:t.e)+'</b></span></button>'}).join(""):'<div class="tipb">👏 '+T("এবার সাধারণ ভুল পাওয়া যায়নি।","No common mistakes this time.")+'</div>')+
+  '<h2>'+T("কেমন আত্মবিশ্বাস লাগছে?","How confident did you feel?")+'</h2><div class="btns">'+["😟","😐","🙂","😀"].map((e,i)=>'<button class="btn '+(c.conf===i?"pri":"")+'" data-a="conf" data-x="'+i+'" style="font-size:22px">'+e+'</button>').join("")+'</div><div class="btns"><button class="btn" data-a="go" data-x="talk">'+T("সব পরিস্থিতি","All scenarios")+'</button><button class="btn pri" data-a="chatagain">'+T("আবার করুন","Practice again")+'</button></div>'}
+ const en=clientEn(sc,c.i),bn=clientBn(sc,c.i);
+ const goal=S.lang==="bn"?sc.gb:sc.ge;
+ const lab=s=>s>=90?T("চমৎকার!","Excellent!"):s>=75?T("খুব ভালো!","Very good!"):s>=60?T("ভালো","Good"):T("আবার চেষ্টা","Try again");
+ let h='<div class="callbar"><div class="av">'+avatarSvg(sc.who)+'</div><div class="who"><b>'+esc(sc.who.n)+' ('+esc(sc.who.o)+')</b><span>'+nb(c.i+1)+'/'+nb(n)+' · '+esc(goal)+'</span></div><span class="tm" id="tm">00:00</span><button class="endc" data-a="endcall" aria-label="End call">📞</button></div>';
+ h+='<div class="chat">'+c.log.map(m=>m.c?'<div class="msg c">'+esc(m.c)+'</div>':'<div class="msg u"><div>'+esc(m.u)+'</div>'+(m.s!=null?'<div class="sc"><span class="ring" style="--p:'+m.s+'"><i>'+nb(m.s)+'%</i></span><b>'+lab(m.s)+'</b></div>':"")+'</div>').join("")+'<div class="msg c cur"><small>'+esc(sc.who.n)+'</small><span class="'+(c.rev?"":"hid")+'">'+(c.rev?esc(en):"•••• •••• ••••")+'</span>'+(c.bn?'<div class="bnl">'+esc(bn)+'</div>':"")+'<div class="mb"><button data-a="creplay" data-x="1" aria-label="Repeat">🔊</button><button data-a="creplay" data-x="0.62" aria-label="Slow">🐢</button><button data-a="cbn" aria-label="Meaning">🌐</button></div></div></div>';
+ if(c.fb)h+=fbHtml(c);
+ if(c.next){h+='<button class="btn pri" style="width:100%;margin-top:6px" data-a="cnext">'+(c.i>=n-1?T("শেষ করুন ✓","Finish ✓"):T("পরের কথা ▶","Next ▶"))+'</button>'}
+ else{h+='<div class="chips">'+["Sorry, could you say that again?","Could you speak a little slower, please?","Do you mean...?","Let me think for a second."].map(x=>'<button class="chip" data-a="ins" data-x="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div>';
+  if(c.typing)h+='<textarea id="ta" placeholder="'+T("আপনার উত্তর লিখুন (ইংরেজিতে)…","Type your answer in English…")+'">'+esc(V.draft||"")+'</textarea><div class="btns"><button class="btn pri" data-a="csend">'+T("পাঠান","Send")+'</button></div>';
+  h+='<div class="dock"><button class="dk" data-a="ctype"><span>⌨️</span>'+T("লিখুন","Type")+'</button><div class="hw"><button class="holdb" data-hold="1" oncontextmenu="return false" aria-label="Hold to speak">🎤</button><small>'+T("ধরে রেখে বলুন","Hold to speak")+'</small></div><button class="dk" data-a="chelp"><span>💡</span>'+T("আইডিয়া","Idea")+'</button></div>'+
+  (c.help?'<div class="tipb">'+sc.t[c.i].m.map(x=>'<div style="margin:4px 0">• '+esc(x)+' '+sayBtn(x,0,"🔊")+'</div>').join("")+'</div>':"")}
+ return h}
+function avatarSvg(w){let h=0;for(const ch of w.n)h=(h*31+ch.charCodeAt(0))>>>0;const sk=["#f1c9a5","#e0ac84","#c68642","#8d5524"][h%4],hr=["#2b1d14","#6b3a1e","#b5651d","#d9a441","#1b1b1f"][(h>>3)%5],bg=["#7c4dff","#ff7a59","#2bb3a3","#4c8dff"][(h>>5)%4];
+ return '<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="'+bg+'"/>'+(w.g==="f"?'<ellipse cx="32" cy="30" rx="17" ry="20" fill="'+hr+'"/>':"")+'<path d="M8 64c2-14 12-18 24-18s22 4 24 18z" fill="#fff" opacity=".92"/><rect x="28" y="38" width="8" height="9" rx="3" fill="'+sk+'"/><circle cx="32" cy="28" r="12" fill="'+sk+'"/><path d="M19 27c0-9 6-14 13-14s13 5 13 14c-3-5-7-7-13-7s-10 2-13 7z" fill="'+hr+'"/><circle cx="27.5" cy="29" r="1.5" fill="#222"/><circle cx="36.5" cy="29" r="1.5" fill="#222"/><path d="M28 34c2.5 2.5 5.5 2.5 8 0" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18 30v-4c0-8 6-13 14-13s14 5 14 13v4" stroke="#222" stroke-width="2.4" fill="none"/><rect x="15" y="27" width="5" height="9" rx="2.5" fill="#222"/><rect x="44" y="27" width="5" height="9" rx="2.5" fill="#222"/><path d="M47 35c0 6-6 8-11 8" stroke="#222" stroke-width="2" fill="none"/><circle cx="35" cy="43" r="2" fill="#222"/></svg>'}
+A.ctype=()=>{V.c.typing=!V.c.typing;render();if(V.c.typing)setTimeout(()=>{const t=$("#ta");t&&t.focus()},50)};
+A.endcall=()=>{V.c=null;go("talk")};
+let HR=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-hold]");if(!b)return;e.preventDefault();if(!SR){toast(T("এই ব্রাউজারে মাইক নেই, ‘লিখুন’ চাপুন","No mic support here, tap Type"));return}
+ try{HR=new SR();HR.lang="en-US";HR.interimResults=false;HR.maxAlternatives=1;HR.onresult=ev=>{V.draft=ev.results[0][0].transcript;A.csend()};HR.onerror=ev=>toast(ev.error==="network"?T("এই ব্রাউজারে মাইকের জন্য ইন্টারনেট লাগে। ‘লিখুন’ চাপুন।","Mic needs internet in this browser. Tap Type."):ev.error==="not-allowed"?T("মাইকের অনুমতি দিন","Allow microphone access"):T("শুনতে পারিনি, আবার চেষ্টা করুন","Couldn't hear, try again"));HR.onend=()=>{b.classList.remove("on")};b.classList.add("on");HR.start()}catch(x){}});
+["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>{if(HR){try{HR.stop()}catch(x){}HR=null}}));
+setInterval(()=>{const t=$("#tm");if(t&&V.c&&V.c.t0){const s=Math.floor((Date.now()-V.c.t0)/1000),p=n=>String(n).padStart(2,"0");t.textContent=p(Math.floor(s/60))+":"+p(s%60)}},1000);
+function fbHtml(c){const f=c.fb;let h='<div class="card">';
+ if(f.rescue)return h+'<b class="ok">👏 '+T("দারুণ! এটাই পেশাদার কৌশল।","Great! That's the pro move.")+'</b><p style="margin:4px 0 0">'+T("ক্লায়েন্ট ধীরে আবার বলেছে। এবার আবার শুনুন, তারপর উত্তর দিন।","The client repeated it slowly. Listen again, then answer.")+'</p></div>';
+ h+=(f.pass?'<b class="ok">✅ '+T("ক্লায়েন্ট বুঝেছে।","The client understood.")+'</b>':'<b class="no">🤔 '+T("ক্লায়েন্ট পুরোপুরি বোঝেনি: \"Sorry, I didn't quite get that.\"","The client didn't fully get it: \"Sorry, I didn't quite get that.\"")+'</b>');
+ if(f.issues.length){h+='<h3>'+T("সাথে সাথে ঠিক করে নিন","Quick fixes")+'</h3><div class="fx">'+f.issues.map(i=>'<div><s>'+esc(i.from)+'</s> → <b>'+esc(i.to)+'</b><small>'+esc(S.lang==="bn"?i.b:i.e)+' <a href="#" data-a="go" data-x="more|topic|'+i.topic+'">'+T("নিয়ম দেখুন","See rule")+'</a></small></div>').join("")+'</div>'}
+ else h+='<div style="margin-top:6px">'+T("সাধারণ ভুল পাইনি।","No common mistakes found.")+'</div>';
+ if(!f.pass&&!c.next)h+='<div class="tipb">💡 '+T("ছোট বাক্যে সরাসরি উত্তর দিন। ‘💡 সাহায্য’ চাপুন।","Answer directly in a short sentence. Tap '💡 Help'.")+'</div>';
+ if(c.next&&!f.pass)h+='<div class="tipb">'+T("এভাবে বলতে পারতেন:","You could say:")+'<br>'+esc(f.m[0])+' '+sayBtn(f.m[0],0,"🔊")+'</div>';
+ return h+'</div>'}
+A.ins=(x)=>{V.draft=x;render()};
+A.creplay=(x)=>{const sc=SC.find(s=>s.id===V.arg);speak(clientEn(sc,V.c.i),{g:sc.who.g,rate:+x===1?.95:+x,pitch:sc.who.g==="m"?.92:1.08})};
+A.cshow=()=>{if(!V.c.rev){V.c.peeks++;S.peeks++;save()}V.c.rev=1;render()};
+A.cbn=()=>{if(!V.c.bn){V.c.peeks++;save()}V.c.bn=!V.c.bn;V.c.rev=1;render()};
+A.chelp=()=>{V.c.help=!V.c.help;render()};
+A.cmic=()=>listen(t=>{V.draft=t;render()});
+A.csend=()=>{const ta=$("#ta");const txt=(ta?ta.value:V.draft||"").trim();if(!txt)return;V.draft="";const sc=SC.find(s=>s.id===V.arg),c=V.c,turn=sc.t[c.i];const ent={u:txt};c.log.push(ent);
+ if(isRescue(txt)){c.fb={rescue:true};c.rev=0;c.bn=false;S.xp+=3;save();render();speak(clientEn(sc,c.i),{g:sc.who.g,rate:.6,pitch:sc.who.g==="m"?.92:1.08});return}
+ const chk=window.checkText(txt);chk.issues.forEach(i=>S.mist[i.topic]=(S.mist[i.topic]||0)+1);
+ const low=" "+txt.toLowerCase().replace(/[’]/g,"'")+" ";const hit=turn.g.filter(g=>g.some(w=>low.indexOf(w)>-1)).length,pass=hit>=(turn.need||1);
+ const sco=Math.max(20,Math.min(100,pass?100-8*chk.issues.length-10*c.tries:Math.round(60*hit/Math.max(1,turn.g.length))));ent.s=sco;
+ c.fb={issues:chk.issues,fixed:chk.fixed,pass,m:turn.m,score:sco};
+ if(pass){c.pass++;c.iss=c.iss.concat(chk.issues);c.rows.push({q:clientEn(sc,c.i),u:txt,fixed:chk.fixed});c.next=true;S.xp+=5;const r=REACT[rnd(REACT.length)];c.log.push({c:r});save();render();speak(r,{g:sc.who.g,pitch:sc.who.g==="m"?.92:1.08})}
+ else{c.tries++;c.iss=c.iss.concat(chk.issues);if(c.tries>=2){c.next=true;c.rows.push({q:clientEn(sc,c.i),u:txt,fixed:turn.m[0]});c.help=false}else c.log.push({c:"Sorry, I didn't quite get that."});save();render();if(c.tries<2)speak("Sorry, I didn't quite get that. Could you say it again?",{g:sc.who.g,pitch:sc.who.g==="m"?.92:1.08})}};
+A.cnext=()=>{const sc=SC.find(s=>s.id===V.arg),c=V.c;
+ if(c.i>=sc.t.length-1){c.end=true;S.chats.push({sid:sc.id,date:dk(),pass:c.pass,total:sc.t.length,peeks:c.peeks});S.xp+=30;mark("chat");save();render();scrollTo(0,0);return}
+ c.i++;c.tries=0;c.fb=null;c.next=false;c.rev=0;c.bn=false;c.help=false;c.log=[];render();scrollTo(0,0);speak(clientEn(sc,c.i),{g:sc.who.g,pitch:sc.who.g==="m"?.92:1.08})};
+A.conf=(x)=>{V.c.conf=+x;S.conf.push(+x);save();toast(T("সেভ হয়েছে ✓","Saved ✓"));render()};
+A.chatagain=()=>startChat(V.arg);
+/* ----- listen ----- */
+function vListen(){
+ if(V.sub==="num")return vNum();if(V.sub==="dict")return vDict();
+ if(V.sub==="fast")return '<div class="tipb">'+T("ক্লায়েন্ট দ্রুত বললে শব্দ জুড়ে যায়। ‘going to’ হয়ে যায় ‘gonna’। আগে এই রূপগুলো চিনে নিন, তাহলে অর্ধেক সমস্যা শেষ।","Fast speakers join words. 'going to' becomes 'gonna'. Learn these forms and half the problem is gone.")+'</div>'+FAST.map(f=>'<div class="ph"><div class="en">'+esc(f[0])+' <span style="color:var(--mut);font-weight:500">= '+esc(f[1])+'</span></div><div class="bn">'+esc(f[2])+'</div><div class="pr">🗣 '+esc(f[4])+'</div><div style="margin-top:6px">“'+esc(f[3])+'”</div><div class="btns">'+btnHear(f[3])+'</div></div>').join("");
+ if(V.sub==="sound")return '<div class="tipb">'+T("শব্দ চাপুন, ধীরে শুনুন। নিজে বলে মিলিয়ে নিন।","Tap a word, hear it slowly. Say it yourself and compare.")+'</div>'+SND.map(g=>'<div class="card"><b>'+esc(g.t)+'</b><p style="margin:4px 0 8px;font-size:14.5px">'+esc(S.lang==="bn"?g.bn:g.en)+'</p><div class="btns">'+g.w.map(w=>'<button class="btn sm" data-a="say" data-t="'+w+'" data-r="0.7">🔊 '+w+'</button>').join("")+'</div></div>').join("");
+ return '<div class="card"><b>'+T("আপনার প্রধান সমস্যা: শোনা","Your main challenge: listening")+'</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">'+T("এখানে শুধু কান তৈরি করুন। রোজ ৫ মিনিট।","Train your ear here. 5 minutes a day.")+'</p></div>'+
+ [["num","🔢",T("সংখ্যা, দাম, সময়, তারিখ","Numbers, prices, times, dates"),T("সবচেয়ে বেশি ভুল শোনা হয় এখানে","Where most mishearing happens")],["dict","✍️",T("শুনে লেখা","Listen and type"),T("লেসনের বাক্য, ক্লায়েন্টের ভাষায়","Lesson sentences, client style")],["fast","⚡",T("দ্রুত কথার রূপ (gonna, wanna)","Fast speech (gonna, wanna)"),T("ক্লায়েন্ট যেভাবে আসলে বলে","How clients really talk")],["sound","👄",T("উচ্চারণ ল্যাব","Sound lab"),T("V/W, TH, -ed, শব্দের জোর","V/W, TH, -ed, word stress")]].map(r=>'<button class="row" data-a="go" data-x="listen|'+r[0]+'"><span class="ico">'+r[1]+'</span><span class="t"><b>'+r[2]+'</b><i>'+r[3]+'</i></span></button>').join("")}
+A.numstart=()=>{V={tab:"listen",sub:"num",parent:{tab:"listen"},qs:Array.from({length:5},genNum),i:0,sc:0,fb:null,draft:""};render();numSpeak()};
+function numSpeak(r){const q=V.qs[V.i];if(q)setTimeout(()=>speak(q.say,{rate:r||.85}),150)}
+function vNum(){
+ if(!V.qs){setTimeout(A.numstart,0);return""}
+ if(V.i>=V.qs.length){S.lis.ok+=V.sc;S.lis.tot+=V.qs.length;mark("listen");S.xp+=10;save();V.rec=1;return '<div class="card"><div class="big">'+nb(V.sc)+' / '+nb(V.qs.length)+'</div><p style="text-align:center">'+T("প্রতিদিন করুন। কান ধীরে ধীরে তৈরি হবে।","Do it daily. Your ear improves gradually.")+'</p><div class="btns"><button class="btn pri" data-a="numstart">'+T("আবার","Again")+'</button></div></div>'}
+ const q=V.qs[V.i];
+ return '<div class="bar"><div style="width:'+(V.i/V.qs.length*100)+'%"></div></div><div class="card" style="margin-top:10px"><b>'+esc(S.lang==="bn"?NL[q.t][0]:NL[q.t][1])+'</b><div class="btns">'+'<button class="btn" data-a="nsay" data-x="0.85">🔊 '+T("শুনুন","Play")+'</button><button class="btn" data-a="nsay" data-x="0.6">🐢 '+T("ধীরে","Slow")+'</button></div>'+
+ '<input type="text" id="ans" inputmode="decimal" autocomplete="off" placeholder="'+T("যা শুনলেন সেটা লিখুন","Type what you heard")+'" value="'+esc(V.draft||"")+'" '+(V.fb?"disabled":"")+'>'+
+ (V.fb?'<div class="tipb">'+(V.fb.ok?'<b class="ok">✅ '+T("ঠিক!","Correct!")+'</b>':'<b class="no">✗ '+T("সঠিক উত্তর: ","Answer: ")+esc(q.ans)+'</b>')+'<div style="margin-top:4px">“'+esc(q.say)+'”</div>'+(!V.fb.ok?'<div style="font-size:14px;margin-top:4px">'+T("টিপ: teen-এ শেষে জোর (thirTEEN=১৩), ty-তে শুরুতে (THIRty=৩০)। না শুনলে বলুন: “Could you say the digits?”","Tip: teen stresses the end (thirTEEN=13), ty the start (THIRty=30). If unsure say: 'Could you say the digits?'")+'</div>':"")+'</div><button class="btn pri" style="width:100%" data-a="nnext">'+T("পরের ▶","Next ▶")+'</button>':'<div class="btns"><button class="btn pri" data-a="nchk">'+T("চেক","Check")+'</button></div>')+'</div>'}
+A.nsay=(x)=>numSpeak(+x);
+A.nchk=()=>{const v=(($("#ans")||{}).value||"");V.draft=v;const q=V.qs[V.i],d=v.replace(/\D/g,"");const ok=d===q.ans||(q.t==="price"&&d===q.ans.slice(0,-2));if(ok)V.sc++;V.fb={ok};render()};
+A.nnext=()=>{V.i++;V.fb=null;V.draft="";render();numSpeak()};
+const POOL=[].concat.apply([],L.map(l=>l.p.map(p=>[p[0],p[1]]).concat(l.c.map(c=>[c[0],c[1]]))));
+A.dstart=()=>{V={tab:"listen",sub:"dict",parent:{tab:"listen"},qs:shuf(POOL).slice(0,5),i:0,sc:0,fb:null,draft:""};render();dSpeak()};
+function dSpeak(r){const q=V.qs[V.i];if(q)setTimeout(()=>speak(q[0],{rate:r||.9}),150)}
+function vDict(){
+ if(!V.qs){setTimeout(A.dstart,0);return""}
+ if(V.i>=V.qs.length){S.lis.ok+=V.sc;S.lis.tot+=V.qs.length;mark("listen");S.xp+=10;save();return '<div class="card"><div class="big">'+nb(V.sc)+' / '+nb(V.qs.length)+'</div><div class="btns"><button class="btn pri" data-a="dstart">'+T("আবার","Again")+'</button></div></div>'}
+ const q=V.qs[V.i];
+ return '<div class="bar"><div style="width:'+(V.i/V.qs.length*100)+'%"></div></div><div class="card" style="margin-top:10px"><b>'+T("শুনুন এবং লিখুন","Listen and type")+'</b><div class="btns"><button class="btn" data-a="dsay" data-x="0.9">🔊 '+T("শুনুন","Play")+'</button><button class="btn" data-a="dsay" data-x="0.6">🐢 '+T("ধীরে","Slow")+'</button></div><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+T("যা শুনলেন লিখুন","Type what you heard")+'" value="'+esc(V.draft||"")+'" '+(V.fb?"disabled":"")+'>'+
+ (V.fb?'<div style="margin-top:8px">'+V.fb.html+' <b>'+Math.round(V.fb.score*100)+'%</b></div><div class="tipb">✔ '+esc(q[0])+'<br>'+esc(q[1])+'</div><button class="btn pri" style="width:100%" data-a="dnext">'+T("পরের ▶","Next ▶")+'</button>':'<div class="btns"><button class="btn pri" data-a="dchk2">'+T("চেক","Check")+'</button></div>')+'</div>'}
+A.dsay=(x)=>dSpeak(+x);
+A.dchk2=()=>{const v=($("#ans")||{}).value||"";V.draft=v;V.fb=diff(V.qs[V.i][0],v);if(V.fb.score>=.8)V.sc++;render()};
+A.dnext=()=>{V.i++;V.fb=null;V.draft="";render();dSpeak()};
+/* ----- more ----- */
+function vMore(){
+ const s=V.sub;if(s==="check")return vCheck();if(s==="rules")return vRules();if(s==="topic")return vTopic();if(s==="progress")return vProg();if(s==="claude")return vClaude();if(s==="settings")return vSet();if(s==="cheat")return vCheat();
+ return [["cheat","🧰",T("সাপোর্ট চিটশিট (Skreno · EzyStudio · EzyLive)","Support cheat sheet (Skreno · EzyStudio · EzyLive)"),T("কাস্টমারের প্রশ্ন → নিরাপদ উত্তর","Customer question → safe reply")],["check","✍️",T("আমার ইংরেজি চেক","Check my English"),T("নিজে লিখুন, ভুল ও টিপ পান","Write it yourself, get mistakes and tips")],["rules","📐",T("ছোট নিয়ম (শুধু যা দরকার)","Mini rules (only what you need)"),T("১১টি, উদাহরণসহ","11 topics with examples")],["progress","📊",T("আমার অগ্রগতি","My progress"),T("কোথায় দুর্বল, কী করবেন","Weak spots and next steps")],["claude","🤖",T("Claude-এর সঙ্গে ফ্রি কথোপকথন","Free talk with Claude"),T("ভয়েস মোডের জন্য রেডি প্রম্পট","Ready prompt for voice mode")],["settings","⚙️",T("সেটিংস","Settings"),T("ভয়েস, গতি, ভাষা","Voice, speed, language")]].map(r=>'<button class="row" data-a="go" data-x="more|'+r[0]+'"><span class="ico">'+r[1]+'</span><span class="t"><b>'+r[2]+'</b><i>'+r[3]+'</i></span></button>').join("")}
+function vCheat(){
+ const f=V.cf||"All",ps=["All","Skreno","EzyStudio","EzyLive"];
+ return '<div class="tipb">'+T("উৎস: আপনার Support Hub ("+(window.CHEAT_AT||"")+" অনুযায়ী)। কোড/গাইড থেকে পড়া, লাইভে যাচাই করা নয়। দাম ও সীমা বদলাতে পারে, কোট করার আগে Admin > Plans-এ মিলিয়ে নিন।","Source: your Support Hub (as of "+(window.CHEAT_AT||"")+"). Read from code/guides, not verified on live. Prices and limits can change: confirm in Admin > Plans before quoting.")+'</div><div class="chips" style="margin:8px 0">'+ps.map(x=>'<button class="chip" data-a="cf" data-x="'+x+'" style="'+(f===x?"background:var(--ac);color:#fff":"")+'">'+x+'</button>').join("")+'</div>'+
+ (window.CHEAT||[]).map((c,i)=>({c,i})).filter(o=>f==="All"||o.c.p===f).map(o=>{const c=o.c;return '<div class="card"><small style="color:var(--mut)">'+esc(c.p)+'</small><div><b>'+esc(c.q)+'</b></div><div style="margin:6px 0">'+esc(c.a)+'</div>'+(S.lang==="bn"?'<div style="color:var(--mut);font-size:14px">'+esc(c.bn)+'</div>':"")+(c.chk?'<div class="warn" style="margin-top:6px"><b>'+T("পাঠানোর আগে দেখুন: ","Check before sending: ")+'</b>'+esc(c.chk)+'</div>':"")+'<div class="btns">'+sayBtn(c.a,0,"🔊")+'<button class="btn sm" data-a="cpc" data-x="'+o.i+'">📋 '+T("কপি","Copy")+'</button></div></div>'}).join("")}
+A.cf=x=>{V.cf=x;render()};
+A.cpc=async x=>toast(await copy((window.CHEAT||[])[+x].a)?T("কপি হয়েছে ✓","Copied ✓"):T("কপি করা যায়নি","Could not copy"));
+function vCheck(){
+ V.wi=V.wi==null?dayIdx()%WR.length:V.wi;const w=WR[V.wi];
+ let h='<div class="card"><b>'+T("কাজ: ","Task: ")+'</b>'+esc(S.lang==="bn"?w[1]:w[0])+'<div class="btns"><button class="btn sm" data-a="wnext">'+T("অন্য কাজ","Another task")+'</button><button class="btn sm" data-a="wfree">'+T("নিজের মতো লিখব","Free writing")+'</button></div></div><textarea id="ta" placeholder="'+T("এখানে নিজে লিখুন (AI-র সাহায্য ছাড়া)…","Write here yourself (no AI help)…")+'">'+esc(V.draft||"")+'</textarea><div class="btns"><button class="btn pri" data-a="wchk">'+T("চেক করুন","Check")+'</button></div>';
+ if(V.wres){const r=V.wres;h+='<div class="card">'+(r.issues.length?'<b class="no">'+nb(r.issues.length)+' '+T("টি জায়গা ঠিক করা যায়","things to fix")+'</b><div class="fx">'+r.issues.map(i=>'<div><s>'+esc(i.from)+'</s> → <b>'+esc(i.to)+'</b><small>'+esc(S.lang==="bn"?i.b:i.e)+' <a href="#" data-a="go" data-x="more|topic|'+i.topic+'">'+T("নিয়ম","Rule")+'</a></small></div>').join("")+'</div><h3>'+T("ঠিক করা রূপ","Corrected")+'</h3><div class="tipb">'+esc(r.fixed)+' '+sayBtn(r.fixed,0,"🔊")+'</div>':'<b class="ok">👏 '+T("সাধারণ ভুল পাওয়া যায়নি।","No common mistakes found.")+'</b>')+'<p style="font-size:13px;color:var(--mut);margin:8px 0 0">'+T("এই চেকার শুধু সাধারণ বাংলাদেশি ভুলের প্যাটার্ন ধরে। গভীর রিভিউয়ের জন্য ‘Claude-এর সঙ্গে কথোপকথন’ ব্যবহার করুন।","This checker only catches common patterns. For a deeper review use 'Free talk with Claude'.")+'</p>'+(w&&!V.free?'<h3>'+T("নমুনা উত্তর","Model answer")+'</h3><div class="tipb">'+esc(w[2])+' '+sayBtn(w[2],0,"🔊")+'</div>':"")+'</div>'}
+ return h}
+A.wnext=()=>{V.wi=(V.wi+1)%WR.length;V.free=false;V.wres=null;V.draft="";render()};
+A.wfree=()=>{V.free=true;V.wres=null;render()};
+A.wchk=()=>{const t=(($("#ta")||{}).value||"").trim();V.draft=t;if(!t)return;const r=window.checkText(t);r.issues.forEach(i=>S.mist[i.topic]=(S.mist[i.topic]||0)+1);V.wres=r;if(t.split(/\s+/).length>=4)mark("write");S.xp+=5;save();render()};
+function vRules(){return '<div class="tipb">'+T("গ্রামারের বই নয়। শুধু সেই ১১টি নিয়ম, যেগুলো মিটিংয়ে সবচেয়ে বেশি কাজে লাগে।","Not a grammar book. Just the 11 rules that matter most in meetings.")+'</div>'+TOP.map(t=>'<button class="row" data-a="go" data-x="more|topic|'+t.id+'"><span class="ico">'+t.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?t.b:t.e)+'</b>'+(S.mist[t.id]?'<i>'+T("আপনার ভুল: ","Your mistakes: ")+nb(S.mist[t.id])+'</i>':"")+'</span></button>').join("")}
+function vTopic(){const t=TOP.find(x=>x.id===V.arg);V.parent=V.parent||{tab:"more",sub:"rules"};return '<div class="card"><b>'+t.ic+" "+esc(S.lang==="bn"?t.b:t.e)+'</b><p>'+esc(S.lang==="bn"?t.tb:t.te)+'</p>'+t.ex.map(x=>'<div class="ph" style="box-shadow:none;background:var(--chip)"><div class="en" style="font-size:16px">✔ '+esc(x)+'</div><div class="btns">'+btnHear(x)+'</div></div>').join("")+'</div>'}
+function vProg(){
+ const st=streak(),days=Object.keys(S.days).filter(k=>Object.keys(S.days[k]).length).length,acc=S.lis.tot?Math.round(S.lis.ok/S.lis.tot*100):0,wk=Object.keys(S.mist).sort((a,b)=>S.mist[b]-S.mist[a]).slice(0,4),last=S.chats.slice(-5);
+ const avg=last.length?Math.round(last.reduce((s,c)=>s+c.pass/c.total,0)/last.length*100):0,cf=S.conf.slice(-5).map(i=>["😟","😐","🙂","😀"][i]).join(" ");
+ const tr=[];if(!S.done.l2)tr.push(T("পাঠ ২ (না বুঝলে যা বলবেন) আগে শেষ করুন।","Finish lesson 2 (rescue phrases) first."));else if(Object.keys(S.done).length<L.length)tr.push(T("পরের পাঠ করুন।","Do the next lesson."));if(acc&&acc<70)tr.push(T("সংখ্যা শোনা আরও করুন।","Do more number listening."));if(!S.chats.length)tr.push(T("একটি ক্লায়েন্ট কথোপকথন শুরু করুন।","Start one client conversation."));else if(avg<70)tr.push(T("একই কথোপকথন আবার করুন, এবার টেক্সট না দেখে।","Repeat a conversation, this time without peeking at text."));
+ return '<div class="card"><div class="stats" style="margin:0;color:var(--ink)"><div style="background:var(--chip)"><b>'+nb(st)+'</b>'+T("দিন টানা","streak")+'</div><div style="background:var(--chip)"><b>'+nb(days)+'</b>'+T("দিন অনুশীলন","days")+'</div><div style="background:var(--chip)"><b>'+nb(S.xp)+'</b>XP</div></div></div>'+
+ '<div class="card"><b>'+T("শোনার নির্ভুলতা","Listening accuracy")+' '+nb(acc)+'%</b><div class="bar" style="margin:6px 0"><div style="width:'+acc+'%"></div></div><b>'+T("ক্লায়েন্ট চ্যাট (শেষ ৫টি গড়)","Client chats (last 5 avg)")+' '+nb(avg)+'%</b><div class="bar" style="margin:6px 0"><div style="width:'+avg+'%"></div></div><div>'+T("আত্মবিশ্বাস: ","Confidence: ")+(cf||"—")+'</div></div>'+
+ '<h2>'+T("সবচেয়ে বেশি ভুলের বিষয়","Most common mistake topics")+'</h2>'+(wk.length?wk.map(id=>{const t=TOP.find(x=>x.id===id);return '<button class="row" data-a="go" data-x="more|topic|'+id+'"><span class="ico">'+t.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?t.b:t.e)+'</b><i>'+nb(S.mist[id])+' '+T("বার","times")+'</i></span></button>'}).join(""):'<div class="card">'+T("এখনো ডেটা নেই। ‘আমার ইংরেজি চেক’ ব্যবহার করুন।","No data yet. Use 'Check my English'.")+'</div>')+
+ (tr.length?'<h2>'+T("পরের ধাপ","Next steps")+'</h2><div class="card">'+tr.map(x=>'<div>👉 '+x+'</div>').join("")+'</div>':"")}
+const PROMPT=SUP?"Act as a friendly Bangladeshi English-speaking tutor and also as a customer of Skreno, EzyStudio or EzyLive in role-play.\nI am [my name], a support engineer. My first language is Bangla. I understand written English but I freeze when I listen and speak on support calls.\nRules:\n1) Play the customer (clear US/UK English) with one realistic problem about [Skreno / EzyStudio / EzyLive]. Say only one or two short sentences at a time, then wait for my reply.\n2) After each reply show: (a) what was good, (b) my sentence corrected, keeping my words, (c) one short tip, (d) how to say any hard word in Bangla letters.\n3) If I don't know a product fact, I should say: Let me confirm with the team. Praise that.\n4) If I say I didn't understand, repeat slower with simpler words and the Bangla meaning.\n5) After 8 turns list my top 3 mistake patterns and 3 phrases to practise tomorrow.\nStart now: greet me as the customer and describe the problem.":"Act as a friendly Bangladeshi English-speaking tutor and also as my client in role-play.\nI am "+"[my name], a QA engineer. My first language is Bangla. I understand written English but I freeze when I listen and speak in client meetings.\nGoal: confidence in client meetings using simple sentences and few words. No grammar lectures.\nRules:\n1) Play the client (clear US/UK English) in a short meeting about [topic]. Say only one or two short sentences at a time, then wait for my reply.\n2) After each reply of mine show: (a) what was good, (b) my sentence corrected, keeping my words where possible, (c) one short tip, (d) how to pronounce any hard word in Bangla letters.\n3) If I say I didn't understand, repeat slower with simpler words and give the Bangla meaning.\n4) After 10 turns, list my top 3 mistake patterns and 3 phrases to practise tomorrow.\nStart now: greet me as the client.";
+function vClaude(){return '<div class="card"><b>'+T("Claude অ্যাপে ভয়েস মোডে অনুশীলন","Practise in the Claude app with voice mode")+'</b><p style="font-size:14.5px">'+T("এই অ্যাপ অফলাইনে চলে, তাই এতে স্ক্রিপ্টেড ক্লায়েন্ট আছে। যেকোনো বিষয়ে মুক্ত আলাপ করতে চাইলে নিচের প্রম্পট Claude অ্যাপে পেস্ট করুন (ইন্টারনেট লাগবে)। [ ] অংশ বদলে নিন।","This app works offline, so its client is scripted. For free conversation on any topic, paste this prompt into the Claude app (needs internet). Replace the [ ] parts.")+'</p><pre style="white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;font-size:13px">'+esc(PROMPT)+'</pre><div class="btns"><button class="btn pri" data-a="cpy">'+T("কপি করুন","Copy")+'</button></div></div>'}
+A.cpy=async()=>toast(await copy(PROMPT)?T("কপি হয়েছে ✓","Copied ✓"):T("কপি করা যায়নি","Could not copy"));
+let DIP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e;if(V.sub==="settings")render()});
+A.inst=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;render()}else location.href="install.html"};
+function vSet(){
+ const en=voices.filter(v=>/^en/i.test(v.lang));
+ return '<div class="card"><b>'+T("আপনার নাম","Your name")+'</b><input type="text" id="nm" value="'+esc(S.name)+'"><h3>'+T("অ্যাকসেন্ট","Accent")+'</h3><select id="acc">'+[["en-US","US"],["en-GB","UK"],["en-AU","Australia"],["en-IN","India"]].map(a=>'<option value="'+a[0]+'" '+(S.accent===a[0]?"selected":"")+'>'+a[1]+'</option>').join("")+'</select>'+
+ '<h3>'+T("ভয়েস (ডিভাইস থেকে)","Voice (from your device)")+'</h3><select id="vc"><option value="">'+T("অটো (সেরাটা বাছবে)","Auto (picks the best)")+'</option>'+rankV(en).map(v=>'<option value="'+esc(v.name)+'" '+(S.voice===v.name?"selected":"")+'>'+esc(v.name)+' ('+v.lang+')'+(vScore(v)>=50?" ★":"")+'</option>').join("")+'</select>'+(en.length?"":'<div class="warn">'+T("এই ডিভাইসে ইংরেজি ভয়েস পাওয়া যায়নি। ফোন/কম্পিউটারের সেটিংসে ‘Text-to-speech’ থেকে English ভয়েস ইনস্টল করুন।","No English voice found. Install an English voice in your device's text-to-speech settings.")+'</div>')+
+ (en.length?'<h3>'+T("সেরা ভয়েস (এই ডিভাইসে)","Best voices on this device")+'</h3>'+rankV(en).slice(0,3).map(v=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><span>'+esc(v.name)+(vScore(v)>=50?" ★":"")+'</span><button class="btn sm" data-a="vtv" data-x="'+esc(v.name)+'">🔊</button></div>').join(""):"")+
+ '<div class="tipb" style="margin-top:8px">'+T("★ = প্রাকৃতিক/নিউরাল ধরনের ভয়েস, মানুষের মতো শোনায়। এই অ্যাপ ডিভাইসের ভয়েস ব্যবহার করে। ‘AI ক্লোন ভয়েস’ এখানে বানানো সম্ভব নয় (এর জন্য অনলাইন সার্ভিস ও API কি লাগে)। বেশি মানুষের মতো ভয়েসের জন্য: Windows-এ Edge ব্রাউজারে ‘Natural’ ভয়েস; Android-এ Google TTS-এর ভালো ভয়েস; iPhone-এ Settings → Accessibility → Spoken Content → Voices-এ Enhanced/Premium (পথ ভার্সনভেদে আলাদা হতে পারে)।","★ = natural/neural-type voices that sound more human. This app uses your device's voices. A true 'AI clone voice' can't be built in here (it needs an online service and an API key). For the most human sound: Edge on Windows has 'Natural' voices; Android has better Google TTS voices; on iPhone add Enhanced/Premium voices in Settings → Accessibility → Spoken Content → Voices (exact paths can differ by version).")+'</div>'+
+ '<h3>'+T("কথার গতি: ","Speech speed: ")+'<span id="rv">'+S.rate+'</span></h3><input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="'+S.rate+'" style="width:100%"><div class="btns"><button class="btn" data-a="vtest">🔊 '+T("টেস্ট","Test")+'</button></div></div>'+
+ '<div class="card"><b>'+T("ভাষা","Language")+'</b><div class="btns"><button class="btn '+(S.lang==="bn"?"pri":"")+'" data-a="lang" data-x="bn">বাংলা</button><button class="btn '+(S.lang==="en"?"pri":"")+'" data-a="lang" data-x="en">English</button></div></div>'+
+ '<div class="card"><b>'+T("ফোনে ইনস্টল","Install on phone")+'</b><div class="btns"><button class="btn pri" data-a="inst">📲 '+(DIP?T("এখনই ইনস্টল","Install now"):T("ইনস্টলের ধাপ দেখুন","Show install steps"))+'</button></div></div><div class="card"><b>'+T("অফলাইন ও ইনস্টল","Offline and install")+'</b><p style="font-size:14px;margin:4px 0">'+T("একবার অনলাইনে খুলুন, তারপর ইন্টারনেট ছাড়াই চলবে। ফোনে Chrome মেনু → ‘Add to Home screen’। ভয়েস আপনার ডিভাইসের। মাইক (বলা) কিছু ব্রাউজারে ইন্টারনেট চায়, না পেলে টাইপ করুন।","Open it once online, then it works without internet. On a phone: Chrome menu → 'Add to Home screen'. Voices come from your device. The mic may need internet in some browsers; type if it doesn't work.")+'</p></div>'+
+ '<div class="card"><button class="btn bad" data-a="reset">'+T("সব ডেটা মুছুন","Reset all data")+'</button></div>'}
+A.vtv=(x)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Hi, this is Jashim from the support team. How can I help you today?");const v=voices.find(v=>v.name===x);if(v){u.voice=v;u.lang=v.lang}u.rate=S.rate;speechSynthesis.speak(u)}catch(e){}};
+A.vtest=()=>speak("Hi, thanks for joining. Can you hear me okay?",{});
+A.reset=()=>{if(confirm(T("সব অগ্রগতি মুছে যাবে। নিশ্চিত?","All progress will be erased. Sure?"))){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+document.addEventListener("change",e=>{const id=e.target.id;if(id==="acc"){S.accent=e.target.value;S.voice="";save();render()}if(id==="vc"){S.voice=e.target.value;save()}});
+document.addEventListener("input",e=>{const id=e.target.id;if(id==="rt"){S.rate=+e.target.value;$("#rv").textContent=S.rate;save()}else if(id==="nm"){S.name=e.target.value||"Jashim";save()}else if(id==="ta"||id==="ans")V.draft=e.target.value});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;e.preventDefault();const f=A[el.dataset.a];if(f)f(el.dataset.x,el)});
+/* ---------- render ---------- */
+function title(){const m={today:[T("আজ","Today"),T("প্রতিদিন ১৫ মিনিট","15 minutes a day")],learn:[T("শিখুন","Learn"),T("শূন্য থেকে শুরু","Start from zero")],talk:[T("ক্লায়েন্ট","Client"),T("কথা বলার অনুশীলন","Speaking practice")],listen:[T("শোনা","Listen"),T("কান তৈরি করুন","Train your ear")],more:[T("আরও","More"),""]};
+ let t=m[V.tab];if(V.sub==="lesson"){const l=L.find(x=>x.id===V.arg);t=[S.lang==="bn"?l.b:l.e,""]}if(V.sub==="chat"){const s=SC.find(x=>x.id===V.arg);t=[S.lang==="bn"?s.b:s.e,s.who.n]}return t}
+function render(){
+ document.documentElement.lang=S.lang;
+ const tabs=[["today","🏠",T("আজ","Today")],["learn","📚",T("শিখুন","Learn")],["talk","🎙️",T("ক্লায়েন্ট","Client")],["listen","👂",T("শোনা","Listen")],["more","⚙️",T("আরও","More")]];
+ $("#nav").innerHTML=tabs.map(a=>'<button class="'+(V.tab===a[0]?"on":"")+'" data-a="tab" data-x="'+a[0]+'"><span>'+a[1]+'</span>'+a[2]+'</button>').join("");
+ const t=title(),sub=V.sub;
+ const body=V.tab==="today"?vToday():V.tab==="learn"?vLearn():V.tab==="talk"?vTalk():V.tab==="listen"?vListen():vMore();
+ $("#app").innerHTML='<header>'+(sub?'<button class="back" data-a="back" aria-label="Back">←</button>':"")+'<h1>'+esc(t[0])+(t[1]?'<small>'+esc(t[1])+'</small>':"")+'</h1><div class="lang"><button data-a="lang" data-x="bn" class="'+(S.lang==="bn"?"on":"")+'">বাং</button><button data-a="lang" data-x="en" class="'+(S.lang==="en"?"on":"")+'">EN</button></div></header>'+body;
+}
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+})();
+</script>
+</body>
+</html>
