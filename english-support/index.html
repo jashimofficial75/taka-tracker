@@ -89,6 +89,35 @@ nav button{position:relative}nav button span{display:grid;place-items:center;hei
 .wave{display:flex;gap:5px;justify-content:center;align-items:center;height:34px}.wave i{width:5px;height:8px;border-radius:3px;background:var(--ac);opacity:.5}.wave.on i{opacity:1;animation:wv .9s ease-in-out infinite}.wave.on i:nth-child(2){animation-delay:.1s}.wave.on i:nth-child(3){animation-delay:.2s}.wave.on i:nth-child(4){animation-delay:.3s}.wave.on i:nth-child(5){animation-delay:.15s}.wave.on i:nth-child(6){animation-delay:.25s}.wave.on i:nth-child(7){animation-delay:.05s}
 @keyframes wv{0%,100%{height:8px}50%{height:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- design system v3 ---- */
+body.sup{--bg:#f6f4ff;--line:#e6e1fa;--chip:#eeeafd;--sh:0 1px 2px rgba(60,40,140,.06),0 8px 24px rgba(60,40,140,.08)}
+@media(prefers-color-scheme:dark){body.sup{--bg:#121022;--card:#1c1933;--line:#2d2950;--chip:#25214a;--sh:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35)}}
+body{letter-spacing:.005em}.shell{padding-bottom:calc(112px + var(--bot))}
+header{padding-top:calc(14px + var(--top))}h1{font-size:25px;font-weight:800;letter-spacing:-.01em}h1 small{font-size:12.5px;margin-top:2px}
+h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 4px 10px}
+.lang{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.row,.step,.card{border:1px solid var(--line);box-shadow:var(--sh);border-radius:20px}
+.card{padding:16px}
+.row{padding:14px}.row::after{content:"›";color:var(--mut);font-size:24px;margin-left:2px;line-height:1}
+.ico{background:linear-gradient(145deg,var(--ac2),color-mix(in srgb,var(--ac2) 60%,var(--card)));border:1px solid color-mix(in srgb,var(--ac) 14%,transparent);border-radius:15px}
+.pill{background:var(--ok);color:#fff}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden}.bar>div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#ff8bd0))}
+.btn{border-radius:16px}.btn.pri{background:linear-gradient(145deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 30%,transparent)}
+textarea,input[type=text],select{border-radius:16px!important;border:1.5px solid var(--line)}
+.hero2{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--ac) 55%,#ff8bd0) 0%,transparent 55%),linear-gradient(150deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#000));color:#fff;border-radius:26px;padding:20px 18px 16px;margin:8px 0 14px;box-shadow:0 14px 30px color-mix(in srgb,var(--ac) 38%,transparent);overflow:hidden}
+.hero2 .hl small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.hero2 .hl b{display:block;font-size:26px;line-height:1.2;margin:4px 0}.hero2 .hl span{font-size:14px;opacity:.92}
+.ringw{display:grid;justify-items:center;gap:4px}.ringw small{font-size:12px;opacity:.9}
+.ring2{--p:0;position:relative;width:76px;height:76px;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0)}.ring2 i{position:absolute;inset:7px;border-radius:50%;background:color-mix(in srgb,var(--ac) 70%,#000);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.chips2{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.chips2 span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.cta{border-radius:22px;padding:14px 14px}
+.step{padding:13px 14px}.step .n{background:var(--ac2);color:var(--ac)}.step.done .n{background:var(--ok);color:#fff}
+nav{left:12px;right:12px;bottom:calc(10px + var(--bot));border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 30px rgba(20,10,60,.18);background:color-mix(in srgb,var(--card) 88%,transparent);padding-bottom:0}
+nav div{padding:6px}nav button{min-height:54px;border-radius:20px;font-size:11px;font-weight:600;gap:1px}nav button.on{background:var(--ac2);color:var(--ac)}nav button.on::before{display:none}
+.msg{border-radius:20px;line-height:1.5}.msg.c{border-bottom-left-radius:6px}.msg.u{border-bottom-right-radius:6px}
+.dock .dk{border:1px solid var(--line);border-radius:20px}.holdb{border-radius:50%;width:92px;height:92px}
+.chip{border:1px solid var(--line)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 55%,transparent)!important;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -668,7 +697,8 @@ function vToday(){
  ["chat","🎙️",T("ক্লায়েন্টের সঙ্গে কথা: ","Talk to the client: ")+(S.lang==="bn"?sc.b:sc.e),T("৫ মিনিট","5 min"),"talk|chat|"+sc.id],
  ["write","✍️",T("নিজের লেখা চেক করুন","Check your own writing"),T("২ মিনিট","2 min"),"more|check"]];
  const nd=steps.filter(s=>t[s[0]]).length,wt=weakTop();
- return '<div class="hero"><b>'+T("হ্যালো, ","Hi, ")+esc(S.name)+'! '+T("আজ ১৫ মিনিট, ক্লায়েন্টের সামনে আত্মবিশ্বাসী হওয়ার পথে।","15 minutes today toward client confidence.")+'</b><span>'+T("ছোট বাক্য, কম শব্দ, প্রতিদিন অনুশীলন।","Short sentences, few words, daily practice.")+'</span><div class="stats"><div><b>'+nb(st)+'</b>'+T("দিন টানা","day streak")+'</div><div><b>'+nb(nd)+'/4</b>'+T("আজ","today")+'</div><div><b>'+nb(Object.keys(S.done).length)+'/'+nb(L.length)+'</b>'+T("পাঠ","lessons")+'</div></div></div>'+
+ const pct=Math.round(nd/4*100),dn=L.filter(l=>S.done[l.id]).length;
+ return '<div class="hero2"><div class="hl"><small>'+T("প্রতিদিন ১৫ মিনিট","15 focused minutes a day")+'</small><b>'+T("হ্যালো, ","Hi, ")+esc(S.name)+' 👋</b><span>'+(SUP?T("সাপোর্ট কলে আত্মবিশ্বাসী হওয়ার পথে।","On your way to confident support calls."):T("ক্লায়েন্টের সামনে আত্মবিশ্বাসী হওয়ার পথে।","On your way to confident client calls."))+'</span></div><div class="ringw"><div class="ring2" style="--p:'+pct+'"><i>'+nb(nd)+'/4</i></div><small>'+T("আজ","today")+'</small></div><div class="chips2"><span>🔥 '+nb(st)+' '+T("দিন টানা","day streak")+'</span><span>📚 '+nb(dn)+'/'+nb(L.length)+' '+T("পাঠ","lessons")+'</span><span>⭐ '+nb(S.xp)+' XP</span></div></div>'+
  '<button class="cta" data-a="livecall"><span class="cic">📞</span><span class="ct"><b>'+T("লাইভ কল শুরু করুন","Start a live call")+'</b><i>'+esc(S.lang==="bn"?sc.b:sc.e)+' · '+T("হ্যান্ডস-ফ্রি","hands-free")+'</i></span><span class="go">›</span></button>'+(!(matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&!S.noinst?'<div class="card instc"><span>📲</span><div><b>'+T("ফোনে অ্যাপ হিসেবে ইনস্টল করুন","Install as a phone app")+'</b><small>'+T("হোম স্ক্রিন আইকন, অফলাইন, ফুল স্ক্রিন","Home-screen icon, offline, full screen")+'</small></div><button class="btn pri sm" data-a="inst">'+T("ইনস্টল","Install")+'</button><button class="x" data-a="noinst" aria-label="Dismiss">✕</button></div>':"")+'<h2>'+T("আজকের পরিকল্পনা","Today's plan")+'</h2>'+steps.map((s,i)=>'<button class="step '+(t[s[0]]?"done":"")+'" data-a="go" data-x="'+s[4]+'"><span class="n">'+(t[s[0]]?"✓":nb(i+1))+'</span><span class="t"><b>'+s[1]+" "+esc(s[2])+'</b><i>'+s[3]+'</i></span></button>').join("")+
  '<div class="card"><b>🆘 '+T("মিটিংয়ে আটকে গেলে এই ৩টি বলুন","If you freeze in a meeting, say one of these")+'</b>'+["Sorry, could you say that again?","Could you speak a little slower, please?","Let me think for a second."].map(x=>'<div class="ph" style="box-shadow:none;background:var(--chip);margin:8px 0 0"><div class="en" style="font-size:16px">'+x+'</div><div class="btns">'+btnHear(x)+'</div></div>').join("")+'</div>'+
  (wt?'<h2>'+T("আপনার দুর্বল জায়গা","Your weak spot")+'</h2><button class="row" data-a="go" data-x="more|topic|'+wt.id+'"><span class="ico">'+wt.ic+'</span><span class="t"><b>'+esc(S.lang==="bn"?wt.b:wt.e)+'</b><i>'+T("আপনার লেখায় এটা সবচেয়ে বেশি এসেছে। ১ মিনিটে দেখে নিন।","Most common in your writing. Take 1 minute to read.")+'</i></span></button>':"");
